@@ -22,47 +22,47 @@ You can:
 
 The classic roofline says achievable performance is bounded by:
 
-\[
+$$
 P \le \min(P_{\text{peak}},\ I\,BW_{\text{peak}}),
 \qquad I=\frac{\text{operations}}{\text{bytes transferred}}.
-\]
+$$
 
 It is an upper bound, not a prediction. Real kernels face lower ceilings from memory coalescing, cache hierarchy, occupancy, instruction mix, synchronization, and launch overhead. For short decode steps, a latency model is often clearer:
 
-\[
+$$
 t \gtrsim \max\left(\frac{F}{P_{\text{usable}}},
 \frac{Q}{BW_{\text{usable}}}\right)+N_{\text{launch}}t_{\text{launch}}.
-\]
+$$
 
 Start with compulsory HBM bytes; refine with profiler-measured traffic. Never add cache reuse merely because it would be convenient.
 
 ## Theory, shapes, and inference regimes
 
-For \(C:[M,N]=A:[M,K]B:[K,N]\), dense GEMM performs roughly \(2MKN\) FLOPs. A simple byte floor is the inputs read once and output written once:
+For $C:[M,N]=A:[M,K]B:[K,N]$, dense GEMM performs roughly $2MKN$ FLOPs. A simple byte floor is the inputs read once and output written once:
 
-\[
+$$
 Q_{\min}=p_A MK+p_B KN+p_C MN,
-\]
+$$
 
-where \(p\) is bytes per element. Actual traffic can be higher; efficient tiling tries to approach this floor.
+where $p$ is bytes per element. Actual traffic can be higher; efficient tiling tries to approach this floor.
 
-A decode projection has \(X:[B,D]\), \(W:[D,F]\), and \(Y:[B,F]\):
+A decode projection has $X:[B,D]$, $W:[D,F]$, and $Y:[B,F]$:
 
-\[
+$$
 F_{\text{ops}}=2BDF.
-\]
+$$
 
-If each BF16 weight is streamed once, weight arithmetic intensity is approximately \(2B/2=B\) FLOP/byte before other traffic. At \(B=1\), it is strongly bandwidth-oriented. A 4-bit weight can raise this idealized intensity, but only if scales and packed payload are consumed directly by the matrix kernel.
+If each BF16 weight is streamed once, weight arithmetic intensity is approximately $2B/2=B$ FLOP/byte before other traffic. At $B=1$, it is strongly bandwidth-oriented. A 4-bit weight can raise this idealized intensity, but only if scales and packed payload are consumed directly by the matrix kernel.
 
-During prefill, flatten `[B,S,D]` to `[T,D]`, \(T=BS\). Many token rows reuse one weight matrix, increasing intensity and exposing larger GEMMs. This explains why prefill and decode need separate benchmark sweeps.
+During prefill, flatten `[B,S,D]` to `[T,D]`, $T=BS$. Many token rows reuse one weight matrix, increasing intensity and exposing larger GEMMs. This explains why prefill and decode need separate benchmark sweeps.
 
-For full causal attention, score and value contractions scale approximately as \(4BHS^2D_h\) FLOPs. A naive implementation also writes `[B,H,S,S]`. FlashAttention preserves exact attention math while reducing HBM traffic by tiling and online softmax. Its gain is an IO argument, not a reduction in the dense attention FLOP count.
+For full causal attention, score and value contractions scale approximately as $4BHS^2D_h$ FLOPs. A naive implementation also writes `[B,H,S,S]`. FlashAttention preserves exact attention math while reducing HBM traffic by tiling and online softmax. Its gain is an IO argument, not a reduction in the dense attention FLOP count.
 
-Decode must additionally read historical KV. For \(L\) layers and \(H_{kv}\) KV heads, cache payload is:
+Decode must additionally read historical KV. For $L$ layers and $H_{kv}$ KV heads, cache payload is:
 
-\[
+$$
 Q_{KV/token}\approx 2LBSH_{kv}D_h\,p_{KV}.
-\]
+$$
 
 That term grows with context length and can dominate even after weight quantization.
 
@@ -83,7 +83,7 @@ That term grows with context length and can dominate even after weight quantizat
 - **0:35–1:05 — Regime comparison:** place prefill and batch-1 decode on a paper roofline.
 - **1:05–1:15 — Break.**
 - **1:15–1:55 — Harness lab:** implement synchronized, warm, quantile-based measurement.
-- **1:55–2:30 — Sweep:** vary \(M\), dtype, and layout; calculate achieved bandwidth/FLOP/s.
+- **1:55–2:30 — Sweep:** vary $M$, dtype, and layout; calculate achieved bandwidth/FLOP/s.
 - **2:30–3:00 — Profiler bridge:** compare model bytes with Nsight Compute DRAM and cache metrics.
 
 **Session B — test the model**
@@ -140,3 +140,23 @@ Pick one vLLM profiler trace and classify its largest kernels by shape and regim
 ## Next
 
 Module 06 composes the operations into a complete decoder forward pass and attaches this cost vocabulary to real model boundaries.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 05 — Performance Modeling and Roofline
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/benchmarks/throughput.py:L1021-L1047](../../../../OSS/vllm/vllm/benchmarks/throughput.py#L1021-L1047) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/throughput.py#L1021-L1047).
+  **What to learn here:** The benchmark harness separates workload construction, warm-up, timing, and reporting. Trace which request count and timing interval contribute to the reported throughput.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../../../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.

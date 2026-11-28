@@ -81,3 +81,23 @@ Read `torch/csrc/distributed/c10d/`, `torch/distributed/`, and the NCCL test/ben
 ## Next
 
 Module 50 maps these training parallelisms to serving systems without falsely equating their workloads.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 49 — NCCL, Topology, Profiling, and Communication Performance
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/csrc/distributed/c10d/NCCLUtils.hpp:L237-L263](../../../../OSS/pytorch/torch/csrc/distributed/c10d/NCCLUtils.hpp#L237-L263) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/csrc/distributed/c10d/NCCLUtils.hpp#L237-L263).
+  **What to learn here:** This C++ wrapper manages NCCL communicator lifecycle and error state. Relate communicator ownership and stream use to the topology and profiling material.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 096: torch/csrc/distributed / direct files, autograd, c10d, fsdp](../../../oss-repo-guides/pytorch/components/096-torch-csrc-distributed-direct-files-autograd-c10d-fsdp.md) — explains the 1 source file linked from this page as part of its full component ledger of 260 tracked files.

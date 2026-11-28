@@ -161,3 +161,6 @@ Pause the calendar and repeat a module when:
 Finishing later with an auditable portfolio is more valuable than finishing all
 48 files on schedule.
 
+## Code-to-theory source links
+
+Use the [local OSS source map](../../OSS_SOURCE_MAP.md) for commit-pinned repository links and reading instructions. Each PyTorch/inference module and edge week now includes clickable local file-and-line links plus a matching pinned upstream link; the combined weekly plans also point directly to the code for their assigned original readings.

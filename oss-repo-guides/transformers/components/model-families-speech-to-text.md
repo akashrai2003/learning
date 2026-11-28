@@ -1,0 +1,44 @@
+# Speech To Text model family
+
+**Repository:** Transformers · **Pinned revision:** [`e5bbd1d6fe33295fa200d34dabfbc20579d249cf`](https://github.com/huggingface/transformers/tree/e5bbd1d6fe33295fa200d34dabfbc20579d249cf) · **Tracked files in this component:** 13
+
+## Component responsibility
+
+This family folder is the self-contained architecture adapter: configuration and optional processor/tokenizer files describe checkpoint inputs; modeling files translate checkpoint tensors into Transformers modules and define forward/output behavior; family tests and model documentation state the expected contract. The Auto registry connects model_type/architecture metadata to the exported class.
+
+This page is both a component walkthrough and a file ledger. It lists every tracked file assigned to this unit exactly once. A symbol/doc heading cue is a navigation aid; read the full implementation and its callers before treating it as understood.
+
+## File-by-file map
+
+| Tracked file | What the file owns / where to start |
+|---|---|
+| [`docs/source/en/model_doc/speech_to_text.md`#L18](../../../../OSS/transformers/docs/source/en/model_doc/speech_to_text.md#L18) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Speech2Text` (L18), `Overview` (L21), `Inference` (L32), `Speech2TextConfig` (L103), `Speech2TextTokenizer` (L107), `Speech2TextFeatureExtractor` (L115). |
+| [`src/transformers/models/speech_to_text/__init__.py`#L1](../../../../OSS/transformers/src/transformers/models/speech_to_text/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/models/speech_to_text/configuration_speech_to_text.py`#L24](../../../../OSS/transformers/src/transformers/models/speech_to_text/configuration_speech_to_text.py#L24) | Speech2Text model configuration; key declarations: Speech2TextConfig **Declarations:** `Speech2TextConfig` (L24). |
+| [`src/transformers/models/speech_to_text/convert_s2t_fairseq_to_tfms.py`#L23](../../../../OSS/transformers/src/transformers/models/speech_to_text/convert_s2t_fairseq_to_tfms.py#L23) | Python implementation/support module; key declarations: remove_ignore_keys_, rename_keys, make_linear_from_emb, convert_fairseq_s2t_checkpoint_to_tfms **Declarations:** `remove_ignore_keys_` (L23), `rename_keys` (L38), `make_linear_from_emb` (L47), `convert_fairseq_s2t_checkpoint_to_tfms` (L54). |
+| [`src/transformers/models/speech_to_text/feature_extraction_speech_to_text.py`#L33](../../../../OSS/transformers/src/transformers/models/speech_to_text/feature_extraction_speech_to_text.py#L33) | Feature extractor class for Speech2Text; key declarations: Speech2TextFeatureExtractor **Declarations:** `Speech2TextFeatureExtractor` (L33). |
+| [`src/transformers/models/speech_to_text/modeling_speech_to_text.py`#L53](../../../../OSS/transformers/src/transformers/models/speech_to_text/modeling_speech_to_text.py#L53) | Generated/copy-linked implementation from `transformers.models.bart.modeling_bart.shift_tokens_right`; the repository checker resynchronizes copied blocks, so make the change in the source or deliberately change the copy relationship. Copied-from marker points to `transformers.models.bart.modeling_bart.shift_tokens_right`. **Declarations:** `shift_tokens_right` (L53), `Conv1dSubsampler` (L69), `Speech2TextSinusoidalPositionalEmbedding` (L104), `eager_attention_forward` (L174), `Speech2TextAttention` (L203), `Speech2TextEncoderLayer` (L317), `Speech2TextDecoderLayer` (L375), `Speech2TextPreTrainedModel` (L471), `Speech2TextEncoder` (L519), `Speech2TextDecoder` (L612), `Speech2TextModel` (L724), `Speech2TextForConditionalGeneration` (L847). |
+| [`src/transformers/models/speech_to_text/processing_speech_to_text.py`#L23](../../../../OSS/transformers/src/transformers/models/speech_to_text/processing_speech_to_text.py#L23) | Speech processor class for Speech2Text; key declarations: Speech2TextProcessor **Declarations:** `Speech2TextProcessor` (L23). |
+| [`src/transformers/models/speech_to_text/tokenization_speech_to_text.py`#L49](../../../../OSS/transformers/src/transformers/models/speech_to_text/tokenization_speech_to_text.py#L49) | Tokenization classes for Speech2Text.; key declarations: Speech2TextTokenizer, load_spm, load_json, save_json **Declarations:** `Speech2TextTokenizer` (L49), `load_spm` (L279), `load_json` (L285), `save_json` (L290). |
+| [`tests/models/speech_to_text/__init__.py`](../../../../OSS/transformers/tests/models/speech_to_text/__init__.py) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. |
+| [`tests/models/speech_to_text/test_feature_extraction_speech_to_text.py`#L36](../../../../OSS/transformers/tests/models/speech_to_text/test_feature_extraction_speech_to_text.py#L36) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Speech2TextFeatureExtractionTester` (L36), `Speech2TextFeatureExtractionTest` (L91), `Speech2TextFeatureExtractionWithoutTorchaudioTest` (L332). |
+| [`tests/models/speech_to_text/test_modeling_speech_to_text.py`#L49](../../../../OSS/transformers/tests/models/speech_to_text/test_modeling_speech_to_text.py#L49) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `prepare_speech_to_text_inputs_dict` (L49), `Speech2TextModelTester` (L71), `Speech2TextModelTest` (L240), `Speech2TextModelIntegrationTests` (L589). |
+| [`tests/models/speech_to_text/test_processing_speech_to_text.py`#L34](../../../../OSS/transformers/tests/models/speech_to_text/test_processing_speech_to_text.py#L34) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Speech2TextProcessorTest` (L34). |
+| [`tests/models/speech_to_text/test_tokenization_speech_to_text.py`#L40](../../../../OSS/transformers/tests/models/speech_to_text/test_tokenization_speech_to_text.py#L40) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `SpeechToTextTokenizerTest` (L40), `SpeechToTextTokenizerMultilinguialTest` (L130). |
+
+## Trace the architecture and its checkpoint contract
+
+1. Begin with the family configuration class. Record `model_type`, defaults, derived fields, accepted config keys, and backward-compatibility behavior; compare with a real checkpoint `config.json` or processor/tokenizer metadata.
+2. Follow the public Auto mapping from model type/architecture to class. Then follow the model class constructor, nested layer structure, `forward`, output dataclass, and cache/attention path. The common Auto selection path is in [`configuration_auto.py`](../../../../OSS/transformers/src/transformers/models/auto/configuration_auto.py#L288-L334) and [`auto_factory.py`](../../../../OSS/transformers/src/transformers/models/auto/auto_factory.py#L250-L330).
+3. Trace checkpoint loading into parameter names and tensor transforms. Write down tied weights, shape/layout conversions, missing/unexpected keys, dtype/device placement, and whether the family uses a tokenizer, processor, image/audio/video processor, or multiple modalities.
+4. Compare one test from this family with the model test harness. Identify its tiny config, fake inputs, expected output shapes, and which shared mixins add coverage. Model docs in this component describe the supported tasks, checkpoint examples and limitations.
+5. If `modular_*.py` is assigned here, treat it as a generator source. The repository `AGENTS.md` says generated standalone model files may be rewritten by `make fix-repo`; inspect every generated file changed by the converter. `# Copied from` blocks similarly point to a source of truth.
+
+### Contribution drills
+
+- Draw the input/output tensor shapes for embedding, one transformer block, normalization and task head. State which dimensions are config-derived and which are checkpoint-derived.
+- Map one checkpoint key to the destination module parameter, including any transpose/concatenation/sharding conversion. Find the test that protects this mapping.
+- Change one config default on paper and list affected Auto mappings, docs, serialization, tests, generation/cache semantics and model variants before editing.
+- For a modular model, modify a tiny behavior in the modular source on a scratch branch and predict every generated file that should change; never edit the clone for this learning guide.
+
+**Coverage note:** these 13 paths are assigned to this component at `e5bbd1d6fe33295fa200d34dabfbc20579d249cf`. The ledger confirms repository-path coverage, not that every line of every file has been manually read; generated copies, model fixtures, media, vendored files and translations require the provenance/consumer method described above.

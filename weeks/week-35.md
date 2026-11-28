@@ -127,3 +127,33 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** The change solves a reproduced issue and follows the target project's current rules.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 59 — PyTorch Source Tree and Build](<../originals/pytorch-systems-and-deployment-curriculum/modules/59-pytorch-source-tree-and-build.md#local-source-walk>)** → [pytorch/torch/__init__.py:L2620-L2646](../../OSS/pytorch/torch/__init__.py#L2620-L2646) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/__init__.py#L2620-L2646).
+  Use the package bootstrap as a map into the source tree, then follow its native extension imports to connect Python API, generated bindings, ATen, and c10.
+- **[Module 61 — PyTorch Contribution Engineering](<../originals/pytorch-systems-and-deployment-curriculum/modules/61-pytorch-contribution-engineering.md#local-source-walk>)** → [pytorch/torch/nn/modules/module.py:L1788-L1814](../../OSS/pytorch/torch/nn/modules/module.py#L1788-L1814) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/module.py#L1788-L1814).
+  A contribution should start from an observable contract. Use this call path to choose a narrow invariant, then find its nearest focused test before proposing a change.
+- **[Module 60 — PyTorch Testing, CI, and Triage](<../originals/pytorch-systems-and-deployment-curriculum/modules/60-pytorch-testing-ci-and-triage.md#local-source-walk>)** → [pytorch/test/test_torch.py:L5184-L5210](../../OSS/pytorch/test/test_torch.py#L5184-L5210) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/test/test_torch.py#L5184-L5210).
+  This test makes device semantics executable: inspect its fixture, assertion, and failure case, then trace the implementation that satisfies the expected behavior.
+- **[Module 46 — vLLM Internals and Contributions](<../originals/inference-engineering-curriculum/modules/46-vllm-internals-and-contributions.md#local-source-walk>)** → [vllm/vllm/v1/core/sched/scheduler.py:L728-L754](../../OSS/vllm/vllm/v1/core/sched/scheduler.py#L728-L754) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/sched/scheduler.py#L728-L754).
+  Trace one request through scheduler output, KV block allocation, worker execution, and sampled-token return; write down which process owns each state transition.
+- **[Module 44 — Profiling, Benchmarking, and Correctness](<../originals/inference-engineering-curriculum/modules/44-profiling-benchmarking-and-correctness.md#local-source-walk>)** → [vllm/vllm/benchmarks/latency.py:L76-L102](../../OSS/vllm/vllm/benchmarks/latency.py#L76-L102) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/latency.py#L76-L102).
+  The latency harness defines request timing and aggregation. Check warm-up, first-token versus completion timing, and whether synchronization brackets actual device work.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 037: test / direct files, ao, autograd, backends, more](../oss-repo-guides/pytorch/components/037-test-direct-files-ao-autograd-backends-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 192 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.
+- [Component 085: torch / masked, monitor, mps, mtia, more](../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.
+- [Vllm / V1 / Core](../oss-repo-guides/vllm/components/vllm-v1-core.md) — explains the 1 source file linked from this page as part of its full component ledger of 20 tracked files.

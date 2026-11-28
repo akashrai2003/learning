@@ -1,0 +1,41 @@
+# Wav2Vec2 Conformer model family
+
+**Repository:** Transformers · **Pinned revision:** [`e5bbd1d6fe33295fa200d34dabfbc20579d249cf`](https://github.com/huggingface/transformers/tree/e5bbd1d6fe33295fa200d34dabfbc20579d249cf) · **Tracked files in this component:** 8
+
+## Component responsibility
+
+This family folder is the self-contained architecture adapter: configuration and optional processor/tokenizer files describe checkpoint inputs; modeling files translate checkpoint tensors into Transformers modules and define forward/output behavior; family tests and model documentation state the expected contract. The Auto registry connects model_type/architecture metadata to the exported class.
+
+This page is both a component walkthrough and a file ledger. It lists every tracked file assigned to this unit exactly once. A symbol/doc heading cue is a navigation aid; read the full implementation and its callers before treating it as understood.
+
+## File-by-file map
+
+| Tracked file | What the file owns / where to start |
+|---|---|
+| [`docs/source/en/model_doc/wav2vec2-conformer.md`#L24](../../../../OSS/transformers/docs/source/en/model_doc/wav2vec2-conformer.md#L24) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Wav2Vec2-Conformer` (L24), `Overview` (L27), `Usage tips` (L40), `Resources` (L50), `Wav2Vec2ConformerConfig` (L55), `Wav2Vec2Conformer specific outputs` (L59). |
+| [`src/transformers/models/wav2vec2_conformer/__init__.py`#L1](../../../../OSS/transformers/src/transformers/models/wav2vec2_conformer/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/models/wav2vec2_conformer/configuration_wav2vec2_conformer.py`#L27](../../../../OSS/transformers/src/transformers/models/wav2vec2_conformer/configuration_wav2vec2_conformer.py#L27) | Wav2Vec2Conformer model configuration; key declarations: Wav2Vec2ConformerConfig **Declarations:** `Wav2Vec2ConformerConfig` (L27). |
+| [`src/transformers/models/wav2vec2_conformer/convert_wav2vec2_conformer_original_pytorch_checkpoint_to_pytorch.py`#L80](../../../../OSS/transformers/src/transformers/models/wav2vec2_conformer/convert_wav2vec2_conformer_original_pytorch_checkpoint_to_pytorch.py#L80) | Convert Wav2Vec2Conformer checkpoint.; key declarations: set_recursively, recursively_load_weights, load_conv_layer, convert_wav2vec2_conformer_checkpoint **Declarations:** `set_recursively` (L80), `recursively_load_weights` (L117), `load_conv_layer` (L174), `convert_wav2vec2_conformer_checkpoint` (L219). |
+| [`src/transformers/models/wav2vec2_conformer/modeling_wav2vec2_conformer.py`#L47](../../../../OSS/transformers/src/transformers/models/wav2vec2_conformer/modeling_wav2vec2_conformer.py#L47) | loss (*optional*, returned when `sample_negative_indices` are passed, `torch.Tensor` of shape `(1,)`):
+    Total loss as the sum of the contrastive loss (L_m) and the diversity loss (L_d) as stated in the [official
+    p; key declarations: Wav2Vec2ConformerForPreTrainingOutput, Wav2Vec2ConformerSamePadLayer, Wav2Vec2ConformerPositionalConvEmbedding, Wav2Vec2ConformerRotaryPositionalEmbedding, Wav2Vec2ConformerRelPositionalEmbedding, Wav2Vec2ConformerNoLayerNormConvLayer, Wav2Vec2ConformerLayerNormConvLayer, Wav2Vec2ConformerGroupNormConvLayer **Declarations:** `Wav2Vec2ConformerForPreTrainingOutput` (L47), `Wav2Vec2ConformerSamePadLayer` (L76), `Wav2Vec2ConformerPositionalConvEmbedding` (L87), `Wav2Vec2ConformerRotaryPositionalEmbedding` (L132), `Wav2Vec2ConformerRelPositionalEmbedding` (L166), `Wav2Vec2ConformerNoLayerNormConvLayer` (L215), `Wav2Vec2ConformerLayerNormConvLayer` (L236), `Wav2Vec2ConformerGroupNormConvLayer` (L263), `Wav2Vec2ConformerFeatureEncoder` (L287), `Wav2Vec2ConformerFeatureProjection` (L328), `Wav2Vec2ConformerFeedForward` (L343), `Wav2Vec2ConformerConvolutionModule` (L367) … 12 more top-level declarations. |
+| [`src/transformers/models/wav2vec2_conformer/modular_wav2vec2_conformer.py`#L46](../../../../OSS/transformers/src/transformers/models/wav2vec2_conformer/modular_wav2vec2_conformer.py#L46) | Modular model source; the repository converter derives one or more standalone modeling/configuration files from this source. Edit and reason from this file, then inspect every generated output the converter updates. **Declarations:** `eager_attention_forward` (L46), `Wav2Vec2ConformerForPreTrainingOutput` (L82), `Wav2Vec2ConformerPositionalConvEmbedding` (L111), `Wav2Vec2ConformerRotaryPositionalEmbedding` (L115), `Wav2Vec2ConformerRelPositionalEmbedding` (L149), `Wav2Vec2ConformerFeatureEncoder` (L198), `Wav2Vec2ConformerFeatureProjection` (L202), `Wav2Vec2ConformerFeedForward` (L206), `Wav2Vec2ConformerConvolutionModule` (L210), `_apply_relative_position_encoding` (L270), `Wav2Vec2ConformerSelfAttention` (L306), `Wav2Vec2ConformerEncoderLayer` (L410) … 11 more top-level declarations. |
+| [`tests/models/wav2vec2_conformer/__init__.py`](../../../../OSS/transformers/tests/models/wav2vec2_conformer/__init__.py) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. |
+| [`tests/models/wav2vec2_conformer/test_modeling_wav2vec2_conformer.py`#L63](../../../../OSS/transformers/tests/models/wav2vec2_conformer/test_modeling_wav2vec2_conformer.py#L63) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Wav2Vec2ConformerModelTester` (L63), `Wav2Vec2ConformerModelTest` (L390), `Wav2Vec2ConformerUtilsTest` (L629), `Wav2Vec2ConformerModelIntegrationTest` (L798). |
+
+## Trace the architecture and its checkpoint contract
+
+1. Begin with the family configuration class. Record `model_type`, defaults, derived fields, accepted config keys, and backward-compatibility behavior; compare with a real checkpoint `config.json` or processor/tokenizer metadata.
+2. Follow the public Auto mapping from model type/architecture to class. Then follow the model class constructor, nested layer structure, `forward`, output dataclass, and cache/attention path. The common Auto selection path is in [`configuration_auto.py`](../../../../OSS/transformers/src/transformers/models/auto/configuration_auto.py#L288-L334) and [`auto_factory.py`](../../../../OSS/transformers/src/transformers/models/auto/auto_factory.py#L250-L330).
+3. Trace checkpoint loading into parameter names and tensor transforms. Write down tied weights, shape/layout conversions, missing/unexpected keys, dtype/device placement, and whether the family uses a tokenizer, processor, image/audio/video processor, or multiple modalities.
+4. Compare one test from this family with the model test harness. Identify its tiny config, fake inputs, expected output shapes, and which shared mixins add coverage. Model docs in this component describe the supported tasks, checkpoint examples and limitations.
+5. If `modular_*.py` is assigned here, treat it as a generator source. The repository `AGENTS.md` says generated standalone model files may be rewritten by `make fix-repo`; inspect every generated file changed by the converter. `# Copied from` blocks similarly point to a source of truth.
+
+### Contribution drills
+
+- Draw the input/output tensor shapes for embedding, one transformer block, normalization and task head. State which dimensions are config-derived and which are checkpoint-derived.
+- Map one checkpoint key to the destination module parameter, including any transpose/concatenation/sharding conversion. Find the test that protects this mapping.
+- Change one config default on paper and list affected Auto mappings, docs, serialization, tests, generation/cache semantics and model variants before editing.
+- For a modular model, modify a tiny behavior in the modular source on a scratch branch and predict every generated file that should change; never edit the clone for this learning guide.
+
+**Coverage note:** these 8 paths are assigned to this component at `e5bbd1d6fe33295fa200d34dabfbc20579d249cf`. The ledger confirms repository-path coverage, not that every line of every file has been manually read; generated copies, model fixtures, media, vendored files and translations require the provenance/consumer method described above.

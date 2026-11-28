@@ -82,3 +82,23 @@ Read the selected backend's quantizer, partitioner, operator registry, and tests
 ## Next
 
 Module 59 begins the PyTorch source-tree path needed to turn these observations into upstream-quality work.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 58 — ExecuTorch Quantization, Delegates, and Edge Deployment
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [executorch/backends/qualcomm/quantizer/quantizer.py:L334-L360](../../../../OSS/executorch/backends/qualcomm/quantizer/quantizer.py#L334-L360) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/backends/qualcomm/quantizer/quantizer.py#L334-L360).
+  **What to learn here:** The Qualcomm quantizer annotates graph operations with backend-specific quantization policy; follow annotation, calibration, and delegation as separate transformations.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [ExecuTorch](../../../oss-repo-guides/executorch/README.md)
+- [Backends / Qualcomm / Quantizer](../../../oss-repo-guides/executorch/components/backends-qualcomm-quantizer.md) — explains the 1 source file linked from this page as part of its full component ledger of 18 tracked files.

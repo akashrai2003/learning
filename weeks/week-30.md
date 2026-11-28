@@ -127,3 +127,42 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain ABI, JNI lifetime and cross-language error handling.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Week 15: Android NDK deployment and native diagnostics](<../originals/edge-inference-roadmap/weeks/week-15.md#local-source-walk>)** → [llama.cpp/examples/llama.android/lib/src/main/cpp/ai_chat.cpp:L40-L66](../../OSS/llama.cpp/examples/llama.android/lib/src/main/cpp/ai_chat.cpp#L40-L66) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/examples/llama.android/lib/src/main/cpp/ai_chat.cpp#L40-L66).
+  This JNI bridge connects the Android-facing API to native model execution. Trace string/buffer conversion, error return, and native resource lifetime across the boundary.
+- **[Week 01: First C++ programs and an Android baseline](<../originals/edge-inference-roadmap/weeks/week-01.md#local-source-walk>)** → [llama.cpp/ggml/include/ggml.h:L214-L240](../../OSS/llama.cpp/ggml/include/ggml.h#L214-L240) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/include/ggml.h#L214-L240).
+  Start at GGML’s public tensor structure: note how a C API exposes shape, type, and ownership information that a first C++ program will later call into.
+- **[Week 05: CMake, testing, standard algorithms and checkpoint I/O](<../originals/edge-inference-roadmap/weeks/week-05.md#local-source-walk>)** → [llama.cpp/CMakeLists.txt:L1-L27](../../OSS/llama.cpp/CMakeLists.txt#L1-L27) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/CMakeLists.txt#L1-L27).
+  The top-level build selects GGML backends, examples, and tests. Follow one executable target to its linked libraries, then relate a failing build to the right CMake layer.
+- **[Week 16: Kotlin, JNI and a minimal offline application](<../originals/edge-inference-roadmap/weeks/week-16.md#local-source-walk>)** → [llama.cpp/examples/llama.android/lib/src/main/cpp/ai_chat.cpp:L40-L66](../../OSS/llama.cpp/examples/llama.android/lib/src/main/cpp/ai_chat.cpp#L40-L66) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/examples/llama.android/lib/src/main/cpp/ai_chat.cpp#L40-L66).
+  Follow one Kotlin/Java call through its JNI symbol into C++; annotate ownership of input strings, native handles, and output buffers.
+- **[Module 39 — LibTorch and the C++ Frontend](<../originals/pytorch-systems-and-deployment-curriculum/modules/39-libtorch-and-cpp-frontend.md#local-source-walk>)** → [pytorch/torch/csrc/api/include/torch/nn/module.h:L59-L85](../../OSS/pytorch/torch/csrc/api/include/torch/nn/module.h#L59-L85) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/csrc/api/include/torch/nn/module.h#L59-L85).
+  The C++ frontend’s `Module` mirrors recursive parameter, buffer, and child-module ownership. Compare its registration and traversal rules with Python `nn.Module`.
+- **[Week 18: ExecuTorch export, graph lowering and delegation](<../originals/edge-inference-roadmap/weeks/week-18.md#local-source-walk>)** → [executorch/exir/program/_program.py:L442-L468](../../OSS/executorch/exir/program/_program.py#L442-L468) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/exir/program/_program.py#L442-L468).
+  `to_executorch` lowers an exported graph into the program consumed by the mobile runtime. Trace graph transformations, serialization, and the runtime method entry point.
+- **[Week 17: Lifecycle, sustained performance and resource policies](<../originals/edge-inference-roadmap/weeks/week-17.md#local-source-walk>)** → [GenieX/sdk/plugins/llama_cpp/src/llm.cpp:L161-L187](../../OSS/GenieX/sdk/plugins/llama_cpp/src/llm.cpp#L161-L187) · [pinned upstream `cbc93b313d65`](https://github.com/qualcomm/GenieX/blob/cbc93b313d6524b056d67975b8cc9f1f9977727b/sdk/plugins/llama_cpp/src/llm.cpp#L161-L187).
+  The plugin keeps runtime-specific loading and generation behind the shared SDK interface. Inspect how model handles, cancellation, callbacks, and device policy are managed over repeated requests.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [GenieX](../oss-repo-guides/GenieX/README.md)
+- [Llama Plugin Llm Generation](../oss-repo-guides/GenieX/components/llama-plugin-llm-generation.md) — explains the 1 source file linked from this page as part of its full component ledger of 1 tracked file.
+
+### [ExecuTorch](../oss-repo-guides/executorch/README.md)
+- [Exir / Program](../oss-repo-guides/executorch/components/exir-program.md) — explains the 1 source file linked from this page as part of its full component ledger of 8 tracked files.
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [Examples Llama Android](../oss-repo-guides/llama.cpp/components/examples-llama-android.md) — explains the 1 source file linked from this page as part of its full component ledger of 57 tracked files.
+- [GGML Public Headers](../oss-repo-guides/llama.cpp/components/ggml-public-headers.md) — explains the 1 source file linked from this page as part of its full component ledger of 22 tracked files.
+- [Repository Root And Governance](../oss-repo-guides/llama.cpp/components/repository-root-and-governance.md) — explains the 1 source file linked from this page as part of its full component ledger of 61 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 092: torch/csrc / direct files, acc, api](../oss-repo-guides/pytorch/components/092-torch-csrc-direct-files-acc-api.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.

@@ -37,9 +37,9 @@ above tells you what to learn and build first.
 
 Affine quantization maps a real value to an integer code,
 
-\[
+$$
 q=\operatorname{clip}(\operatorname{round}(x/s)+z,q_{min},q_{max}),\quad \hat x=s(q-z).
-\]
+$$
 
 Scale granularity changes the error/cost frontier: per-tensor is cheap but vulnerable to outliers; per-channel/per-group adds metadata and better local fit; dynamic activation quantization computes parameters at runtime. Weight-only quantization avoids activation conversion but needs a matmul kernel that consumes packed weights. A small serialized model is not necessarily a fast model.
 
@@ -90,3 +90,23 @@ Read `torchao/quantization/`, `torchao/dtypes/`, `torchao/sparsity/`, `torchao/k
 ## Next
 
 Modules 25–27 widen the same PyTorch discipline to vision, audio, and multimodal inputs.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 24 — TorchAO: Quantization, Sparsity, and Low-Bit Tensors
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/ao/quantization/quantize_fx.py:L250-L276](../../../../OSS/pytorch/torch/ao/quantization/quantize_fx.py#L250-L276) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/ao/quantization/quantize_fx.py#L250-L276).
+  **What to learn here:** FX preparation inserts observers or fake-quant modules around graph operations. Trace which graph nodes are annotated and which calibration statistics later control conversion.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 082: torch / ao, autograd, backends, compiler, more](../../../oss-repo-guides/pytorch/components/082-torch-ao-autograd-backends-compiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 273 tracked files.

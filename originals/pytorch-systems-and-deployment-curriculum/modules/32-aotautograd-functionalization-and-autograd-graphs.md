@@ -35,11 +35,11 @@ above tells you what to learn and build first.
 
 ## Mental model and theory
 
-For \(y=f(x;\theta)\) and scalar loss \(L\), reverse-mode autograd applies vector-Jacobian products from output to leaves:
+For $y=f(x;\theta)$ and scalar loss $L$, reverse-mode autograd applies vector-Jacobian products from output to leaves:
 
-\[
+$$
 \frac{\partial L}{\partial \theta}=\frac{\partial L}{\partial y}\frac{\partial y}{\partial \theta}.
-\]
+$$
 
 Eager PyTorch records a dynamic backward graph and saves tensors needed by backward. An AOTAutograd flow captures a joint forward/backward representation, then partitions it into a forward artifact that returns both user outputs and saved intermediates, and a backward artifact that consumes output gradients and saved values. The partition tradeoff is memory versus recomputation: save a tensor now, or recompute it later. This is related to activation checkpointing but should not be conflated with arbitrary checkpoint APIs.
 
@@ -88,3 +88,23 @@ Read `torch/_functorch/aot_autograd.py`, `torch/_functorch/partitioners.py`, `to
 ## Next
 
 Module 33 turns captured, functional graphs into fused and scheduled kernels with TorchInductor.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 32 — AOTAutograd, Functionalization, and Autograd Graphs
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/_functorch/aot_autograd.py:L1141-L1167](../../../../OSS/pytorch/torch/_functorch/aot_autograd.py#L1141-L1167) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_functorch/aot_autograd.py#L1141-L1167).
+  **What to learn here:** AOTAutograd captures and partitions forward/backward graphs before a compiler sees them. Follow functionalization and graph signatures to understand what the backend receives.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 080: torch / _export, _functorch, _higher_order_ops, _lazy, more](../../../oss-repo-guides/pytorch/components/080-torch-export-functorch-higher-order-ops-lazy-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 290 tracked files.

@@ -127,3 +127,51 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Demonstrate independent engineering judgment across the complete path.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 07 — Tensor Storage, Views, Strides, and Layouts](<../originals/pytorch-systems-and-deployment-curriculum/modules/07-tensor-storage-views-strides-and-layouts.md#local-source-walk>)** → [pytorch/torch/storage.py:L467-L493](../../OSS/pytorch/torch/storage.py#L467-L493) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/storage.py#L467-L493).
+  Storage owns the raw allocation beneath tensor views. Trace storage identity, byte size, and lifetime separately from a tensor’s shape and stride metadata.
+- **[Module 10 — Autograd Engine and Gradient Modes](<../originals/pytorch-systems-and-deployment-curriculum/modules/10-autograd-engine-and-gradient-modes.md#local-source-walk>)** → [pytorch/torch/csrc/autograd/engine.cpp:L1468-L1494](../../OSS/pytorch/torch/csrc/autograd/engine.cpp#L1468-L1494) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/csrc/autograd/engine.cpp#L1468-L1494).
+  The autograd engine schedules dependency-ready backward nodes and accumulates gradients. Trace the graph task and ready queues against the backward pass described in the module.
+- **[Module 12 — MQA, GQA, and the KV Cache](<../originals/inference-engineering-curriculum/modules/12-mqa-gqa-and-kv-cache.md#local-source-walk>)** → [vllm/vllm/v1/core/kv_cache_manager.py:L128-L154](../../OSS/vllm/vllm/v1/core/kv_cache_manager.py#L128-L154) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/kv_cache_manager.py#L128-L154).
+  The KV manager maps request progress to physical cache blocks. Trace allocation, append, and free operations while distinguishing logical token positions from physical storage.
+- **[Module 18 — Quantization Fundamentals](<../originals/inference-engineering-curriculum/modules/18-quantization-fundamentals.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-quants.c:L106-L132](../../OSS/llama.cpp/ggml/src/ggml-quants.c#L106-L132) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L106-L132).
+  Use the reference block quantizer to connect scale selection and integer packing to the format’s error and storage calculations.
+- **[Module 35 — `torch.library` and Python Custom Operators](<../originals/pytorch-systems-and-deployment-curriculum/modules/35-torch-library-and-python-custom-ops.md#local-source-walk>)** → [pytorch/torch/_library/custom_ops.py:L37-L63](../../OSS/pytorch/torch/_library/custom_ops.py#L37-L63) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_library/custom_ops.py#L37-L63).
+  The Python custom-op decorator registers a callable with dispatcher-visible schema and fake/meta behavior. Follow registration, implementation, and fake-tensor handling as one contract.
+- **[Module 36 — CUDA Execution, Memory, and Streams](<../originals/inference-engineering-curriculum/modules/36-cuda-execution-memory-and-streams.md#local-source-walk>)** → [pytorch/c10/cuda/CUDAStream.cpp:L221-L247](../../OSS/pytorch/c10/cuda/CUDAStream.cpp#L221-L247) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/c10/cuda/CUDAStream.cpp#L221-L247).
+  CUDA stream access is part of the execution contract around kernel launches. Trace stream selection and synchronization before interpreting host-side timing or graph capture.
+- **[Module 46 — vLLM Internals and Contributions](<../originals/inference-engineering-curriculum/modules/46-vllm-internals-and-contributions.md#local-source-walk>)** → [vllm/vllm/v1/core/sched/scheduler.py:L728-L754](../../OSS/vllm/vllm/v1/core/sched/scheduler.py#L728-L754) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/sched/scheduler.py#L728-L754).
+  Trace one request through scheduler output, KV block allocation, worker execution, and sampled-token return; write down which process owns each state transition.
+- **[Module 51 — `torch.export` and Program Capture](<../originals/pytorch-systems-and-deployment-curriculum/modules/51-torch-export-and-program-capture.md#local-source-walk>)** → [pytorch/torch/export/__init__.py:L55-L81](../../OSS/pytorch/torch/export/__init__.py#L55-L81) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/export/__init__.py#L55-L81).
+  `torch.export.export` captures a graph under explicit shape and control-flow constraints. Compare guards and graph signatures with the program-capture contract in the module.
+- **[Module 61 — PyTorch Contribution Engineering](<../originals/pytorch-systems-and-deployment-curriculum/modules/61-pytorch-contribution-engineering.md#local-source-walk>)** → [pytorch/torch/nn/modules/module.py:L1788-L1814](../../OSS/pytorch/torch/nn/modules/module.py#L1788-L1814) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/module.py#L1788-L1814).
+  A contribution should start from an observable contract. Use this call path to choose a narrow invariant, then find its nearest focused test before proposing a change.
+- **[Module 62 — PyTorch Ecosystem Capstone](<../originals/pytorch-systems-and-deployment-curriculum/modules/62-pytorch-ecosystem-capstone.md#local-source-walk>)** → [executorch/runtime/executor/method.cpp:L1946-L1972](../../OSS/executorch/runtime/executor/method.cpp#L1946-L1972) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/runtime/executor/method.cpp#L1946-L1972).
+  The runtime method executes a loaded program’s instruction stream. Trace the program-to-runtime handoff and compare it with the PyTorch export artifact from this module.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [ExecuTorch](../oss-repo-guides/executorch/README.md)
+- [Runtime / Executor](../oss-repo-guides/executorch/components/runtime-executor.md) — explains the 1 source file linked from this page as part of its full component ledger of 43 tracked files.
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML Quantization Reference And Types](../oss-repo-guides/llama.cpp/components/ggml-quantization-reference-and-types.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 024: c10 / direct files, benchmark, core, cuda, more](../oss-repo-guides/pytorch/components/024-c10-direct-files-benchmark-core-cuda-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 262 tracked files.
+- [Component 080: torch / _export, _functorch, _higher_order_ops, _lazy, more](../oss-repo-guides/pytorch/components/080-torch-export-functorch-higher-order-ops-lazy-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 290 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.
+- [Component 084: torch / distributions, export, fft, foreach, more](../oss-repo-guides/pytorch/components/084-torch-distributions-export-fft-foreach-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.
+- [Component 085: torch / masked, monitor, mps, mtia, more](../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.
+- [Component 091: torch/csrc / autograd, cpu, cuda, dynamo, more](../oss-repo-guides/pytorch/components/091-torch-csrc-autograd-cpu-cuda-dynamo-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / V1 / Core](../oss-repo-guides/vllm/components/vllm-v1-core.md) — explains the 2 source files linked from this page as part of its full component ledger of 20 tracked files.

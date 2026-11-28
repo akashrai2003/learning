@@ -324,19 +324,34 @@
       "original_path": "edge-inference-roadmap/02-week-index.md",
       "archived_path": "originals/edge-inference-roadmap/02-week-index.md",
       "bytes": 2274,
-      "sha256": "b04a28995930755deece94197310b3e3e937f051ddca1d2847f29418835bcd10"
+      "sha256": "b04a28995930755deece94197310b3e3e937f051ddca1d2847f29418835bcd10",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 2274,
+        "sha256": "b04a28995930755deece94197310b3e3e937f051ddca1d2847f29418835bcd10"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/COMPLETE-CURRICULUM.md",
       "archived_path": "originals/edge-inference-roadmap/COMPLETE-CURRICULUM.md",
       "bytes": 234354,
-      "sha256": "2f9e77a41a564d1f7db75dff0afa80f5c8fd10e572b44e931ff2f2f4a50d5ae1"
+      "sha256": "2f9e77a41a564d1f7db75dff0afa80f5c8fd10e572b44e931ff2f2f4a50d5ae1",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 234354,
+        "sha256": "2f9e77a41a564d1f7db75dff0afa80f5c8fd10e572b44e931ff2f2f4a50d5ae1"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/README.md",
       "archived_path": "originals/edge-inference-roadmap/README.md",
       "bytes": 3490,
-      "sha256": "248f19b2f4ab9325c9a5c63d90fe06d7fa0731267da60bea9899ab91155f234a"
+      "sha256": "248f19b2f4ab9325c9a5c63d90fe06d7fa0731267da60bea9899ab91155f234a",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 3490,
+        "sha256": "248f19b2f4ab9325c9a5c63d90fe06d7fa0731267da60bea9899ab91155f234a"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/VALIDATION.json",
@@ -444,151 +459,271 @@
       "original_path": "edge-inference-roadmap/weeks/week-01.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-01.md",
       "bytes": 7057,
-      "sha256": "87a2f5a985e41474ded21a53cb84a41aa39f63761780d9f4e69ec59fb27d7746"
+      "sha256": "87a2f5a985e41474ded21a53cb84a41aa39f63761780d9f4e69ec59fb27d7746",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7057,
+        "sha256": "87a2f5a985e41474ded21a53cb84a41aa39f63761780d9f4e69ec59fb27d7746"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-02.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-02.md",
       "bytes": 6853,
-      "sha256": "2133acddc1bca3a29aa9a78bffdfaf420613cdaa4d4e120f394738a7aa35061f"
+      "sha256": "2133acddc1bca3a29aa9a78bffdfaf420613cdaa4d4e120f394738a7aa35061f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6853,
+        "sha256": "2133acddc1bca3a29aa9a78bffdfaf420613cdaa4d4e120f394738a7aa35061f"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-03.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-03.md",
       "bytes": 6558,
-      "sha256": "a7d9b4afd869f4596795bab49287ee18514b08f8dd762cd5ea213dd75e793ff4"
+      "sha256": "a7d9b4afd869f4596795bab49287ee18514b08f8dd762cd5ea213dd75e793ff4",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6558,
+        "sha256": "a7d9b4afd869f4596795bab49287ee18514b08f8dd762cd5ea213dd75e793ff4"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-04.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-04.md",
       "bytes": 6514,
-      "sha256": "9dbe23f7f3519eeeb18714d9239b5116978b8a4afa79c5680317fd58cc9c91b8"
+      "sha256": "9dbe23f7f3519eeeb18714d9239b5116978b8a4afa79c5680317fd58cc9c91b8",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6514,
+        "sha256": "9dbe23f7f3519eeeb18714d9239b5116978b8a4afa79c5680317fd58cc9c91b8"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-05.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-05.md",
       "bytes": 6739,
-      "sha256": "2e16c09a09f0bdeabfe144f72cccfe8459f377826877ec11cf690fbfa002f310"
+      "sha256": "2e16c09a09f0bdeabfe144f72cccfe8459f377826877ec11cf690fbfa002f310",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6739,
+        "sha256": "2e16c09a09f0bdeabfe144f72cccfe8459f377826877ec11cf690fbfa002f310"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-06.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-06.md",
       "bytes": 6790,
-      "sha256": "9181b869f8b4bf260f331cd95a23a31af349b822c9a91441d785a6f96b901ade"
+      "sha256": "9181b869f8b4bf260f331cd95a23a31af349b822c9a91441d785a6f96b901ade",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6790,
+        "sha256": "9181b869f8b4bf260f331cd95a23a31af349b822c9a91441d785a6f96b901ade"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-07.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-07.md",
       "bytes": 6396,
-      "sha256": "0f9f37fd3f08cc62dd2d8512b1b566419af0f11bc192d6e41718cdc0e607d63c"
+      "sha256": "0f9f37fd3f08cc62dd2d8512b1b566419af0f11bc192d6e41718cdc0e607d63c",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6396,
+        "sha256": "0f9f37fd3f08cc62dd2d8512b1b566419af0f11bc192d6e41718cdc0e607d63c"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-08.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-08.md",
       "bytes": 6671,
-      "sha256": "b9ca58882857f92f4c102535020a1520002830e91bb2af6bc7911d4b86f5b948"
+      "sha256": "b9ca58882857f92f4c102535020a1520002830e91bb2af6bc7911d4b86f5b948",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6671,
+        "sha256": "b9ca58882857f92f4c102535020a1520002830e91bb2af6bc7911d4b86f5b948"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-09.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-09.md",
       "bytes": 6456,
-      "sha256": "c748b8fa812401f08a78cd14b9a697aab08f824e185a4d10ed8c75bafee61f57"
+      "sha256": "c748b8fa812401f08a78cd14b9a697aab08f824e185a4d10ed8c75bafee61f57",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6456,
+        "sha256": "c748b8fa812401f08a78cd14b9a697aab08f824e185a4d10ed8c75bafee61f57"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-10.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-10.md",
       "bytes": 6635,
-      "sha256": "388ce9f318301702e1144a829921ad848370cbba8a81c40f823ce540cab1061e"
+      "sha256": "388ce9f318301702e1144a829921ad848370cbba8a81c40f823ce540cab1061e",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6635,
+        "sha256": "388ce9f318301702e1144a829921ad848370cbba8a81c40f823ce540cab1061e"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-11.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-11.md",
       "bytes": 6519,
-      "sha256": "77e2c584d1ea3e5e6c19e6114e052ba607f36da064a07c435d953caf243c927f"
+      "sha256": "77e2c584d1ea3e5e6c19e6114e052ba607f36da064a07c435d953caf243c927f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6519,
+        "sha256": "77e2c584d1ea3e5e6c19e6114e052ba607f36da064a07c435d953caf243c927f"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-12.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-12.md",
       "bytes": 6537,
-      "sha256": "5dfbb5e062b8ceb54f6b799eb7a991d3b4e43c34a7278a7027a0abb4f51912ff"
+      "sha256": "5dfbb5e062b8ceb54f6b799eb7a991d3b4e43c34a7278a7027a0abb4f51912ff",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6537,
+        "sha256": "5dfbb5e062b8ceb54f6b799eb7a991d3b4e43c34a7278a7027a0abb4f51912ff"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-13.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-13.md",
       "bytes": 6411,
-      "sha256": "042c711402e98489e9ca10008bd9e6f42f9cb6d39a4a74a112b8cf5f23a827b4"
+      "sha256": "042c711402e98489e9ca10008bd9e6f42f9cb6d39a4a74a112b8cf5f23a827b4",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6411,
+        "sha256": "042c711402e98489e9ca10008bd9e6f42f9cb6d39a4a74a112b8cf5f23a827b4"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-14.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-14.md",
       "bytes": 6469,
-      "sha256": "b235bf2369611856ae9311308c613886bc56fa9396b05331b3a646f5ed98e559"
+      "sha256": "b235bf2369611856ae9311308c613886bc56fa9396b05331b3a646f5ed98e559",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6469,
+        "sha256": "b235bf2369611856ae9311308c613886bc56fa9396b05331b3a646f5ed98e559"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-15.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-15.md",
       "bytes": 6428,
-      "sha256": "33bfffa1ca30e0eb9c641a613cfa037afed397f078df57ce9a88610d4ec8d1be"
+      "sha256": "33bfffa1ca30e0eb9c641a613cfa037afed397f078df57ce9a88610d4ec8d1be",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6428,
+        "sha256": "33bfffa1ca30e0eb9c641a613cfa037afed397f078df57ce9a88610d4ec8d1be"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-16.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-16.md",
       "bytes": 6228,
-      "sha256": "46c58417ab457791e6c59b30184ecb06e92d04ff63d7cb2e68401da8ce9add61"
+      "sha256": "46c58417ab457791e6c59b30184ecb06e92d04ff63d7cb2e68401da8ce9add61",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6228,
+        "sha256": "46c58417ab457791e6c59b30184ecb06e92d04ff63d7cb2e68401da8ce9add61"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-17.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-17.md",
       "bytes": 6583,
-      "sha256": "56a07be96523265afde8e82ab9f0d506319b6141c3e628ad6839d895365b8e9f"
+      "sha256": "56a07be96523265afde8e82ab9f0d506319b6141c3e628ad6839d895365b8e9f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6583,
+        "sha256": "56a07be96523265afde8e82ab9f0d506319b6141c3e628ad6839d895365b8e9f"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-18.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-18.md",
       "bytes": 6202,
-      "sha256": "5f27388a8640cf0ceede41107a9fd691befbe1722ec30cd181f3fa2c443863da"
+      "sha256": "5f27388a8640cf0ceede41107a9fd691befbe1722ec30cd181f3fa2c443863da",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6202,
+        "sha256": "5f27388a8640cf0ceede41107a9fd691befbe1722ec30cd181f3fa2c443863da"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-19.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-19.md",
       "bytes": 6672,
-      "sha256": "bf16d773d3fcaf0b680e86c1191570e5bef8606cfdd369250d4b85687b981a5f"
+      "sha256": "bf16d773d3fcaf0b680e86c1191570e5bef8606cfdd369250d4b85687b981a5f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6672,
+        "sha256": "bf16d773d3fcaf0b680e86c1191570e5bef8606cfdd369250d4b85687b981a5f"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-20.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-20.md",
       "bytes": 6645,
-      "sha256": "ced5b3c3c9e04be1562174831807fb17a64f23444e82d1aafb43fc5097db25f0"
+      "sha256": "ced5b3c3c9e04be1562174831807fb17a64f23444e82d1aafb43fc5097db25f0",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6645,
+        "sha256": "ced5b3c3c9e04be1562174831807fb17a64f23444e82d1aafb43fc5097db25f0"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-21.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-21.md",
       "bytes": 6425,
-      "sha256": "8edf326ea4e1f6f0a9500567e56eb859fca438dcdb3124414a20037e03d06f45"
+      "sha256": "8edf326ea4e1f6f0a9500567e56eb859fca438dcdb3124414a20037e03d06f45",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6425,
+        "sha256": "8edf326ea4e1f6f0a9500567e56eb859fca438dcdb3124414a20037e03d06f45"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-22.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-22.md",
       "bytes": 6476,
-      "sha256": "480cdc9a5d87a9f1a0cb1be1cac80b3ebdde0cd82331957bcb3fad49baef045b"
+      "sha256": "480cdc9a5d87a9f1a0cb1be1cac80b3ebdde0cd82331957bcb3fad49baef045b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6476,
+        "sha256": "480cdc9a5d87a9f1a0cb1be1cac80b3ebdde0cd82331957bcb3fad49baef045b"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-23.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-23.md",
       "bytes": 6554,
-      "sha256": "3caa5aeec4abaccf60fd9d25f77b688312daa219268950934e1e07179f9f6fd9"
+      "sha256": "3caa5aeec4abaccf60fd9d25f77b688312daa219268950934e1e07179f9f6fd9",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6554,
+        "sha256": "3caa5aeec4abaccf60fd9d25f77b688312daa219268950934e1e07179f9f6fd9"
+      }
     },
     {
       "original_path": "edge-inference-roadmap/weeks/week-24.md",
       "archived_path": "originals/edge-inference-roadmap/weeks/week-24.md",
       "bytes": 6809,
-      "sha256": "f45993be8174cec7aba7fab3ec6bb844df25352a7930d679ba87bb0ed20e2fd7"
+      "sha256": "f45993be8174cec7aba7fab3ec6bb844df25352a7930d679ba87bb0ed20e2fd7",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6809,
+        "sha256": "f45993be8174cec7aba7fab3ec6bb844df25352a7930d679ba87bb0ed20e2fd7"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/BENCHMARKING.md",
       "archived_path": "originals/inference-engineering-curriculum/BENCHMARKING.md",
-      "bytes": 9951,
-      "sha256": "aa8edb4af21fb71fe6ed062e66b04b16f39a1910dec63e3857d0b95a8b73489f"
+      "bytes": 9933,
+      "sha256": "1763764fefa2b987d708bb0f1cc98b8eb2b53d3f48777f4995b8c083b3308511"
     },
     {
       "original_path": "inference-engineering-curriculum/CONCEPT_MAP.md",
@@ -618,355 +753,650 @@
       "original_path": "inference-engineering-curriculum/MODULE_INDEX.md",
       "archived_path": "originals/inference-engineering-curriculum/MODULE_INDEX.md",
       "bytes": 8112,
-      "sha256": "57a6082d70635ac09a7207a025f7bc187bf06f9f59c8808d5969475ded95326a"
+      "sha256": "57a6082d70635ac09a7207a025f7bc187bf06f9f59c8808d5969475ded95326a",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 8112,
+        "sha256": "57a6082d70635ac09a7207a025f7bc187bf06f9f59c8808d5969475ded95326a"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/OPEN_SOURCE.md",
       "archived_path": "originals/inference-engineering-curriculum/OPEN_SOURCE.md",
       "bytes": 9359,
-      "sha256": "1b86cfbfba0cc085d4da2c5459923cfcef8ef23fe20d8e153c1e0114b2c3dcb3"
+      "sha256": "1b86cfbfba0cc085d4da2c5459923cfcef8ef23fe20d8e153c1e0114b2c3dcb3",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 9358,
+        "sha256": "35af68aa40c8472db5988011933e0428fbada30678596a89a12b1aa99dfa73fd"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/README.md",
       "archived_path": "originals/inference-engineering-curriculum/README.md",
       "bytes": 8171,
-      "sha256": "15bb132f0fadd44b7d8b4a0f5733cc96e40e435a60d9c270e8b45fb44ebd35bf"
+      "sha256": "15bb132f0fadd44b7d8b4a0f5733cc96e40e435a60d9c270e8b45fb44ebd35bf",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 8171,
+        "sha256": "15bb132f0fadd44b7d8b4a0f5733cc96e40e435a60d9c270e8b45fb44ebd35bf"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/ROADMAP.md",
       "archived_path": "originals/inference-engineering-curriculum/ROADMAP.md",
       "bytes": 8652,
-      "sha256": "e7be01165add33c6217711c98e9a4185bb5b37d6d3be6c8b10b2035d426b1dcd"
+      "sha256": "e7be01165add33c6217711c98e9a4185bb5b37d6d3be6c8b10b2035d426b1dcd",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 8651,
+        "sha256": "ac01c29e67e0476740567c86b6132a640ac46fcfb82e3cd5e9ccecc35c1f7836"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/01-inference-system-map.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/01-inference-system-map.md",
-      "bytes": 7448,
-      "sha256": "5cc22ce58a6160e33917e6a9670023a7f6424b06750f389e87098c1b3e612ec9"
+      "bytes": 7434,
+      "sha256": "7402c16c8ecb48f933726c030001a06999cb22871f19567ee1e89131069aad28",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7434,
+        "sha256": "7402c16c8ecb48f933726c030001a06999cb22871f19567ee1e89131069aad28"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/02-reproducible-stack-and-toolchain.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/02-reproducible-stack-and-toolchain.md",
-      "bytes": 7698,
-      "sha256": "bb2c609381007f0a1c24c286432f8b72d7fac3b2f923d46e90f71832abd19251"
+      "bytes": 7690,
+      "sha256": "71b5e4163ff567053361911150f6e669634fc32289d160eaa3ce7f38f42419fc",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7690,
+        "sha256": "71b5e4163ff567053361911150f6e669634fc32289d160eaa3ce7f38f42419fc"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/03-tensor-math-shapes-and-einsum.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/03-tensor-math-shapes-and-einsum.md",
-      "bytes": 7006,
-      "sha256": "55e72c473b041f86cf9b2e8d3ee87dc4baae5b233e2915dafd7fd2e9080743a0"
+      "bytes": 6972,
+      "sha256": "e932c2c81bfc62c3d97975acf8d7c3170f90011117a241674f27acad2c0160a6",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6972,
+        "sha256": "e932c2c81bfc62c3d97975acf8d7c3170f90011117a241674f27acad2c0160a6"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/04-numerical-formats-and-error.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/04-numerical-formats-and-error.md",
-      "bytes": 7506,
-      "sha256": "fbbf749d763776ff78a7e3a93e98237e0375cecfedae980e6136c4837fe303b0"
+      "bytes": 7488,
+      "sha256": "ec8939e8f0c897af6757c01ac3c56c21890e2ff7951b8d03dfbbf145538bc274",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7488,
+        "sha256": "ec8939e8f0c897af6757c01ac3c56c21890e2ff7951b8d03dfbbf145538bc274"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/05-performance-modeling-and-roofline.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/05-performance-modeling-and-roofline.md",
-      "bytes": 7527,
-      "sha256": "af24fbdb8d0a63ab60b5f668b3919b6364d82e901d5c9d87bbc6be7f74d8f457"
+      "bytes": 7501,
+      "sha256": "8ae8d859f2524cffaa996d6d4ca063ec6e2bd6abd5c7e64b880713f9cf33d4b1",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7501,
+        "sha256": "8ae8d859f2524cffaa996d6d4ca063ec6e2bd6abd5c7e64b880713f9cf33d4b1"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/06-transformer-forward-pass.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/06-transformer-forward-pass.md",
-      "bytes": 7094,
-      "sha256": "4ad1fdc720e0b8ff5cc1eea545d1af1a5504ba41123a196620051d888f0f0c90"
+      "bytes": 7064,
+      "sha256": "1b62dca20074fbcee078bcee401505f5bb88ead08f293fbb863e53070277184e",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7064,
+        "sha256": "1b62dca20074fbcee078bcee401505f5bb88ead08f293fbb863e53070277184e"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/07-tokenization-embeddings-and-logits.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/07-tokenization-embeddings-and-logits.md",
-      "bytes": 7409,
-      "sha256": "29c00a79dc6aa1b4e29704a112c2587a3d68c7bb1a612a5e9424391fa73d3304"
+      "bytes": 7391,
+      "sha256": "38182cbd62edb6524e2763f248c1b6653421a2d0376bb211740bd34d3b2c4d31",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7391,
+        "sha256": "38182cbd62edb6524e2763f248c1b6653421a2d0376bb211740bd34d3b2c4d31"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/08-normalization-residuals-and-stability.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/08-normalization-residuals-and-stability.md",
-      "bytes": 7329,
-      "sha256": "ef79f8e5ede5fa8cc6431e465245647eed8f98a87c07dc6a5a06545ead85593c"
+      "bytes": 7319,
+      "sha256": "b22aefd1294fb7dbaba7d2015d5ccf2d2cf602932b894f62e5b7e3c889e3d1be",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7319,
+        "sha256": "b22aefd1294fb7dbaba7d2015d5ccf2d2cf602932b894f62e5b7e3c889e3d1be"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/09-ffn-activations-and-swiglu.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/09-ffn-activations-and-swiglu.md",
       "bytes": 7328,
-      "sha256": "a4a0fd9cd01a94a6b78dd82a5e96f3214c75a9a40ee227a203dd8383e4fa88ca"
+      "sha256": "a4a0fd9cd01a94a6b78dd82a5e96f3214c75a9a40ee227a203dd8383e4fa88ca",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7328,
+        "sha256": "a4a0fd9cd01a94a6b78dd82a5e96f3214c75a9a40ee227a203dd8383e4fa88ca"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/10-mha-masking-and-causal-attention.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/10-mha-masking-and-causal-attention.md",
       "bytes": 7823,
-      "sha256": "4269ae432f07cc836c1c77c166e67e046be12f725d6951eab52899c7d076bafb"
+      "sha256": "4269ae432f07cc836c1c77c166e67e046be12f725d6951eab52899c7d076bafb",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7823,
+        "sha256": "4269ae432f07cc836c1c77c166e67e046be12f725d6951eab52899c7d076bafb"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/11-positional-encoding-rope-and-scaling.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/11-positional-encoding-rope-and-scaling.md",
       "bytes": 8172,
-      "sha256": "0b59a21cf2c0ab1cbcc0d855e297c9a91c53d353c0a5cae1522aa8b96f7fc130"
+      "sha256": "0b59a21cf2c0ab1cbcc0d855e297c9a91c53d353c0a5cae1522aa8b96f7fc130",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8172,
+        "sha256": "0b59a21cf2c0ab1cbcc0d855e297c9a91c53d353c0a5cae1522aa8b96f7fc130"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/12-mqa-gqa-and-kv-cache.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/12-mqa-gqa-and-kv-cache.md",
       "bytes": 7622,
-      "sha256": "40c2b16f51965dd0718b62cd9aad0fa84964a8f4c2f9319798becf2dd8e0eb4c"
+      "sha256": "40c2b16f51965dd0718b62cd9aad0fa84964a8f4c2f9319798becf2dd8e0eb4c",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7622,
+        "sha256": "40c2b16f51965dd0718b62cd9aad0fa84964a8f4c2f9319798becf2dd8e0eb4c"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/13-mixture-of-experts.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/13-mixture-of-experts.md",
       "bytes": 8024,
-      "sha256": "08eefd862d76cf5bcf8b00460757f2059e2be634f2cbb8dd174a2952109416c2"
+      "sha256": "08eefd862d76cf5bcf8b00460757f2059e2be634f2cbb8dd174a2952109416c2",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8024,
+        "sha256": "08eefd862d76cf5bcf8b00460757f2059e2be634f2cbb8dd174a2952109416c2"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/14-long-context-and-memory.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/14-long-context-and-memory.md",
       "bytes": 9021,
-      "sha256": "4dd0411ea6630ecb20c41250cc999752d812dabbab966d52f1b23fdc2785deea"
+      "sha256": "4dd0411ea6630ecb20c41250cc999752d812dabbab966d52f1b23fdc2785deea",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9021,
+        "sha256": "4dd0411ea6630ecb20c41250cc999752d812dabbab966d52f1b23fdc2785deea"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/15-multimodal-inference.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/15-multimodal-inference.md",
       "bytes": 8498,
-      "sha256": "9eb5a1c1d3e3f63395e1e970e67c78a42b259f977f7f92019c8e0d35c32615b1"
+      "sha256": "9eb5a1c1d3e3f63395e1e970e67c78a42b259f977f7f92019c8e0d35c32615b1",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8498,
+        "sha256": "9eb5a1c1d3e3f63395e1e970e67c78a42b259f977f7f92019c8e0d35c32615b1"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/16-ssm-recurrent-and-hybrid-models.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/16-ssm-recurrent-and-hybrid-models.md",
       "bytes": 8808,
-      "sha256": "d7633d75d58d81cdd047461f2ac4592a2ac4f0c73381b7935c718c3dad118bbd"
+      "sha256": "d7633d75d58d81cdd047461f2ac4592a2ac4f0c73381b7935c718c3dad118bbd",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8808,
+        "sha256": "d7633d75d58d81cdd047461f2ac4592a2ac4f0c73381b7935c718c3dad118bbd"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/17-modern-model-architecture-forensics.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/17-modern-model-architecture-forensics.md",
-      "bytes": 8137,
-      "sha256": "3eb7f732264c4261a4a5535ceff35d41eaf37a24d98950a116f68ee5c2c687b2"
+      "bytes": 8103,
+      "sha256": "116793b1a18a04d8681cba210050cfffc9ac791c6b345749039daee0c7e0a578",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8103,
+        "sha256": "116793b1a18a04d8681cba210050cfffc9ac791c6b345749039daee0c7e0a578"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/18-quantization-fundamentals.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/18-quantization-fundamentals.md",
-      "bytes": 7364,
-      "sha256": "98f1f0972ed84b72b234ca484c3b018337cc188cd8afe6f6b16b99dc61386563"
+      "bytes": 7316,
+      "sha256": "2d52fd8ac9ba97daa5900d2b5b6b61ba447e4a085c1e684f36a08f46287aa07e",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7316,
+        "sha256": "2d52fd8ac9ba97daa5900d2b5b6b61ba447e4a085c1e684f36a08f46287aa07e"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/19-calibration-error-metrics-and-evaluation.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/19-calibration-error-metrics-and-evaluation.md",
-      "bytes": 7668,
-      "sha256": "8a142a62dbeae9b1875f133a1e4de4790e89fc0dbc1a78f5849b394e9772a110"
+      "bytes": 7646,
+      "sha256": "d969b86b08bcb13c54f87b6c7b9c166a6be75bb1cbacfdc2c0a0e064693697c2",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7646,
+        "sha256": "d969b86b08bcb13c54f87b6c7b9c166a6be75bb1cbacfdc2c0a0e064693697c2"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/20-int8-static-dynamic-and-smoothquant.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/20-int8-static-dynamic-and-smoothquant.md",
-      "bytes": 7569,
-      "sha256": "f76e6f2d00187f0bee7f003c4c119a96144cf7c3a3000f7d206663b268099fb8"
+      "bytes": 7523,
+      "sha256": "2041c18c10ea7f16ac81a7fe70d909401840f6d4a896fd1d34d2a14d2cc8f4f7",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7523,
+        "sha256": "2041c18c10ea7f16ac81a7fe70d909401840f6d4a896fd1d34d2a14d2cc8f4f7"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/21-weight-only-int8-int4-and-packing.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/21-weight-only-int8-int4-and-packing.md",
-      "bytes": 7048,
-      "sha256": "716d4b64062070e7562056783cb654a26ef2aae8dd0e33c72a76533138fb8d8f"
+      "bytes": 6996,
+      "sha256": "2720f60441a04951b5bdd772c47be98caf5e84fae9458c3a776a9db0085a8d8a",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6996,
+        "sha256": "2720f60441a04951b5bdd772c47be98caf5e84fae9458c3a776a9db0085a8d8a"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/22-gptq-second-order-ptq.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/22-gptq-second-order-ptq.md",
-      "bytes": 7175,
-      "sha256": "9eedc33492dc0bbccc9ec9044b97db1f1ad1d8865cba0a854b8f84e2b7f0ee93"
+      "bytes": 7145,
+      "sha256": "2fc12b0150466739e378643c5583e00bb133f7aafc3930424554d9cff1e35f4b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7145,
+        "sha256": "2fc12b0150466739e378643c5583e00bb133f7aafc3930424554d9cff1e35f4b"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/23-awq-activation-aware-quantization.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/23-awq-activation-aware-quantization.md",
-      "bytes": 6867,
-      "sha256": "68f5a6c7b449b5640a6094bd621f5f51b79a087a4c4aaa7dc92d2f5105974e55"
+      "bytes": 6829,
+      "sha256": "4bd7c8f2d6d84c8b6abecfc1ae0abf0539eaea8ffc4642734c47e7de4ec2e6e8",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6829,
+        "sha256": "4bd7c8f2d6d84c8b6abecfc1ae0abf0539eaea8ffc4642734c47e7de4ec2e6e8"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/24-low-bit-formats-nf4-codebooks-and-gguf.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/24-low-bit-formats-nf4-codebooks-and-gguf.md",
-      "bytes": 6988,
-      "sha256": "9df577e1bd38124a34a0a5db9314a9bf0c36b59e755a28bdf365f937cf20a7c5"
+      "bytes": 6978,
+      "sha256": "84682d4353aed4a4b8a7777e9cd89d12c2ce705fea1bfdc488e61738029bb256",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6978,
+        "sha256": "84682d4353aed4a4b8a7777e9cd89d12c2ce705fea1bfdc488e61738029bb256"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/25-fp8-training-and-inference.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/25-fp8-training-and-inference.md",
-      "bytes": 7210,
-      "sha256": "fe36037d3d4fcad89c1c48143c141d06ba3883221530c3cc27426ae94f910e8d"
+      "bytes": 7196,
+      "sha256": "04bee45ed3822833d91996808ae462add58c1446548f0598c4dd7360b22914d1",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7196,
+        "sha256": "04bee45ed3822833d91996808ae462add58c1446548f0598c4dd7360b22914d1"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/26-microscaling-mxfp4-and-nvfp4.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/26-microscaling-mxfp4-and-nvfp4.md",
-      "bytes": 7373,
-      "sha256": "8c8a16bc2e51420d693008ccdcf06b04772c53eea649693585e2b7a7140a3aea"
+      "bytes": 7355,
+      "sha256": "cbca51ab07fc528171268cfe0bed0572f27b1f85a880f49f68e681e23298638d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7355,
+        "sha256": "cbca51ab07fc528171268cfe0bed0572f27b1f85a880f49f68e681e23298638d"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/27-kv-cache-quantization.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/27-kv-cache-quantization.md",
-      "bytes": 7363,
-      "sha256": "98e1fe75326f25678fbdde0bee5e80adb8b9fcb91eb4a9ba1fbbdf081b613fb1"
+      "bytes": 7333,
+      "sha256": "a31ae50efc6b0f5be90526d49f317c5a8f4ce589211a26b395599d5e9b6b279b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7333,
+        "sha256": "a31ae50efc6b0f5be90526d49f317c5a8f4ce589211a26b395599d5e9b6b279b"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/28-quantized-kernel-and-system-integration.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/28-quantized-kernel-and-system-integration.md",
-      "bytes": 7882,
-      "sha256": "eb13e10ec8d40b6643731a0e04485874fd18a47c9a138bf781f0f3116bd03e22"
+      "bytes": 7874,
+      "sha256": "1b70e695c7fd7f517394a13020f614c34558ab1ab4a683bf179bc2d14a7b334d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7874,
+        "sha256": "1b70e695c7fd7f517394a13020f614c34558ab1ab4a683bf179bc2d14a7b334d"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/29-attention-io-complexity-and-online-softmax.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/29-attention-io-complexity-and-online-softmax.md",
-      "bytes": 6747,
-      "sha256": "c408526484a243b7ec7518f0d55ce247539ee7c9de0199d844ac6b3bf497456d"
+      "bytes": 6707,
+      "sha256": "aed075617ca60f188b58cb9b4a1623573a1a9ab72a2e6800bad978f80ebee3f6",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 6707,
+        "sha256": "aed075617ca60f188b58cb9b4a1623573a1a9ab72a2e6800bad978f80ebee3f6"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/30-flashattention-evolution.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/30-flashattention-evolution.md",
-      "bytes": 7368,
-      "sha256": "cb9ec1283d2c90b9b6080519ecd97a73f4c0ae3f8ea3186dba2d35ed001171e6"
+      "bytes": 7362,
+      "sha256": "6771754a309eee6f78948b6193c7e4e5186656a0fef0784577b4f2b6b9733a99",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7362,
+        "sha256": "6771754a309eee6f78948b6193c7e4e5186656a0fef0784577b4f2b6b9733a99"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/31-pagedattention-and-memory-management.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/31-pagedattention-and-memory-management.md",
-      "bytes": 7485,
-      "sha256": "aa71e647cb820735830549f7c00607407171970c3ca3039f8cd640dbc7f56c36"
+      "bytes": 7467,
+      "sha256": "61a991ba653a55835f43500e4011c13f5a2dc0135bc36840960ca930a82e0ebd",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7467,
+        "sha256": "61a991ba653a55835f43500e4011c13f5a2dc0135bc36840960ca930a82e0ebd"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/32-decoding-sampling-and-logits-processing.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/32-decoding-sampling-and-logits-processing.md",
-      "bytes": 8038,
-      "sha256": "5638d9fee216c4c8aaeaacad4c5f33c4c8f1a16befd2248d80f5b125e14f3312"
+      "bytes": 8006,
+      "sha256": "2875a21cf4b816e3058d528a8d3b2b3e1859851a9a5259a5c0a82fcb974ca8f5",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8006,
+        "sha256": "2875a21cf4b816e3058d528a8d3b2b3e1859851a9a5259a5c0a82fcb974ca8f5"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/33-speculative-decoding.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/33-speculative-decoding.md",
-      "bytes": 7734,
-      "sha256": "a853643a75cd76a6cc5311e03c4bb7218f4ff08321ccead21bbfc04a3fdc12a4"
+      "bytes": 7700,
+      "sha256": "fcc2631c5991dabb7fda3a5aec3860a590142c8863b0c2f87b88efaa39eb9f48",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7700,
+        "sha256": "fcc2631c5991dabb7fda3a5aec3860a590142c8863b0c2f87b88efaa39eb9f48"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/34-continuous-batching-chunked-prefill-and-prefix-cache.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/34-continuous-batching-chunked-prefill-and-prefix-cache.md",
-      "bytes": 7749,
-      "sha256": "bfdfc67340bb0221b1691792752902aba5c753b59cc0203bddee3446eb202d90"
+      "bytes": 7737,
+      "sha256": "6223fc29b109a4ca578b87bff3da696b829fe710bd23075f55b95a3b3fe0664b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7737,
+        "sha256": "6223fc29b109a4ca578b87bff3da696b829fe710bd23075f55b95a3b3fe0664b"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/35-gpu-architecture-and-blackwell.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/35-gpu-architecture-and-blackwell.md",
-      "bytes": 8079,
-      "sha256": "40c1f765cc30edbc41839790d69e8de65d6e916e94a0742250e3105132614774"
+      "bytes": 8073,
+      "sha256": "0dbe9b3abbb553791335c6e0b06a7b7a1bbe89e170f6ce0529df8dba367f2340",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8073,
+        "sha256": "0dbe9b3abbb553791335c6e0b06a7b7a1bbe89e170f6ce0529df8dba367f2340"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/36-cuda-execution-memory-and-streams.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/36-cuda-execution-memory-and-streams.md",
       "bytes": 8325,
-      "sha256": "88e27254baa07cb3c5ab0e169f004e2e755150932a77f2db5fb8f11986b16c54"
+      "sha256": "c701c5c87e6e91bfcdc62e11fba20c4145b1bb946cfacd3171d516f04ac79be1",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8325,
+        "sha256": "c701c5c87e6e91bfcdc62e11fba20c4145b1bb946cfacd3171d516f04ac79be1"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/37-gemm-and-tensor-cores.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/37-gemm-and-tensor-cores.md",
-      "bytes": 8870,
-      "sha256": "6862a4d681df958fe4666b72feec2bc600745ce40d351cec03bef0f1663b8964"
+      "bytes": 8838,
+      "sha256": "c06e8729213ab08db6e0f31ad2bf7e30cb25dd8a118969aeebc73fc9f39fd42b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8838,
+        "sha256": "c06e8729213ab08db6e0f31ad2bf7e30cb25dd8a118969aeebc73fc9f39fd42b"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/38-tiling-pipelining-and-fusion.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/38-tiling-pipelining-and-fusion.md",
-      "bytes": 9120,
-      "sha256": "892d6a64ca39c7573f47acd52fd8552356f9b3e082ffdd8f1d43fbacd9b294a5"
+      "bytes": 9076,
+      "sha256": "b25e6a611d3b29f006a8ebcc3675068626ffb53f6524ab68ae63fbd6fe774a10",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9076,
+        "sha256": "b25e6a611d3b29f006a8ebcc3675068626ffb53f6524ab68ae63fbd6fe774a10"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/39-triton-kernels.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/39-triton-kernels.md",
-      "bytes": 9272,
-      "sha256": "88db41f10a5c441f16a3253d4e9a8bc43ef52b8b0b3cf58319e519c33c1605ea"
+      "bytes": 9250,
+      "sha256": "efa9f9a883cae0346eebb989e4f1d7f48ea250bad4833c9519287b8190b66849",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9250,
+        "sha256": "efa9f9a883cae0346eebb989e4f1d7f48ea250bad4833c9519287b8190b66849"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/40-cutlass-and-cute.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/40-cutlass-and-cute.md",
-      "bytes": 9096,
-      "sha256": "bd62d8aaec4324cf16f1beae84accc02ddd19ce1792bfc87f75ab5efe4d3981b"
+      "bytes": 9078,
+      "sha256": "77a47b054fe27aaaea1dc0b8313fe79c4e2602d7436f13ef82b093726802f295",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9078,
+        "sha256": "77a47b054fe27aaaea1dc0b8313fe79c4e2602d7436f13ef82b093726802f295"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/41-pytorch-custom-operators.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/41-pytorch-custom-operators.md",
       "bytes": 7076,
-      "sha256": "77aacfafe4f66d77c9c611707aacd33b231e4c46065883b74947ad038b529424"
+      "sha256": "21da8bd8f9b0c2e5152cd0bbab1d3e14af8dc63780cdc923548838b52a96d0de",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7076,
+        "sha256": "21da8bd8f9b0c2e5152cd0bbab1d3e14af8dc63780cdc923548838b52a96d0de"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/42-compiler-stack-dynamo-inductor-and-triton.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/42-compiler-stack-dynamo-inductor-and-triton.md",
-      "bytes": 7979,
-      "sha256": "0049dfe7e795b7a2c709590ae77b84e27f26b8055e1dafde5e8bf779ea374035"
+      "bytes": 7977,
+      "sha256": "5fc71924cff6bde11fc4513b7d2c035388298e8cda16c988a850e848d40b056d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7977,
+        "sha256": "5fc71924cff6bde11fc4513b7d2c035388298e8cda16c988a850e848d40b056d"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/43-build-jit-ninja-cmake-and-abi.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/43-build-jit-ninja-cmake-and-abi.md",
       "bytes": 7794,
-      "sha256": "3a50957ba529ff7981bcfcbf6e316d718e79a0830eb163485b4fb8c7023ac024"
+      "sha256": "3a50957ba529ff7981bcfcbf6e316d718e79a0830eb163485b4fb8c7023ac024",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7794,
+        "sha256": "3a50957ba529ff7981bcfcbf6e316d718e79a0830eb163485b4fb8c7023ac024"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/44-profiling-benchmarking-and-correctness.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/44-profiling-benchmarking-and-correctness.md",
-      "bytes": 7688,
-      "sha256": "b882311c198eed3a3d29c2adcd2988deb985a725f512e171390ac04c9e9b0632"
+      "bytes": 7680,
+      "sha256": "8f76142c8e66c35eff4f2c26a544e3f59b211a354e590070eced2c4fbe663cba",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7680,
+        "sha256": "8f76142c8e66c35eff4f2c26a544e3f59b211a354e590070eced2c4fbe663cba"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/45-distributed-inference-parallelism.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/45-distributed-inference-parallelism.md",
-      "bytes": 7416,
-      "sha256": "0f54524d35b3e1183cd89d6c01a987fe4574d10d758f2a864f13e2e4c748602c"
+      "bytes": 7368,
+      "sha256": "ad34386d0411386bae0af08888f9cf0abb2f75d48a1b5d92a7809a3326644f1c",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7368,
+        "sha256": "ad34386d0411386bae0af08888f9cf0abb2f75d48a1b5d92a7809a3326644f1c"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/46-vllm-internals-and-contributions.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/46-vllm-internals-and-contributions.md",
       "bytes": 7972,
-      "sha256": "93f08b8693a22264beb47d0ed5a6ee9f51a3f76f03394ebfab2c9dc64dd258de"
+      "sha256": "93f08b8693a22264beb47d0ed5a6ee9f51a3f76f03394ebfab2c9dc64dd258de",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7972,
+        "sha256": "93f08b8693a22264beb47d0ed5a6ee9f51a3f76f03394ebfab2c9dc64dd258de"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/47-sglang-internals-and-contributions.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/47-sglang-internals-and-contributions.md",
-      "bytes": 8852,
-      "sha256": "39285d9d9d9926c43bfd7f3082f4f2e989e35d6210432ec450b7ac3d47e01fd0"
+      "bytes": 8846,
+      "sha256": "16fc0a2c01e28e2879c60f83e84fda8f8f432691e7dd7f4d273f549a07b2834f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8846,
+        "sha256": "16fc0a2c01e28e2879c60f83e84fda8f8f432691e7dd7f4d273f549a07b2834f"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/modules/48-llamacpp-ggml-internals-and-contributions.md",
       "archived_path": "originals/inference-engineering-curriculum/modules/48-llamacpp-ggml-internals-and-contributions.md",
-      "bytes": 9223,
-      "sha256": "ebe1238b3105d9e2ab84168a0830c3f32a57d8b918cd7434dba0a5cf37d001a3"
+      "bytes": 9221,
+      "sha256": "987c5c79b2f80ce5512be7e6ddf3ddc199e15fee9dbaa8aad176aa1d4e8323ed",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9221,
+        "sha256": "987c5c79b2f80ce5512be7e6ddf3ddc199e15fee9dbaa8aad176aa1d4e8323ed"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/projects/01-reference-decoder.md",
       "archived_path": "originals/inference-engineering-curriculum/projects/01-reference-decoder.md",
-      "bytes": 3873,
-      "sha256": "959e2b0c4340bb872f5bc0ffae473e4c610801cc7643d37facbd44bc6842c626"
+      "bytes": 3869,
+      "sha256": "eb5add0a4a0272af771a05972e122c85b4c8e492ee4c1adb5b7665c2fdeff9e8",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 3868,
+        "sha256": "3014158ce28ca40c0a8e4676c42797e8f94ca3b12f6519487c4ebb04ad4f12ff"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/projects/02-quantization-workbench.md",
       "archived_path": "originals/inference-engineering-curriculum/projects/02-quantization-workbench.md",
       "bytes": 4114,
-      "sha256": "0d18131eac03aedacfdd3142be381c982576de9b5bf0ea7c43da41ff2a1dcc3a"
+      "sha256": "011c7b8d0a017c0f635553eec5501301c9bd81f7536b2e28574d8dc15b30d8df",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 4113,
+        "sha256": "fd4c4c9cf7f9c5deecc4c5fbecf4f68c924ba140f35a856c187db87595900b1d"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/projects/03-kernel-optimization-suite.md",
       "archived_path": "originals/inference-engineering-curriculum/projects/03-kernel-optimization-suite.md",
-      "bytes": 3993,
-      "sha256": "ed032b7af2ec35e9ff6be1464f83b0f9d3e12c610ba51c128e42644acd583cf6"
+      "bytes": 3987,
+      "sha256": "2ffd4b3b7b333a84ce7a9729f212f3693c5869c2cb5b4b1b23b58b56e473661d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 3986,
+        "sha256": "fc4d8f6287426bbc3e43f1615d6a903ba1e5d294fd04329504c0c921c27c8425"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/projects/04-mini-serving-engine.md",
       "archived_path": "originals/inference-engineering-curriculum/projects/04-mini-serving-engine.md",
       "bytes": 3913,
-      "sha256": "5ba61809f83bef379d4037c1ea209bdb0cc29064bcd8ac48b99cd671d944487d"
+      "sha256": "5ba61809f83bef379d4037c1ea209bdb0cc29064bcd8ac48b99cd671d944487d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 3912,
+        "sha256": "769d0ae072218ab204b25fda41f1e11193d10e7cd4878fdbc115526171481522"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/projects/05-modern-model-port.md",
       "archived_path": "originals/inference-engineering-curriculum/projects/05-modern-model-port.md",
       "bytes": 3742,
-      "sha256": "4ebd9e8ffa0463f4af86efd2088a432481e81af73daadead5d43add8c4dfbe86"
+      "sha256": "4ebd9e8ffa0463f4af86efd2088a432481e81af73daadead5d43add8c4dfbe86",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 3741,
+        "sha256": "12a5cdce5357637129896474c50ac10f32f2332c19ebb5385634440d35522b30"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/projects/06-upstream-contribution.md",
       "archived_path": "originals/inference-engineering-curriculum/projects/06-upstream-contribution.md",
       "bytes": 3847,
-      "sha256": "ca558d605acfc3d393d9cead8eb57b854a04a0c90961f82fc1c6e833397a596a"
+      "sha256": "ca558d605acfc3d393d9cead8eb57b854a04a0c90961f82fc1c6e833397a596a",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 3846,
+        "sha256": "bd2d0371d94ffa7df97471f8cc1dc9ae92f411c595924d5e05d0c41447ed80dc"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/projects/README.md",
       "archived_path": "originals/inference-engineering-curriculum/projects/README.md",
       "bytes": 1546,
-      "sha256": "953aa8e97f04e3bf14c48235fd9f9cc993334227ff84d97ef49d702e8e1d51da"
+      "sha256": "953aa8e97f04e3bf14c48235fd9f9cc993334227ff84d97ef49d702e8e1d51da",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 1545,
+        "sha256": "fb310643c9291f3090b13443a16cd3bd079bf43cdf8c7a923c793c2410a71c55"
+      }
     },
     {
       "original_path": "inference-engineering-curriculum/resources/PRIMARY_SOURCES.md",
@@ -1038,19 +1468,34 @@
       "original_path": "pytorch-systems-and-deployment-curriculum/MODULE_INDEX.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/MODULE_INDEX.md",
       "bytes": 8922,
-      "sha256": "3c8341adbf1747ad21bafdad1cbdf5953f3b5e07b12cd4dfcdb101730c86d06d"
+      "sha256": "3c8341adbf1747ad21bafdad1cbdf5953f3b5e07b12cd4dfcdb101730c86d06d",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 8922,
+        "sha256": "3c8341adbf1747ad21bafdad1cbdf5953f3b5e07b12cd4dfcdb101730c86d06d"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/README.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/README.md",
       "bytes": 11355,
-      "sha256": "d045f4aaade1bec0514702395599cbace66c6994cb0f3500a128f978ffcd853d"
+      "sha256": "d045f4aaade1bec0514702395599cbace66c6994cb0f3500a128f978ffcd853d",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 11355,
+        "sha256": "d045f4aaade1bec0514702395599cbace66c6994cb0f3500a128f978ffcd853d"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/ROADMAP.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/ROADMAP.md",
       "bytes": 6658,
-      "sha256": "5613bf07a35289718bd6bb89747022e019b507a1b0949fc753a90e126e55272a"
+      "sha256": "5613bf07a35289718bd6bb89747022e019b507a1b0949fc753a90e126e55272a",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 6658,
+        "sha256": "5613bf07a35289718bd6bb89747022e019b507a1b0949fc753a90e126e55272a"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/WHAT_NOT_TO_MISS.md",
@@ -1061,416 +1506,761 @@
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/01-systems-workflow-for-pytorch.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/01-systems-workflow-for-pytorch.md",
-      "bytes": 9583,
-      "sha256": "e6e14a7a50076d7aa3fc3b6704ae7b98a5808b0fd6a2ba2ce268c5e7f4835956"
+      "bytes": 9567,
+      "sha256": "f563ca059064d7c3806fffe436edf337786a558908b49a74d69565686c0a8f00",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9567,
+        "sha256": "f563ca059064d7c3806fffe436edf337786a558908b49a74d69565686c0a8f00"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/02-reproducible-python-cuda-and-packaging.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/02-reproducible-python-cuda-and-packaging.md",
-      "bytes": 9794,
-      "sha256": "b349a99298d50f3c99b41486febaa7e1c0c6c32b4e675fdb3a36389a5c8b6a4d"
+      "bytes": 9792,
+      "sha256": "78ffca08a5d07ac5db99ba720c7190da479b1be91e8d8fa9675a5759648e4ab6",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9792,
+        "sha256": "78ffca08a5d07ac5db99ba720c7190da479b1be91e8d8fa9675a5759648e4ab6"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/03-python-performance-and-data-model.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/03-python-performance-and-data-model.md",
-      "bytes": 10017,
-      "sha256": "01d6cd079984828bf38b317fc3882ea6b823fd0bf502e5201804b6083bb1eee6"
+      "bytes": 10015,
+      "sha256": "1041e3039820d4a752efdfb72e573f66a82a6d0d160959bd6ee427595c0c9325",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 10015,
+        "sha256": "1041e3039820d4a752efdfb72e573f66a82a6d0d160959bd6ee427595c0c9325"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/04-tensor-math-and-numerical-contracts.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/04-tensor-math-and-numerical-contracts.md",
-      "bytes": 10171,
-      "sha256": "5f8415282721735c4288ebcd7dc0c2e84fd16b9b987569eb858f5dc32dac130d"
+      "bytes": 10157,
+      "sha256": "b6139a9a79da09940b6a507a78e477d7269ad6ab2576f41aa2f14311ce126238",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 10157,
+        "sha256": "b6139a9a79da09940b6a507a78e477d7269ad6ab2576f41aa2f14311ce126238"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/05-testing-debugging-and-benchmark-discipline.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/05-testing-debugging-and-benchmark-discipline.md",
       "bytes": 10254,
-      "sha256": "303b367b6752e225932e03dbe5e43922655d044daebefe3f97e344c298b80055"
+      "sha256": "303b367b6752e225932e03dbe5e43922655d044daebefe3f97e344c298b80055",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 10254,
+        "sha256": "303b367b6752e225932e03dbe5e43922655d044daebefe3f97e344c298b80055"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/06-framework-landscape-and-interoperability.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/06-framework-landscape-and-interoperability.md",
-      "bytes": 10256,
-      "sha256": "aacc60df13ce6d871846d5cbb3fd1b699f5f8e2fa45a87e82f5083e12e241d4d"
+      "bytes": 10246,
+      "sha256": "f9a0d9f92bc050c4c4514c3deb977ac3c24490ec0d2f79a552d62eae3178cc88",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 10246,
+        "sha256": "f9a0d9f92bc050c4c4514c3deb977ac3c24490ec0d2f79a552d62eae3178cc88"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/07-tensor-storage-views-strides-and-layouts.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/07-tensor-storage-views-strides-and-layouts.md",
-      "bytes": 10192,
-      "sha256": "3d0bbdd0a4b3a841f814201acbc4d91065b76848ffb622bf0ad8810dd2d41eec"
+      "bytes": 10188,
+      "sha256": "e7cc5d4bf2218df4c792d5bfcb3820b2f78908e2a31bcfe9d91239b9b6bceb34",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 10188,
+        "sha256": "e7cc5d4bf2218df4c792d5bfcb3820b2f78908e2a31bcfe9d91239b9b6bceb34"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/08-shapes-indexing-broadcasting-and-einsum.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/08-shapes-indexing-broadcasting-and-einsum.md",
       "bytes": 8827,
-      "sha256": "55d9ddc651d2808132434018d6ba813aa8cf71908251c84584eb1bab283e8e71"
+      "sha256": "55d9ddc651d2808132434018d6ba813aa8cf71908251c84584eb1bab283e8e71",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8827,
+        "sha256": "55d9ddc651d2808132434018d6ba813aa8cf71908251c84584eb1bab283e8e71"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/09-devices-dtypes-memory-and-streams.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/09-devices-dtypes-memory-and-streams.md",
       "bytes": 9405,
-      "sha256": "e6903415cf751e29daa4afa89b538cab14601ba768069842d6766ffc4c8659a7"
+      "sha256": "e6903415cf751e29daa4afa89b538cab14601ba768069842d6766ffc4c8659a7",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9405,
+        "sha256": "e6903415cf751e29daa4afa89b538cab14601ba768069842d6766ffc4c8659a7"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/10-autograd-engine-and-gradient-modes.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/10-autograd-engine-and-gradient-modes.md",
       "bytes": 9158,
-      "sha256": "097a67732b92a295148f312ed5c7bda72d283a59eb1bfaa7640554aab2bd769a"
+      "sha256": "097a67732b92a295148f312ed5c7bda72d283a59eb1bfaa7640554aab2bd769a",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9158,
+        "sha256": "097a67732b92a295148f312ed5c7bda72d283a59eb1bfaa7640554aab2bd769a"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/11-modules-parameters-buffers-hooks-and-state.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/11-modules-parameters-buffers-hooks-and-state.md",
       "bytes": 9640,
-      "sha256": "011524e2523c349cb59350d9e460da7206570a515eb01bee7c6b90cf2a600084"
+      "sha256": "011524e2523c349cb59350d9e460da7206570a515eb01bee7c6b90cf2a600084",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9640,
+        "sha256": "011524e2523c349cb59350d9e460da7206570a515eb01bee7c6b90cf2a600084"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/12-torch-nn-functional-and-dispatch-semantics.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/12-torch-nn-functional-and-dispatch-semantics.md",
       "bytes": 9586,
-      "sha256": "4b751763eaa0889edd8305e1c3d80321390c89f06889c4a5562881696a8b434d"
+      "sha256": "4b751763eaa0889edd8305e1c3d80321390c89f06889c4a5562881696a8b434d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9586,
+        "sha256": "4b751763eaa0889edd8305e1c3d80321390c89f06889c4a5562881696a8b434d"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/13-data-pipelines-datasets-and-dataloaders.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/13-data-pipelines-datasets-and-dataloaders.md",
       "bytes": 9736,
-      "sha256": "af7a94bd8ce101f78d3e4f9e5145a7c74d1efee6242c5d1bf0f6337e6a048e1b"
+      "sha256": "af7a94bd8ce101f78d3e4f9e5145a7c74d1efee6242c5d1bf0f6337e6a048e1b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9736,
+        "sha256": "af7a94bd8ce101f78d3e4f9e5145a7c74d1efee6242c5d1bf0f6337e6a048e1b"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/14-optimizers-schedulers-and-training-state.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/14-optimizers-schedulers-and-training-state.md",
       "bytes": 9559,
-      "sha256": "80ee78fbbe7ac5d9e1e31ba12e6baed80ab1034f11c525b3778131a2067c7a36"
+      "sha256": "80ee78fbbe7ac5d9e1e31ba12e6baed80ab1034f11c525b3778131a2067c7a36",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9559,
+        "sha256": "80ee78fbbe7ac5d9e1e31ba12e6baed80ab1034f11c525b3778131a2067c7a36"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/15-randomness-determinism-and-reproducibility.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/15-randomness-determinism-and-reproducibility.md",
       "bytes": 9130,
-      "sha256": "fdea9dd39c60e0f89d964ef40bb9fc29d04796a0ecf30af55723744ebb432410"
+      "sha256": "fdea9dd39c60e0f89d964ef40bb9fc29d04796a0ecf30af55723744ebb432410",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9130,
+        "sha256": "fdea9dd39c60e0f89d964ef40bb9fc29d04796a0ecf30af55723744ebb432410"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/16-serialization-checkpoints-and-model-artifacts.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/16-serialization-checkpoints-and-model-artifacts.md",
       "bytes": 9654,
-      "sha256": "e249ff7d4e1337b8571c6bac437b1a04ef8fd6a63baab8ce09be851102b150b7"
+      "sha256": "e249ff7d4e1337b8571c6bac437b1a04ef8fd6a63baab8ce09be851102b150b7",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9654,
+        "sha256": "e249ff7d4e1337b8571c6bac437b1a04ef8fd6a63baab8ce09be851102b150b7"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/17-torch-func-vmap-and-functional-transforms.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/17-torch-func-vmap-and-functional-transforms.md",
       "bytes": 8634,
-      "sha256": "23d858bc181c41c4295cbf04fb1d701791492fa27e6adf2f0c8d39b10a1045c5"
+      "sha256": "23d858bc181c41c4295cbf04fb1d701791492fa27e6adf2f0c8d39b10a1045c5",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8634,
+        "sha256": "23d858bc181c41c4295cbf04fb1d701791492fa27e6adf2f0c8d39b10a1045c5"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/18-pytorch-profiler-memory-and-diagnostics.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/18-pytorch-profiler-memory-and-diagnostics.md",
       "bytes": 9443,
-      "sha256": "abc368c2c02c55015169ef8a71c150f7175e226dfe968479bbaf6bfb933e6754"
+      "sha256": "abc368c2c02c55015169ef8a71c150f7175e226dfe968479bbaf6bfb933e6754",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9443,
+        "sha256": "abc368c2c02c55015169ef8a71c150f7175e226dfe968479bbaf6bfb933e6754"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/19-minimal-training-engine.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/19-minimal-training-engine.md",
       "bytes": 8894,
-      "sha256": "5039bd7091ac881793479452b15435a5cae41c54cfb5083916cf383553b7c1ec"
+      "sha256": "5039bd7091ac881793479452b15435a5cae41c54cfb5083916cf383553b7c1ec",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8894,
+        "sha256": "5039bd7091ac881793479452b15435a5cae41c54cfb5083916cf383553b7c1ec"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/20-transformer-in-pytorch.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/20-transformer-in-pytorch.md",
       "bytes": 8961,
-      "sha256": "27eeb52012296674903365546c5e232f90b5840c39b408a0c18b07bb986214e1"
+      "sha256": "27eeb52012296674903365546c5e232f90b5840c39b408a0c18b07bb986214e1",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8961,
+        "sha256": "27eeb52012296674903365546c5e232f90b5840c39b408a0c18b07bb986214e1"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/21-attention-kv-cache-and-pytorch-bridge.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/21-attention-kv-cache-and-pytorch-bridge.md",
       "bytes": 9804,
-      "sha256": "7fb06deeaffa8acdbddd53536c411f5a3f12af8691f1f0acd0d330ea1016395d"
+      "sha256": "7fb06deeaffa8acdbddd53536c411f5a3f12af8691f1f0acd0d330ea1016395d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9804,
+        "sha256": "7fb06deeaffa8acdbddd53536c411f5a3f12af8691f1f0acd0d330ea1016395d"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/22-automatic-mixed-precision-and-numerical-stability.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/22-automatic-mixed-precision-and-numerical-stability.md",
-      "bytes": 8167,
-      "sha256": "15df06f48e35e241f1d48969aaa7b4918d83607ff756ee9d9bebc7daeadc931e"
+      "bytes": 8151,
+      "sha256": "572db96d4bf10be7aa959c5199135c9c6287c1710c383e6ab4530bad01e3858d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8151,
+        "sha256": "572db96d4bf10be7aa959c5199135c9c6287c1710c383e6ab4530bad01e3858d"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/23-torchtune-recipes-and-finetuning.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/23-torchtune-recipes-and-finetuning.md",
-      "bytes": 7827,
-      "sha256": "29959fde2b9979e61c4f7737a30e3f25162e380229e108d9a322b6875482274a"
+      "bytes": 7817,
+      "sha256": "3c870e96c8da541076ac285c01eeb2520c94d7196cd80e93ec8a53430336735b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7817,
+        "sha256": "3c870e96c8da541076ac285c01eeb2520c94d7196cd80e93ec8a53430336735b"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/24-torchao-quantization-sparsity-and-low-bit.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/24-torchao-quantization-sparsity-and-low-bit.md",
       "bytes": 8226,
-      "sha256": "2567829cdc0c806e29d1132cd0902e587e924aa41f887e881f16feb9ffa4854f"
+      "sha256": "9e61c501ccb4acfa5760394c99c299d13c27ec9b29ebbd10c65299be23795694",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8226,
+        "sha256": "9e61c501ccb4acfa5760394c99c299d13c27ec9b29ebbd10c65299be23795694"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/25-torchvision-and-vision-model-engineering.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/25-torchvision-and-vision-model-engineering.md",
-      "bytes": 7921,
-      "sha256": "d9397cd3e75befc0371d743b88683e66c478ea565b9c78d8b43e5be13174fc0d"
+      "bytes": 7915,
+      "sha256": "90fafadf972e7e131132980f24f59d9c93d62b4b341a5256c1a673e35dc7e707",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7915,
+        "sha256": "90fafadf972e7e131132980f24f59d9c93d62b4b341a5256c1a673e35dc7e707"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/26-torchaudio-and-streaming-audio.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/26-torchaudio-and-streaming-audio.md",
-      "bytes": 7926,
-      "sha256": "03e20cf39930e93f03aed6bf43f16a841679e2f2cc5f4a9c270b2d98b1d0ca83"
+      "bytes": 7908,
+      "sha256": "3c23db78a26f0696efebaf6a87313fa3611189da47910c3751285a641a4bd29d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7908,
+        "sha256": "3c23db78a26f0696efebaf6a87313fa3611189da47910c3751285a641a4bd29d"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/27-multimodal-models-and-processors.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/27-multimodal-models-and-processors.md",
-      "bytes": 7787,
-      "sha256": "8d110827114c3dc8f733a191f4798283619a72d6859fa16ae8972bd114b6b517"
+      "bytes": 7777,
+      "sha256": "3823ccddac9f22f8f6c0c39c42f4a9c3712b6a09a3d4b5ae9ca0858d01192d87",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7777,
+        "sha256": "3823ccddac9f22f8f6c0c39c42f4a9c3712b6a09a3d4b5ae9ca0858d01192d87"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/28-evaluation-quality-and-experiment-tracking.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/28-evaluation-quality-and-experiment-tracking.md",
-      "bytes": 7754,
-      "sha256": "6d1f873f40e2ba7a1d1a9ff11a32d7d4a702ad3cc9e50c8b2bd676571ac49a05"
+      "bytes": 7752,
+      "sha256": "f677a2f421d934ac7d1d4841a651c78d0fe4a8fac9d85911e130387dfc8eee78",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7752,
+        "sha256": "f677a2f421d934ac7d1d4841a651c78d0fe4a8fac9d85911e130387dfc8eee78"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/29-fx-graphs-and-program-transforms.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/29-fx-graphs-and-program-transforms.md",
       "bytes": 8062,
-      "sha256": "70cb985a95cd139e057d2b2626390b46ac1cb83c46e8b32e8a29cac7a22dd64d"
+      "sha256": "70cb985a95cd139e057d2b2626390b46ac1cb83c46e8b32e8a29cac7a22dd64d",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8062,
+        "sha256": "70cb985a95cd139e057d2b2626390b46ac1cb83c46e8b32e8a29cac7a22dd64d"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/30-torch-compile-and-torchdynamo.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/30-torch-compile-and-torchdynamo.md",
       "bytes": 8384,
-      "sha256": "2bcc64d9d94c538b1830d75aeb1222362d3b70eb1877076c86160915bd9722ff"
+      "sha256": "2bcc64d9d94c538b1830d75aeb1222362d3b70eb1877076c86160915bd9722ff",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8384,
+        "sha256": "2bcc64d9d94c538b1830d75aeb1222362d3b70eb1877076c86160915bd9722ff"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/31-guards-recompilation-and-dynamic-shapes.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/31-guards-recompilation-and-dynamic-shapes.md",
-      "bytes": 8181,
-      "sha256": "8c5d669262e9f9ae706d49ee0ebdbe0741a40436b096f72727774d9be7aaea6d"
+      "bytes": 8171,
+      "sha256": "733a806da81dea0e85e0993364f8199b7c319edd71d5e2477b7623159464e5c8",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8171,
+        "sha256": "733a806da81dea0e85e0993364f8199b7c319edd71d5e2477b7623159464e5c8"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/32-aotautograd-functionalization-and-autograd-graphs.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/32-aotautograd-functionalization-and-autograd-graphs.md",
-      "bytes": 8442,
-      "sha256": "8376a5884c8f17f90bf3a3c6d705ffde0c453bd464fc6a3fd110a07a3e10e574"
+      "bytes": 8438,
+      "sha256": "0e8ffa5179271793c6d6967de73f9a1379ac5d7c8e4c27e04dd06488262acaa3",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8438,
+        "sha256": "0e8ffa5179271793c6d6967de73f9a1379ac5d7c8e4c27e04dd06488262acaa3"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/33-torchinductor-fusion-scheduling-and-codegen.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/33-torchinductor-fusion-scheduling-and-codegen.md",
-      "bytes": 8499,
-      "sha256": "735c0f8b7284c6fb414acbba5ecd89f3428f0be07dab87ec793087028c249dd6"
+      "bytes": 8495,
+      "sha256": "d486922bf1e1aac71eef00b7cd69442bc67b4b7154799d224c2bcf3f11a1a50a",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8495,
+        "sha256": "d486922bf1e1aac71eef00b7cd69442bc67b4b7154799d224c2bcf3f11a1a50a"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/34-triton-with-pytorch.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/34-triton-with-pytorch.md",
-      "bytes": 8183,
-      "sha256": "5a2f6b457e530912ce182481540c819a7995b05acc1c8d2ca0afe6835db0833f"
+      "bytes": 8181,
+      "sha256": "2e0bfb91b164f0355177140c15e0df594d2f5329aa06780649258032c44a9e54",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8181,
+        "sha256": "2e0bfb91b164f0355177140c15e0df594d2f5329aa06780649258032c44a9e54"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/35-torch-library-and-python-custom-ops.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/35-torch-library-and-python-custom-ops.md",
       "bytes": 8384,
-      "sha256": "cb0ad49814088865f170370f4654609910e8ab7afa417509b8a8f999d0924444"
+      "sha256": "cb0ad49814088865f170370f4654609910e8ab7afa417509b8a8f999d0924444",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8384,
+        "sha256": "cb0ad49814088865f170370f4654609910e8ab7afa417509b8a8f999d0924444"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/36-cpp-cuda-custom-operators.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/36-cpp-cuda-custom-operators.md",
       "bytes": 8529,
-      "sha256": "f4de5eb924dbcbb386829d7e47ff2eb8bd77c0083b3108a5a074a697d5d8dcff"
+      "sha256": "f4de5eb924dbcbb386829d7e47ff2eb8bd77c0083b3108a5a074a697d5d8dcff",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8529,
+        "sha256": "f4de5eb924dbcbb386829d7e47ff2eb8bd77c0083b3108a5a074a697d5d8dcff"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/37-dispatcher-aten-and-autograd-in-cpp.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/37-dispatcher-aten-and-autograd-in-cpp.md",
       "bytes": 8664,
-      "sha256": "36b85d4e2e3499abf419ff30d3e2db4dc361e80112eb0d1bd98b69975570c226"
+      "sha256": "2a58ca95e16c00f1a843825b66b88d0745e1ceec847bb415973456441144892a",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8664,
+        "sha256": "2a58ca95e16c00f1a843825b66b88d0745e1ceec847bb415973456441144892a"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/38-native-functions-codegen-and-operator-lifecycle.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/38-native-functions-codegen-and-operator-lifecycle.md",
       "bytes": 8875,
-      "sha256": "6598751676b7abceae5329d088560186ae820f8dd2bb1edbdb100ab963ffb94b"
+      "sha256": "6598751676b7abceae5329d088560186ae820f8dd2bb1edbdb100ab963ffb94b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8875,
+        "sha256": "6598751676b7abceae5329d088560186ae820f8dd2bb1edbdb100ab963ffb94b"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/39-libtorch-and-cpp-frontend.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/39-libtorch-and-cpp-frontend.md",
       "bytes": 8728,
-      "sha256": "9befc3257c9200741ef40a1c647fad960182deadcde4f7330f7064fed1973b8a"
+      "sha256": "9befc3257c9200741ef40a1c647fad960182deadcde4f7330f7064fed1973b8a",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8728,
+        "sha256": "9befc3257c9200741ef40a1c647fad960182deadcde4f7330f7064fed1973b8a"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/40-build-jit-ninja-cmake-and-abi.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/40-build-jit-ninja-cmake-and-abi.md",
       "bytes": 9451,
-      "sha256": "509f300da62382e801b1b28cc858cb15367f4e261150f43b70a20ac7f9d3adcd"
+      "sha256": "509f300da62382e801b1b28cc858cb15367f4e261150f43b70a20ac7f9d3adcd",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9451,
+        "sha256": "509f300da62382e801b1b28cc858cb15367f4e261150f43b70a20ac7f9d3adcd"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/41-cuda-graphs-memory-and-framework-integration.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/41-cuda-graphs-memory-and-framework-integration.md",
       "bytes": 9183,
-      "sha256": "02bb17f4a9b5c2582b874f44c6d9d8bb092a4b7a6541d01e7f374515283bdf1f"
+      "sha256": "02bb17f4a9b5c2582b874f44c6d9d8bb092a4b7a6541d01e7f374515283bdf1f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9183,
+        "sha256": "02bb17f4a9b5c2582b874f44c6d9d8bb092a4b7a6541d01e7f374515283bdf1f"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/42-compiler-debugging-minimization-and-regression.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/42-compiler-debugging-minimization-and-regression.md",
       "bytes": 9253,
-      "sha256": "a3564b91fe46bcb714f5daba084bcbf00b2ac59e97806689530a87008ab425e3"
+      "sha256": "a3564b91fe46bcb714f5daba084bcbf00b2ac59e97806689530a87008ab425e3",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 9253,
+        "sha256": "a3564b91fe46bcb714f5daba084bcbf00b2ac59e97806689530a87008ab425e3"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/43-process-groups-collectives-and-torch-distributed.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/43-process-groups-collectives-and-torch-distributed.md",
       "bytes": 8071,
-      "sha256": "eecf29fd1717f5ccc61789c06ac843da837ae6f42c5582d6effde8a67370e7bc"
+      "sha256": "eecf29fd1717f5ccc61789c06ac843da837ae6f42c5582d6effde8a67370e7bc",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8071,
+        "sha256": "eecf29fd1717f5ccc61789c06ac843da837ae6f42c5582d6effde8a67370e7bc"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/44-distributed-data-parallel.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/44-distributed-data-parallel.md",
       "bytes": 7751,
-      "sha256": "bd9802558ba0fd382a71fe88f499e5ce4880fdf74522ee64c5f64763be606fd4"
+      "sha256": "bd9802558ba0fd382a71fe88f499e5ce4880fdf74522ee64c5f64763be606fd4",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7751,
+        "sha256": "bd9802558ba0fd382a71fe88f499e5ce4880fdf74522ee64c5f64763be606fd4"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/45-fsdp-and-sharded-training.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/45-fsdp-and-sharded-training.md",
       "bytes": 8005,
-      "sha256": "6ae4c8684e6a5a8ddf56124430008eb0cae536e87d0bf79617451e9cf01f8e28"
+      "sha256": "6ae4c8684e6a5a8ddf56124430008eb0cae536e87d0bf79617451e9cf01f8e28",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8005,
+        "sha256": "6ae4c8684e6a5a8ddf56124430008eb0cae536e87d0bf79617451e9cf01f8e28"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/46-devicemesh-and-dtensor.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/46-devicemesh-and-dtensor.md",
       "bytes": 7716,
-      "sha256": "a5a63457408f1a67719d2ed3e740fa4dc315b304c747c8703e3d24783340bd11"
+      "sha256": "a5a63457408f1a67719d2ed3e740fa4dc315b304c747c8703e3d24783340bd11",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7716,
+        "sha256": "a5a63457408f1a67719d2ed3e740fa4dc315b304c747c8703e3d24783340bd11"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/47-tensor-pipeline-context-and-expert-parallelism.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/47-tensor-pipeline-context-and-expert-parallelism.md",
       "bytes": 8390,
-      "sha256": "2c3f063478adc506b5b889463486dd68d5026c0ccf7a7d2dd205f0cd78174797"
+      "sha256": "2c3f063478adc506b5b889463486dd68d5026c0ccf7a7d2dd205f0cd78174797",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8390,
+        "sha256": "2c3f063478adc506b5b889463486dd68d5026c0ccf7a7d2dd205f0cd78174797"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/48-distributed-checkpointing-elasticity-and-reliability.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/48-distributed-checkpointing-elasticity-and-reliability.md",
       "bytes": 7872,
-      "sha256": "a73101dfe90aa1cd513469ccdcfa8613898adfc90d3d2041ec29be3ad94b135b"
+      "sha256": "a73101dfe90aa1cd513469ccdcfa8613898adfc90d3d2041ec29be3ad94b135b",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7872,
+        "sha256": "a73101dfe90aa1cd513469ccdcfa8613898adfc90d3d2041ec29be3ad94b135b"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/49-nccl-topology-profiling-and-communication-performance.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/49-nccl-topology-profiling-and-communication-performance.md",
       "bytes": 7712,
-      "sha256": "c7a723ab582398c0226b475df042f6703ec7bbc74a0450bc4e87483fe0b7e371"
+      "sha256": "c7a723ab582398c0226b475df042f6703ec7bbc74a0450bc4e87483fe0b7e371",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7712,
+        "sha256": "c7a723ab582398c0226b475df042f6703ec7bbc74a0450bc4e87483fe0b7e371"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/50-training-serving-parallelism-bridge.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/50-training-serving-parallelism-bridge.md",
       "bytes": 8384,
-      "sha256": "3d67fa58901ec3fdcea678e8b367fe99fe416da755e705818170cc8179917f96"
+      "sha256": "3d67fa58901ec3fdcea678e8b367fe99fe416da755e705818170cc8179917f96",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8384,
+        "sha256": "3d67fa58901ec3fdcea678e8b367fe99fe416da755e705818170cc8179917f96"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/51-torch-export-and-program-capture.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/51-torch-export-and-program-capture.md",
       "bytes": 8218,
-      "sha256": "08a5f609ec49cfb653efe75a8608be987427f2dd871c86c69dab3c33f2d039a7"
+      "sha256": "08a5f609ec49cfb653efe75a8608be987427f2dd871c86c69dab3c33f2d039a7",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8218,
+        "sha256": "08a5f609ec49cfb653efe75a8608be987427f2dd871c86c69dab3c33f2d039a7"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/52-onnx-export-and-onnx-ir.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/52-onnx-export-and-onnx-ir.md",
       "bytes": 7613,
-      "sha256": "b4a5cfe48ade109eb4e01a88b2f143432908a58fc18043e4f9b54802d5440751"
+      "sha256": "b4a5cfe48ade109eb4e01a88b2f143432908a58fc18043e4f9b54802d5440751",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7613,
+        "sha256": "b4a5cfe48ade109eb4e01a88b2f143432908a58fc18043e4f9b54802d5440751"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/53-onnx-runtime-and-execution-providers.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/53-onnx-runtime-and-execution-providers.md",
       "bytes": 7752,
-      "sha256": "9a6362f05c60234de8942fb583e0c24716153e07b52fc8e69de9e40c9480e321"
+      "sha256": "9a6362f05c60234de8942fb583e0c24716153e07b52fc8e69de9e40c9480e321",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7752,
+        "sha256": "9a6362f05c60234de8942fb583e0c24716153e07b52fc8e69de9e40c9480e321"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/54-tensorrt-and-torch-tensorrt.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/54-tensorrt-and-torch-tensorrt.md",
       "bytes": 8306,
-      "sha256": "c5202ac56f4cfef64de57794e54f8bb1c16c6b3e8c075b0790debc7199bd19d7"
+      "sha256": "c5202ac56f4cfef64de57794e54f8bb1c16c6b3e8c075b0790debc7199bd19d7",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8306,
+        "sha256": "c5202ac56f4cfef64de57794e54f8bb1c16c6b3e8c075b0790debc7199bd19d7"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/55-tensorrt-llm-and-runtime-integration.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/55-tensorrt-llm-and-runtime-integration.md",
       "bytes": 8986,
-      "sha256": "75920af1a83a4b83dbf2eb5646be7419cf757f100bb629f3bb804be2d91b024e"
+      "sha256": "75920af1a83a4b83dbf2eb5646be7419cf757f100bb629f3bb804be2d91b024e",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8986,
+        "sha256": "75920af1a83a4b83dbf2eb5646be7419cf757f100bb629f3bb804be2d91b024e"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/56-aotinductor-packaging-and-native-deployment.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/56-aotinductor-packaging-and-native-deployment.md",
       "bytes": 8228,
-      "sha256": "e32240803ee2fcb427a197c3f701ff2a14f857d4193b4c957eba65b695d938f1"
+      "sha256": "e32240803ee2fcb427a197c3f701ff2a14f857d4193b4c957eba65b695d938f1",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8228,
+        "sha256": "e32240803ee2fcb427a197c3f701ff2a14f857d4193b4c957eba65b695d938f1"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/57-executorch-architecture-exir-and-backends.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/57-executorch-architecture-exir-and-backends.md",
       "bytes": 8291,
-      "sha256": "1dee51f90d01664cbb8e4750fc0cb52d1e0dab2246cedd2fc0a9c4f74ff50b37"
+      "sha256": "1dee51f90d01664cbb8e4750fc0cb52d1e0dab2246cedd2fc0a9c4f74ff50b37",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8291,
+        "sha256": "1dee51f90d01664cbb8e4750fc0cb52d1e0dab2246cedd2fc0a9c4f74ff50b37"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/58-executorch-quantization-delegates-and-edge.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/58-executorch-quantization-delegates-and-edge.md",
       "bytes": 8651,
-      "sha256": "d8488a297a880f93ed734d76675d63c21bda09b12e2441aa6a0c1b920a313627"
+      "sha256": "d8488a297a880f93ed734d76675d63c21bda09b12e2441aa6a0c1b920a313627",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8651,
+        "sha256": "d8488a297a880f93ed734d76675d63c21bda09b12e2441aa6a0c1b920a313627"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/59-pytorch-source-tree-and-build.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/59-pytorch-source-tree-and-build.md",
       "bytes": 8631,
-      "sha256": "73e9d534ff1a9f917a3584ccf3b5d1c436a34f32ae779c3e8affec66a7ee5ac0"
+      "sha256": "73e9d534ff1a9f917a3584ccf3b5d1c436a34f32ae779c3e8affec66a7ee5ac0",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8631,
+        "sha256": "73e9d534ff1a9f917a3584ccf3b5d1c436a34f32ae779c3e8affec66a7ee5ac0"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/60-pytorch-testing-ci-and-triage.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/60-pytorch-testing-ci-and-triage.md",
       "bytes": 7994,
-      "sha256": "e5c1ffda5a17fbcb261b2d891abfb28daa3b43465be03031e63f406368e056ec"
+      "sha256": "e5c1ffda5a17fbcb261b2d891abfb28daa3b43465be03031e63f406368e056ec",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 7994,
+        "sha256": "e5c1ffda5a17fbcb261b2d891abfb28daa3b43465be03031e63f406368e056ec"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/61-pytorch-contribution-engineering.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/61-pytorch-contribution-engineering.md",
       "bytes": 8375,
-      "sha256": "5ea905af1ad212bab3153f03104e20a0b4406c7eba498ae7bb3a02655bfac23e"
+      "sha256": "5ea905af1ad212bab3153f03104e20a0b4406c7eba498ae7bb3a02655bfac23e",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8375,
+        "sha256": "5ea905af1ad212bab3153f03104e20a0b4406c7eba498ae7bb3a02655bfac23e"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/modules/62-pytorch-ecosystem-capstone.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/modules/62-pytorch-ecosystem-capstone.md",
       "bytes": 8582,
-      "sha256": "384dd26d46b2d27a306a03e1f26826525c88c0b82e892edec1be6bd5636864c1"
+      "sha256": "384dd26d46b2d27a306a03e1f26826525c88c0b82e892edec1be6bd5636864c1",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 8582,
+        "sha256": "384dd26d46b2d27a306a03e1f26826525c88c0b82e892edec1be6bd5636864c1"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/projects/01-tensor-and-autograd-microscope.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/projects/01-tensor-and-autograd-microscope.md",
       "bytes": 2119,
-      "sha256": "5164a490a5ec3feeed5d0881c4bf8be79c935a3352a116562fb84b67617850da"
+      "sha256": "5164a490a5ec3feeed5d0881c4bf8be79c935a3352a116562fb84b67617850da",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 2119,
+        "sha256": "5164a490a5ec3feeed5d0881c4bf8be79c935a3352a116562fb84b67617850da"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/projects/02-pytorch-transformer-engine.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/projects/02-pytorch-transformer-engine.md",
       "bytes": 2083,
-      "sha256": "60f94fdffdaefea4611efb9472191cb961496cb2529a73afeaaa10d0fd468df8"
+      "sha256": "60f94fdffdaefea4611efb9472191cb961496cb2529a73afeaaa10d0fd468df8",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 2083,
+        "sha256": "60f94fdffdaefea4611efb9472191cb961496cb2529a73afeaaa10d0fd468df8"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/projects/03-optimization-workbench.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/projects/03-optimization-workbench.md",
       "bytes": 1773,
-      "sha256": "02536ff725ce4dc3d900b7895dcd7d53a308b8f71fe34cb52c89bcf7694f939f"
+      "sha256": "02536ff725ce4dc3d900b7895dcd7d53a308b8f71fe34cb52c89bcf7694f939f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 1773,
+        "sha256": "02536ff725ce4dc3d900b7895dcd7d53a308b8f71fe34cb52c89bcf7694f939f"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/projects/04-distributed-systems-dossier.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/projects/04-distributed-systems-dossier.md",
       "bytes": 1732,
-      "sha256": "4f8184e4f958f83407c41437b93f68bd5f8d2164eaf915201bd81e4e8d2714ee"
+      "sha256": "4f8184e4f958f83407c41437b93f68bd5f8d2164eaf915201bd81e4e8d2714ee",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 1732,
+        "sha256": "4f8184e4f958f83407c41437b93f68bd5f8d2164eaf915201bd81e4e8d2714ee"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/projects/05-portable-deployment-dossier.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/projects/05-portable-deployment-dossier.md",
       "bytes": 1707,
-      "sha256": "69b41721230a0f506af560056a767b76a003eb6a3c91486d0368c916e93b7b0f"
+      "sha256": "69b41721230a0f506af560056a767b76a003eb6a3c91486d0368c916e93b7b0f",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 1707,
+        "sha256": "69b41721230a0f506af560056a767b76a003eb6a3c91486d0368c916e93b7b0f"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/projects/06-upstream-ready-contribution.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/projects/06-upstream-ready-contribution.md",
       "bytes": 1774,
-      "sha256": "8ba43d03efb60c79498b79d8b107602f2060232410fabd8447b6996bd5848705"
+      "sha256": "8ba43d03efb60c79498b79d8b107602f2060232410fabd8447b6996bd5848705",
+      "working_prefix": {
+        "marker": "<!-- OSS_SOURCE_WALK:v1 -->",
+        "bytes": 1774,
+        "sha256": "8ba43d03efb60c79498b79d8b107602f2060232410fabd8447b6996bd5848705"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/projects/README.md",
       "archived_path": "originals/pytorch-systems-and-deployment-curriculum/projects/README.md",
       "bytes": 1813,
-      "sha256": "2b34942f9c1d1ba02c1bd493a60a49b7118c9410d372950d0eceb5b2608f2286"
+      "sha256": "2b34942f9c1d1ba02c1bd493a60a49b7118c9410d372950d0eceb5b2608f2286",
+      "working_prefix": {
+        "marker": "## Code-to-theory source links",
+        "bytes": 1813,
+        "sha256": "2b34942f9c1d1ba02c1bd493a60a49b7118c9410d372950d0eceb5b2608f2286"
+      }
     },
     {
       "original_path": "pytorch-systems-and-deployment-curriculum/resources/PRIMARY_SOURCES.md",
@@ -1502,5 +2292,6 @@
       "bytes": 967,
       "sha256": "70c32fad60418e3dd404cd478c9e1044fc20bb1e723fdf722ca6dde54f43b5fa"
     }
-  ]
+  ],
+  "working_copy_note": "For files with working_prefix, bytes/sha256 record the original pre-move snapshot; working_prefix records the normalized text immediately before the appended local OSS navigation/source-walk section. The validator checks that prefix and validates local code line links. Unannotated files are checked directly against their archived snapshot."
 }

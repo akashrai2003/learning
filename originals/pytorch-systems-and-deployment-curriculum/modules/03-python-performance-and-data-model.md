@@ -39,12 +39,12 @@ The tensor plane should send coarse, vectorized work to PyTorch/ATen/CUDA. The c
 
 CPU time is not one thing:
 
-\[
+$$
 t_{\mathrm{request}}=t_{\mathrm{queue}}+t_{\mathrm{Python}}+t_{\mathrm{CPU\ native}}+
 t_{\mathrm{GPU}}+t_{\mathrm{sync}}+t_{\mathrm{network}}.
-\]
+$$
 
-The host may enqueue GPU kernels quickly while device work continues asynchronously. A Python timing loop that calls `.item()`, accesses a CUDA result, formats a tensor, or invokes `torch.cuda.synchronize()` can insert \(t_{\mathrm{sync}}\) and falsely attribute it to a harmless line.
+The host may enqueue GPU kernels quickly while device work continues asynchronously. A Python timing loop that calls `.item()`, accesses a CUDA result, formats a tensor, or invokes `torch.cuda.synchronize()` can insert $t_{\mathrm{sync}}$ and falsely attribute it to a harmless line.
 
 ## Data-model and performance theory
 
@@ -93,3 +93,23 @@ Given a trace with high TTFT, separate queue, Python, native CPU, GPU, and synch
 ## OSS bridge and next
 
 Small, typed bug reproductions and lifecycle tests are valuable contributions to serving projects as well as PyTorch. Do not optimize Python blindly: use the same evidence standard later applied to kernels. Next, give every tensor numerical semantics in [Module 04](04-tensor-math-and-numerical-contracts.md).
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 03 — Python Performance and Data Model
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/_tensor.py:L98-L124](../../../../OSS/pytorch/torch/_tensor.py#L98-L124) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_tensor.py#L98-L124).
+  **What to learn here:** The Python tensor wrapper defines Python data-model and dispatch behavior around the native Tensor implementation; connect a Python operation to the ATen call it ultimately reaches.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../../../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.

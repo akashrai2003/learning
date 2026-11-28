@@ -101,3 +101,23 @@ Reproduce a short local run exactly after restart, then explain precisely why it
 ## OSS bridge and next
 
 Useful upstream work includes a minimal deterministic-algorithm regression, a worker seeding test, or documentation that defines a reproducibility boundary accurately. Avoid a broad “nondeterministic” report without versions, inputs, and a repeatable comparison. Module 16 serializes the state inventory safely and makes it a model artifact contract.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 15 — Randomness, Determinism, and Reproducibility
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/random.py:L45-L71](../../../../OSS/pytorch/torch/random.py#L45-L71) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/random.py#L45-L71).
+  **What to learn here:** Seeding fans out to framework generators rather than making every external input deterministic. Follow the generator state APIs and record which random source each experiment controls.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../../../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.

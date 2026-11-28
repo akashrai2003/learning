@@ -127,3 +127,32 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain one guard and minimize a compiler failure.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 31 — Guards, Recompilation, and Dynamic Shapes](<../originals/pytorch-systems-and-deployment-curriculum/modules/31-guards-recompilation-and-dynamic-shapes.md#local-source-walk>)** → [pytorch/torch/_dynamo/guards.py:L6084-L6110](../../OSS/pytorch/torch/_dynamo/guards.py#L6084-L6110) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_dynamo/guards.py#L6084-L6110).
+  Guard construction records assumptions that make a compiled graph reusable. Map each guard to a changing input or global state and note what triggers recompilation.
+- **[Module 51 — `torch.export` and Program Capture](<../originals/pytorch-systems-and-deployment-curriculum/modules/51-torch-export-and-program-capture.md#local-source-walk>)** → [pytorch/torch/export/__init__.py:L55-L81](../../OSS/pytorch/torch/export/__init__.py#L55-L81) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/export/__init__.py#L55-L81).
+  `torch.export.export` captures a graph under explicit shape and control-flow constraints. Compare guards and graph signatures with the program-capture contract in the module.
+- **[Module 32 — AOTAutograd, Functionalization, and Autograd Graphs](<../originals/pytorch-systems-and-deployment-curriculum/modules/32-aotautograd-functionalization-and-autograd-graphs.md#local-source-walk>)** → [pytorch/torch/_functorch/aot_autograd.py:L1141-L1167](../../OSS/pytorch/torch/_functorch/aot_autograd.py#L1141-L1167) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_functorch/aot_autograd.py#L1141-L1167).
+  AOTAutograd captures and partitions forward/backward graphs before a compiler sees them. Follow functionalization and graph signatures to understand what the backend receives.
+- **[Module 07 — Tensor Storage, Views, Strides, and Layouts](<../originals/pytorch-systems-and-deployment-curriculum/modules/07-tensor-storage-views-strides-and-layouts.md#local-source-walk>)** → [pytorch/torch/storage.py:L467-L493](../../OSS/pytorch/torch/storage.py#L467-L493) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/storage.py#L467-L493).
+  Storage owns the raw allocation beneath tensor views. Trace storage identity, byte size, and lifetime separately from a tensor’s shape and stride metadata.
+- **[Module 10 — Autograd Engine and Gradient Modes](<../originals/pytorch-systems-and-deployment-curriculum/modules/10-autograd-engine-and-gradient-modes.md#local-source-walk>)** → [pytorch/torch/csrc/autograd/engine.cpp:L1468-L1494](../../OSS/pytorch/torch/csrc/autograd/engine.cpp#L1468-L1494) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/csrc/autograd/engine.cpp#L1468-L1494).
+  The autograd engine schedules dependency-ready backward nodes and accumulates gradients. Trace the graph task and ready queues against the backward pass described in the module.
+- **[Module 42 — Compiler Debugging, Minimization, and Regression Engineering](<../originals/pytorch-systems-and-deployment-curriculum/modules/42-compiler-debugging-minimization-and-regression.md#local-source-walk>)** → [pytorch/torch/_dynamo/utils.py:L758-L784](../../OSS/pytorch/torch/_dynamo/utils.py#L758-L784) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_dynamo/utils.py#L758-L784).
+  Compiler timing and diagnostics are instrumented around Dynamo work. Read this helper with the compiler logs in the module and distinguish frontend time from backend compile and execution time.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 080: torch / _export, _functorch, _higher_order_ops, _lazy, more](../oss-repo-guides/pytorch/components/080-torch-export-functorch-higher-order-ops-lazy-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 290 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 3 source files linked from this page as part of its full component ledger of 226 tracked files.
+- [Component 084: torch / distributions, export, fft, foreach, more](../oss-repo-guides/pytorch/components/084-torch-distributions-export-fft-foreach-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.
+- [Component 091: torch/csrc / autograd, cpu, cuda, dynamo, more](../oss-repo-guides/pytorch/components/091-torch-csrc-autograd-cpu-cuda-dynamo-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.

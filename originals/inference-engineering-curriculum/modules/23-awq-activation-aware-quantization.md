@@ -20,23 +20,23 @@ You can:
 
 ## Mental model: protect channels without changing bit width
 
-For \(X\in\mathbb{R}^{T\times K}\), \(W\in\mathbb{R}^{N\times K}\), and positive diagonal \(S\),
+For $X\in\mathbb{R}^{T\times K}$, $W\in\mathbb{R}^{N\times K}$, and positive diagonal $S$,
 
-\[
+$$
 Y=XW^\top=(XS^{-1})(WS)^\top.
-\]
+$$
 
-The floating-point function is unchanged, but quantizing \(WS\) gives important input channels a larger magnitude and therefore finer effective resolution after the inverse scaling of \(X\). AWQ estimates importance from activation statistics such as
+The floating-point function is unchanged, but quantizing $WS$ gives important input channels a larger magnitude and therefore finer effective resolution after the inverse scaling of $X$. AWQ estimates importance from activation statistics such as
 
-\[
+$$
 a_j=\frac1T\sum_t|X_{t,j}|
-\]
+$$
 
-and searches a family of scales, often proportional to \(a_j^\alpha\) with normalization. It chooses \(\alpha\) and optional clipping to minimize activation-weighted output error,
+and searches a family of scales, often proportional to $a_j^\alpha$ with normalization. It chooses $\alpha$ and optional clipping to minimize activation-weighted output error,
 
-\[
+$$
 \|XW^\top-XS^{-1}Q(WS)^\top\|_F^2.
-\]
+$$
 
 The original work reports that a small fraction of salient weights/channels strongly affects quality. The deployable solution does not store that fraction in higher precision; equivalent channel scaling keeps a regular INT4 kernel format.
 
@@ -51,16 +51,16 @@ All may end in similar-looking packed W4A16 tensors. The checkpoint algorithm, g
 
 ## Graph folding
 
-At a standalone linear, runtime could compute \(XS^{-1}\), but an extra multiply is undesirable. Fold the inverse scale into the preceding normalization or another safe producer, and multiply every corresponding consuming weight by \(S\). Residual branches and shared activations make this nontrivial. If an activation feeds Q, K, V, and MLP projections, graph equivalence requires consistent treatment of all consumers at the chosen boundary.
+At a standalone linear, runtime could compute $XS^{-1}$, but an extra multiply is undesirable. Fold the inverse scale into the preceding normalization or another safe producer, and multiply every corresponding consuming weight by $S$. Residual branches and shared activations make this nontrivial. If an activation feeds Q, K, V, and MLP projections, graph equivalence requires consistent treatment of all consumers at the chosen boundary.
 
 For grouped INT4, scales typically have shape
-\([N,\lceil K/G\rceil]\); the AWQ channel scale has shape \([K]\). First transform \(W_{:,j}\leftarrow s_j W_{:,j}\), then compute group qparams and pack. Do not confuse these two kinds of scales.
+$[N,\lceil K/G\rceil]$; the AWQ channel scale has shape $[K]$. First transform $W_{:,j}\leftarrow s_j W_{:,j}$, then compute group qparams and pack. Do not confuse these two kinds of scales.
 
 ## Implementation ladder
 
 ### 1. Reference
 
-Create `inference-lab/reference/awq.py`. Capture \(X[T,K]\), compute activation statistics, sweep \(\alpha\), transform \(X,W\), and verify FP64 equality before quantization. Quantize \(WS\) with the Module 21 oracle and score output reconstruction on held-out activations.
+Create `inference-lab/reference/awq.py`. Capture $X[T,K]$, compute activation statistics, sweep $\alpha$, transform $X,W$, and verify FP64 equality before quantization. Quantize $WS$ with the Module 21 oracle and score output reconstruction on held-out activations.
 
 ### 2. Optimized
 
@@ -92,7 +92,7 @@ Include scale distributions, clipping ratios, output MSE/SQNR, logits KL, PPL/ta
 
 ## Common failure modes
 
-- Scaling \(W\) without applying/folding \(S^{-1}\) to activations.
+- Scaling $W$ without applying/folding $S^{-1}$ to activations.
 - Applying the channel scale to the output rather than input axis.
 - Folding through one consumer while leaving siblings unchanged.
 - Evaluating the scale search only on calibration data.
@@ -102,7 +102,7 @@ Include scale distributions, clipping ratios, output MSE/SQNR, logits KL, PPL/ta
 
 ## Mastery gate
 
-Construct an outlier-channel example, derive and implement AWQ’s equivalent transform, select \(\alpha\) on calibration data, demonstrate held-out reconstruction improvement over naive INT4, and prove the integrated graph still matches before quantization. Identify the exact production kernel and format.
+Construct an outlier-channel example, derive and implement AWQ’s equivalent transform, select $\alpha$ on calibration data, demonstrate held-out reconstruction improvement over naive INT4, and prove the integrated graph still matches before quantization. Identify the exact production kernel and format.
 
 ## Canonical code paths and OSS bridge
 
@@ -118,3 +118,23 @@ Read the [AWQ paper](https://arxiv.org/abs/2306.00978) with the official [`llm-a
 ## Next
 
 Module 24 replaces uniform integer grids with codebooks such as NF4 and examines how GGUF turns tensor encodings plus metadata into a portable inference artifact.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 23 — AWQ: Activation-Aware Weight Quantization
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/layers/quantization/auto_awq.py:L172-L198](../../../../OSS/vllm/vllm/model_executor/layers/quantization/auto_awq.py#L172-L198) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/auto_awq.py#L172-L198).
+  **What to learn here:** Follow the AWQ config into its linear method to see how checkpoint packing and kernel capability determine the actual inference path.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization](../../../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 1 source file linked from this page as part of its full component ledger of 19 tracked files.

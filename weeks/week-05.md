@@ -127,3 +127,43 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Reproduce outputs after reload and reject malformed artifacts.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 16 — Serialization, Checkpoints, and Model Artifacts](<../originals/pytorch-systems-and-deployment-curriculum/modules/16-serialization-checkpoints-and-model-artifacts.md#local-source-walk>)** → [pytorch/torch/serialization.py:L941-L967](../../OSS/pytorch/torch/serialization.py#L941-L967) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/serialization.py#L941-L967).
+  Serialization distinguishes tensor storage, metadata, and object reconstruction. Read the save path beside the matching load path and note the trust boundary for pickle-based objects.
+- **[Module 11 — Modules, Parameters, Buffers, Hooks, and State](<../originals/pytorch-systems-and-deployment-curriculum/modules/11-modules-parameters-buffers-hooks-and-state.md#local-source-walk>)** → [pytorch/torch/nn/modules/module.py:L1788-L1814](../../OSS/pytorch/torch/nn/modules/module.py#L1788-L1814) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/module.py#L1788-L1814).
+  `Module._call_impl` wraps `forward` with hooks and framework state handling; follow this before assuming a module call is just a direct Python method call.
+- **[Week 05: CMake, testing, standard algorithms and checkpoint I/O](<../originals/edge-inference-roadmap/weeks/week-05.md#local-source-walk>)** → [llama.cpp/CMakeLists.txt:L1-L27](../../OSS/llama.cpp/CMakeLists.txt#L1-L27) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/CMakeLists.txt#L1-L27).
+  The top-level build selects GGML backends, examples, and tests. Follow one executable target to its linked libraries, then relate a failing build to the right CMake layer.
+- **[Module 15 — Randomness, Determinism, and Reproducibility](<../originals/pytorch-systems-and-deployment-curriculum/modules/15-randomness-determinism-and-reproducibility.md#local-source-walk>)** → [pytorch/torch/random.py:L45-L71](../../OSS/pytorch/torch/random.py#L45-L71) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/random.py#L45-L71).
+  Seeding fans out to framework generators rather than making every external input deterministic. Follow the generator state APIs and record which random source each experiment controls.
+- **[Module 14 — Optimizers, Schedulers, and Training State](<../originals/pytorch-systems-and-deployment-curriculum/modules/14-optimizers-schedulers-and-training-state.md#local-source-walk>)** → [pytorch/torch/optim/optimizer.py:L365-L391](../../OSS/pytorch/torch/optim/optimizer.py#L365-L391) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/optim/optimizer.py#L365-L391).
+  The optimizer base class owns parameter groups and per-parameter state. Compare its state lifecycle with a concrete optimizer step and checkpoint restore.
+- **[Module 05 — Testing, Debugging, and Benchmark Discipline](<../originals/pytorch-systems-and-deployment-curriculum/modules/05-testing-debugging-and-benchmark-discipline.md#local-source-walk>)** → [pytorch/torch/testing/_comparison.py:L1411-L1437](../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  `assert_close` encodes dtype, device, tolerance, and mismatch-reporting rules; compare those rules with the module’s correctness contract before trusting a benchmark.
+- **[Module 60 — PyTorch Testing, CI, and Triage](<../originals/pytorch-systems-and-deployment-curriculum/modules/60-pytorch-testing-ci-and-triage.md#local-source-walk>)** → [pytorch/test/test_torch.py:L5184-L5210](../../OSS/pytorch/test/test_torch.py#L5184-L5210) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/test/test_torch.py#L5184-L5210).
+  This test makes device semantics executable: inspect its fixture, assertion, and failure case, then trace the implementation that satisfies the expected behavior.
+- **[Module 43 — Build, JIT, Ninja, CMake, and ABI](<../originals/inference-engineering-curriculum/modules/43-build-jit-ninja-cmake-and-abi.md#local-source-walk>)** → [vllm/CMakeLists.txt:L10-L36](../../OSS/vllm/CMakeLists.txt#L10-L36) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/CMakeLists.txt#L10-L36).
+  The build file shows which native components and optional backends are compiled. Connect build-time feature gates to runtime availability checks and JIT paths.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [Repository Root And Governance](../oss-repo-guides/llama.cpp/components/repository-root-and-governance.md) — explains the 1 source file linked from this page as part of its full component ledger of 61 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 037: test / direct files, ao, autograd, backends, more](../oss-repo-guides/pytorch/components/037-test-direct-files-ao-autograd-backends-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 192 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 2 source files linked from this page as part of its full component ledger of 226 tracked files.
+- [Component 085: torch / masked, monitor, mps, mtia, more](../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.
+- [Component 086: torch / onnx, optim, package, profiler, more](../oss-repo-guides/pytorch/components/086-torch-onnx-optim-package-profiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 200 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [[Root]](../oss-repo-guides/vllm/components/repository-root.md) — explains the 1 source file linked from this page as part of its full component ledger of 17 tracked files.

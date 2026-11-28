@@ -106,3 +106,23 @@ From a config, derive all Transformer tensors and parameter counts, then impleme
 ## OSS bridge and next
 
 This reference lets you reduce an upstream attention or model bug to a small parity test. Good contributions often begin with a mask, shape, dtype, or state regression rather than a new kernel. Module 21 adds cached autoregressive decoding, GQA/MQA mappings, and the bridge from this model to real inference engines.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 20 — Transformer in PyTorch
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/nn/modules/transformer.py:L659-L685](../../../../OSS/pytorch/torch/nn/modules/transformer.py#L659-L685) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/transformer.py#L659-L685).
+  **What to learn here:** This layer makes the transformer block’s normalization, attention, feed-forward, and residual wiring explicit; compare its tensor shapes with the module’s hand-written forward pass.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 085: torch / masked, monitor, mps, mtia, more](../../../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.

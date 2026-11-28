@@ -116,3 +116,23 @@ Read PyTorch's `torch/utils/cpp_extension.py`, FlashInfer's JIT/build environmen
 ## Next
 
 Module 44 converts these reproducible artifacts into trustworthy correctness, profiler, latency, throughput, and regression evidence.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 43 — Build, JIT, Ninja, CMake, and ABI
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/CMakeLists.txt:L10-L36](../../../../OSS/vllm/CMakeLists.txt#L10-L36) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/CMakeLists.txt#L10-L36).
+  **What to learn here:** The build file shows which native components and optional backends are compiled. Connect build-time feature gates to runtime availability checks and JIT paths.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [[Root]](../../../oss-repo-guides/vllm/components/repository-root.md) — explains the 1 source file linked from this page as part of its full component ledger of 17 tracked files.

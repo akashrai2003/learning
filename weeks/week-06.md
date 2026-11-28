@@ -127,3 +127,41 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Resume training and explain buffer ownership across the binding.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 13 — Data Pipelines, Datasets, and DataLoaders](<../originals/pytorch-systems-and-deployment-curriculum/modules/13-data-pipelines-datasets-and-dataloaders.md#local-source-walk>)** → [pytorch/torch/utils/data/dataloader.py:L144-L170](../../OSS/pytorch/torch/utils/data/dataloader.py#L144-L170) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/utils/data/dataloader.py#L144-L170).
+  `DataLoader` coordinates sampling, fetching, collation, workers, and iteration. Trace one batch from sampler indices to the returned tensor batch.
+- **[Module 14 — Optimizers, Schedulers, and Training State](<../originals/pytorch-systems-and-deployment-curriculum/modules/14-optimizers-schedulers-and-training-state.md#local-source-walk>)** → [pytorch/torch/optim/optimizer.py:L365-L391](../../OSS/pytorch/torch/optim/optimizer.py#L365-L391) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/optim/optimizer.py#L365-L391).
+  The optimizer base class owns parameter groups and per-parameter state. Compare its state lifecycle with a concrete optimizer step and checkpoint restore.
+- **[Module 19 — Minimal Training Engine](<../originals/pytorch-systems-and-deployment-curriculum/modules/19-minimal-training-engine.md#local-source-walk>)** → [pytorch/torch/optim/optimizer.py:L1169-L1195](../../OSS/pytorch/torch/optim/optimizer.py#L1169-L1195) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/optim/optimizer.py#L1169-L1195).
+  `Optimizer.step` is the update boundary where gradients become parameter and optimizer-state changes; record which state is mutated and which belongs to the training loop.
+- **[Module 22 — Automatic Mixed Precision and Numerical Stability](<../originals/pytorch-systems-and-deployment-curriculum/modules/22-automatic-mixed-precision-and-numerical-stability.md#local-source-walk>)** → [pytorch/torch/amp/grad_scaler.py:L49-L75](../../OSS/pytorch/torch/amp/grad_scaler.py#L49-L75) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/amp/grad_scaler.py#L49-L75).
+  `GradScaler` tracks a scale across iterations, unscales gradients, checks for non-finite values, and conditionally skips updates; connect each state transition to the numerical stability experiment.
+- **[Week 06: Concurrency, Python bindings and systems foundations](<../originals/edge-inference-roadmap/weeks/week-06.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-cpu/ggml-cpu.c:L3544-L3570](../../OSS/llama.cpp/ggml/src/ggml-cpu/ggml-cpu.c#L3544-L3570) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-cpu/ggml-cpu.c#L3544-L3570).
+  This CPU backend schedules graph work across threads. Trace work partitioning, synchronization, and thread-pool ownership before measuring a speedup.
+- **[Module 39 — LibTorch and the C++ Frontend](<../originals/pytorch-systems-and-deployment-curriculum/modules/39-libtorch-and-cpp-frontend.md#local-source-walk>)** → [pytorch/torch/csrc/api/include/torch/nn/module.h:L59-L85](../../OSS/pytorch/torch/csrc/api/include/torch/nn/module.h#L59-L85) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/csrc/api/include/torch/nn/module.h#L59-L85).
+  The C++ frontend’s `Module` mirrors recursive parameter, buffer, and child-module ownership. Compare its registration and traversal rules with Python `nn.Module`.
+- **[Module 03 — Python Performance and Data Model](<../originals/pytorch-systems-and-deployment-curriculum/modules/03-python-performance-and-data-model.md#local-source-walk>)** → [pytorch/torch/_tensor.py:L98-L124](../../OSS/pytorch/torch/_tensor.py#L98-L124) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_tensor.py#L98-L124).
+  The Python tensor wrapper defines Python data-model and dispatch behavior around the native Tensor implementation; connect a Python operation to the ATen call it ultimately reaches.
+- **[Module 17 — torch.func, vmap, and Functional Transforms](<../originals/pytorch-systems-and-deployment-curriculum/modules/17-torch-func-vmap-and-functional-transforms.md#local-source-walk>)** → [pytorch/torch/_functorch/vmap.py:L282-L308](../../OSS/pytorch/torch/_functorch/vmap.py#L282-L308) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_functorch/vmap.py#L282-L308).
+  The vmap implementation introduces a batch dimension through transform rules instead of a Python loop; trace how the hidden batch dimension is propagated through the function.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML CPU Backend And Architecture Kernels](../oss-repo-guides/llama.cpp/components/ggml-cpu-backend-and-architecture-kernels.md) — explains the 1 source file linked from this page as part of its full component ledger of 73 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 080: torch / _export, _functorch, _higher_order_ops, _lazy, more](../oss-repo-guides/pytorch/components/080-torch-export-functorch-higher-order-ops-lazy-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 290 tracked files.
+- [Component 081: torch / _numpy, _prims, _prims_common, _refs, more](../oss-repo-guides/pytorch/components/081-torch-numpy-prims-prims-common-refs-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 148 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.
+- [Component 086: torch / onnx, optim, package, profiler, more](../oss-repo-guides/pytorch/components/086-torch-onnx-optim-package-profiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 200 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+- [Component 092: torch/csrc / direct files, acc, api](../oss-repo-guides/pytorch/components/092-torch-csrc-direct-files-acc-api.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.

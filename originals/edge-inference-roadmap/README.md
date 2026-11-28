@@ -47,3 +47,7 @@ Assignments, explanations, implementation contracts, test cases, references and 
 ## Research boundary
 
 Core upstream runtime, export, build and profiling references were checked while preparing this curriculum on 20 October 2026. Additional reference links are curated entry points, not claims that every tutorial or model was executed. The curriculum was structurally validated; no build, benchmark or phone result is presented as already tested on your hardware. Verify current compatibility at the pinned versions you choose.
+
+## Code-to-theory source links
+
+Every edge week now links its local code entry to a component guide for the related runtime, native interface, backend or test family. Use the [ExecuTorch guide](../../oss-repo-guides/executorch/README.md) for export/lowering and delegate/runtime paths, the [GenieX guide](../../oss-repo-guides/GenieX/README.md) for its multi-language SDK and plugin boundary, and the [llama.cpp guide](../../oss-repo-guides/llama.cpp/README.md) for GGML and Android/native execution. The [source map](../../OSS_SOURCE_MAP.md) records the pinned commits; the [cross-repository language paths](../../oss-repo-guides/LANGUAGE_PATHS.md) connects the C++/CUDA routes.

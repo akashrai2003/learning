@@ -69,7 +69,7 @@ Record tolerances by dtype and explain differences caused by operation order.
 ### C. KV-cached decoding
 
 Implement cache allocation and append/update semantics. For every position
-\(t\), compare cached token logits to a full forward over tokens \(0\ldots t\).
+$t$, compare cached token logits to a full forward over tokens $0\ldots t$.
 Include multi-token prefill followed by decode.
 
 ### D. Decoder library
@@ -139,3 +139,22 @@ first layer and tensor where divergence appears.
 - safetensors zero-copy/memory-mapped loader;
 - ONNX or another graph export, with a report on dynamic-cache limitations.
 
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Project source entry points
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/src/llama-context.cpp:L2143-L2169](../../../../OSS/llama.cpp/src/llama-context.cpp#L2143-L2169) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/llama-context.cpp#L2143-L2169).
+  **What to learn here:** The reference decoder should preserve the same batch, cache, and sampling contracts visible at this native decode boundary.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [Src Context Decode And Memory](../../../oss-repo-guides/llama.cpp/components/src-context-decode-and-memory.md) — explains the 1 source file linked from this page as part of its full component ledger of 28 tracked files.

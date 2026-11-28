@@ -37,11 +37,11 @@ above tells you what to learn and build first.
 
 Treat a run as a pure-ish function plus explicitly named state:
 
-\[
+$$
 (\theta_t, o_t, r_t, c, x_t) \longmapsto (y_t, \theta_{t+1}, o_{t+1}, r_{t+1}, a_t).
-\]
+$$
 
-Here \(\theta\) is model state, \(o\) optimizer state, \(r\) RNG state, \(c\) immutable configuration, \(x\) input, \(y\) output, and \(a\) artifacts/metrics. In inference, \(o\) is absent but model weights, tokenizer revision, KV cache, scheduler policy, and compiled-kernel cache are still state. If a result cannot name its inputs, executable environment, and state transitions, it is an observation rather than evidence.
+Here $\theta$ is model state, $o$ optimizer state, $r$ RNG state, $c$ immutable configuration, $x$ input, $y$ output, and $a$ artifacts/metrics. In inference, $o$ is absent but model weights, tokenizer revision, KV cache, scheduler policy, and compiled-kernel cache are still state. If a result cannot name its inputs, executable environment, and state transitions, it is an observation rather than evidence.
 
 Make boundaries explicit:
 
@@ -105,3 +105,23 @@ From a clean clone and one documented command, reproduce a CPU result and a GPU-
 ## OSS bridge and next
 
 Good first contributions are isolated test improvements, docs fixes, or minimal regressions with an executable reproducer. Learn labels and CI locally before touching dispatcher or CUDA code. Next, make the Python and native dependency graph itself reproducible in [Module 02](02-reproducible-python-cuda-and-packaging.md).
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 01 — Systems Workflow for PyTorch
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/__init__.py:L2620-L2646](../../../../OSS/pytorch/torch/__init__.py#L2620-L2646) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/__init__.py#L2620-L2646).
+  **What to learn here:** The package bootstrap makes the Python-to-native boundary visible: trace how the public `torch` namespace loads its compiled core before operators and subpackages are used.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../../../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.

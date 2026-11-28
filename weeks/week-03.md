@@ -127,3 +127,43 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain precision versus range and repair one lifetime bug.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 04 — Tensor Math and Numerical Contracts](<../originals/pytorch-systems-and-deployment-curriculum/modules/04-tensor-math-and-numerical-contracts.md#local-source-walk>)** → [pytorch/aten/src/ATen/native/LinearAlgebra.cpp:L1618-L1644](../../OSS/pytorch/aten/src/ATen/native/LinearAlgebra.cpp#L1618-L1644) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/aten/src/ATen/native/LinearAlgebra.cpp#L1618-L1644).
+  This is a native linear-algebra implementation path. Trace shape checks and dispatch decisions before the backend kernel so the tensor equations in the module acquire concrete preconditions.
+- **[Module 04 — Numerical Formats and Error](<../originals/inference-engineering-curriculum/modules/04-numerical-formats-and-error.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-quants.c:L106-L132](../../OSS/llama.cpp/ggml/src/ggml-quants.c#L106-L132) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L106-L132).
+  This reference quantizer makes block layout, scales, packed values, and rounding visible. Compare dequantization with the original row to reason about error rather than file size alone.
+- **[Week 03: References, pointers, containers and debugging](<../originals/edge-inference-roadmap/weeks/week-03.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml.c:L1887-L1913](../../OSS/llama.cpp/ggml/src/ggml.c#L1887-L1913) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml.c#L1887-L1913).
+  Tensor creation makes allocation, metadata, and pointer lifetimes concrete. Follow the returned tensor through context-owned memory rather than assuming each tensor owns a separate heap block.
+- **[Module 05 — Testing, Debugging, and Benchmark Discipline](<../originals/pytorch-systems-and-deployment-curriculum/modules/05-testing-debugging-and-benchmark-discipline.md#local-source-walk>)** → [pytorch/torch/testing/_comparison.py:L1411-L1437](../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  `assert_close` encodes dtype, device, tolerance, and mismatch-reporting rules; compare those rules with the module’s correctness contract before trusting a benchmark.
+- **[Module 09 — Devices, Dtypes, Memory, and Streams](<../originals/pytorch-systems-and-deployment-curriculum/modules/09-devices-dtypes-memory-and-streams.md#local-source-walk>)** → [pytorch/c10/core/Device.h:L27-L53](../../OSS/pytorch/c10/core/Device.h#L27-L53) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/c10/core/Device.h#L27-L53).
+  `Device` stores a device type and optional index as a small value object. Follow how that identity is validated and consumed by dispatch and allocation code.
+- **[Module 05 — Performance Modeling and Roofline](<../originals/inference-engineering-curriculum/modules/05-performance-modeling-and-roofline.md#local-source-walk>)** → [vllm/vllm/benchmarks/throughput.py:L1021-L1047](../../OSS/vllm/vllm/benchmarks/throughput.py#L1021-L1047) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/throughput.py#L1021-L1047).
+  The benchmark harness separates workload construction, warm-up, timing, and reporting. Trace which request count and timing interval contribute to the reported throughput.
+- **[Module 18 — PyTorch Profiler, Memory, and Diagnostics](<../originals/pytorch-systems-and-deployment-curriculum/modules/18-pytorch-profiler-memory-and-diagnostics.md#local-source-walk>)** → [pytorch/torch/profiler/profiler.py:L1150-L1176](../../OSS/pytorch/torch/profiler/profiler.py#L1150-L1176) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/profiler/profiler.py#L1150-L1176).
+  The profiler context manages collection, scheduling, and trace export. Follow `step()` and the schedule state machine so measurements include the intended iterations.
+- **[Module 44 — Profiling, Benchmarking, and Correctness](<../originals/inference-engineering-curriculum/modules/44-profiling-benchmarking-and-correctness.md#local-source-walk>)** → [vllm/vllm/benchmarks/latency.py:L76-L102](../../OSS/vllm/vllm/benchmarks/latency.py#L76-L102) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/latency.py#L76-L102).
+  The latency harness defines request timing and aggregation. Check warm-up, first-token versus completion timing, and whether synchronization brackets actual device work.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML Core Graph And Tensor](../oss-repo-guides/llama.cpp/components/ggml-core-graph-and-tensor.md) — explains the 1 source file linked from this page as part of its full component ledger of 8 tracked files.
+- [GGML Quantization Reference And Types](../oss-repo-guides/llama.cpp/components/ggml-quantization-reference-and-types.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 010: aten/src/ATen/native / direct files, ao_sparse](../oss-repo-guides/pytorch/components/010-aten-src-aten-native-direct-files-ao-sparse.md) — explains the 1 source file linked from this page as part of its full component ledger of 254 tracked files.
+- [Component 024: c10 / direct files, benchmark, core, cuda, more](../oss-repo-guides/pytorch/components/024-c10-direct-files-benchmark-core-cuda-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 262 tracked files.
+- [Component 086: torch / onnx, optim, package, profiler, more](../oss-repo-guides/pytorch/components/086-torch-onnx-optim-package-profiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 200 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 2 source files linked from this page as part of its full component ledger of 35 tracked files.

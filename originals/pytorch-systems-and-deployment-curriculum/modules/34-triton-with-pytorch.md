@@ -35,7 +35,7 @@ above tells you what to learn and build first.
 
 ## Mental model and theory
 
-A Triton launch forms a grid of program instances. A vector of offsets may be built from `tl.program_id(axis)` and a compile-time block size; masked loads/stores protect tails. For rowwise `y_i=\operatorname{SiLU}(x_i+b_i)`, map programs to contiguous blocks to coalesce global memory. For a tiled matmul, a program computes a tile \(C_{m:n}\), loops over K tiles, and accumulates in a deliberately chosen wider type before output conversion.
+A Triton launch forms a grid of program instances. A vector of offsets may be built from `tl.program_id(axis)` and a compile-time block size; masked loads/stores protect tails. For rowwise `y_i=\operatorname{SiLU}(x_i+b_i)`, map programs to contiguous blocks to coalesce global memory. For a tiled matmul, a program computes a tile $C_{m:n}$, loops over K tiles, and accumulates in a deliberately chosen wider type before output conversion.
 
 Correctness requires more than matching one square, contiguous FP16 input. Define shape/rank/stride/dtype/device requirements, use masks on every out-of-bound access, choose explicit output/accumulation precision, handle zero dimensions, and compare NaN/Inf policy. Pointer arithmetic must honor strides; a kernel assuming contiguous rows needs an explicit fallback instead of silently indexing a transposed tensor wrong. Launch on the current PyTorch CUDA stream through a wrapper, not an assumed default stream.
 
@@ -84,3 +84,23 @@ Read `python/triton/`, `lib/`, and PyTorch `torch/_inductor/codegen/triton*` onl
 ## Next
 
 Module 35 packages a Python or Triton implementation as a truthful PyTorch custom operator.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 34 — Triton with PyTorch
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/_inductor/codegen/triton.py:L2495-L2521](../../../../OSS/pytorch/torch/_inductor/codegen/triton.py#L2495-L2521) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_inductor/codegen/triton.py#L2495-L2521).
+  **What to learn here:** The Triton code generator turns a scheduled kernel into a Triton program. Compare tile sizes, launch geometry, and generated indexing with the module’s kernel exercise.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 089: torch/_inductor / direct files, analysis, autoheuristic, codegen, more](../../../oss-repo-guides/pytorch/components/089-torch-inductor-direct-files-analysis-autoheuristic-codegen-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 299 tracked files.

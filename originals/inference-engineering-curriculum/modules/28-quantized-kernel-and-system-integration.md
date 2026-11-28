@@ -22,19 +22,19 @@ You can:
 
 For a quantized linear,
 
-\[
+$$
 Y_{[M,N]}=
 \operatorname{epilogue}\left(
 X_{[M,K]},
 \operatorname{unpack}(Q_{[N,K]},S,Z)^\top
 \right).
-\]
+$$
 
 The implementation is correct only when these contracts agree:
 
-1. **Numerical:** codebook/integer range, \(s,z\), grouping, rounding, clipping, accumulator and output dtype.
+1. **Numerical:** codebook/integer range, $s,z$, grouping, rounding, clipping, accumulator and output dtype.
 2. **Physical:** packed shape, byte order, scale layout, permutation, padding, alignment.
-3. **Operator:** \(M,N,K\), transposition, bias/fused activation, tensor-parallel shard axis, MoE grouping.
+3. **Operator:** $M,N,K$, transposition, bias/fused activation, tensor-parallel shard axis, MoE grouping.
 4. **Hardware:** compute capability, instructions, toolkit/compiler target, shared-memory and alignment limits.
 5. **Runtime:** checkpoint schema, model mapping, kernel registry, graph capture/compile, fallback and error policy.
 
@@ -56,7 +56,7 @@ Kernel selection should answer in order:
 2. Is this GPU/toolkit build supported?
 3. Can the kernel implement these exact shapes/layouts?
 4. Is workspace available?
-5. Which candidate wins for the actual \(M\) regime?
+5. Which candidate wins for the actual $M$ regime?
 
 Mixed checkpoints may need different kernels for FP8 attention projections, NVFP4 MLPs, unquantized embeddings, and MoE experts. A global forced backend can remove every valid candidate for one layer family. Auto-dispatch still needs logs and tests.
 
@@ -68,7 +68,7 @@ Test three levels:
 
 - **Bit/format:** golden packed bytes and qparam tensors.
 - **Operator:** optimized kernel versus a high-precision explicit dequant oracle across supported and rejected shapes.
-- **Model:** layer outputs, logit KL/top-\(k\), PPL/tasks, and cached decode.
+- **Model:** layer outputs, logit KL/top-$k$, PPL/tasks, and cached decode.
 
 Use error tolerances justified by format and accumulation, plus NaN/Inf/saturation checks. Test noncontiguous inputs, tails, odd batches, graph capture, multiple streams, tensor-parallel shards, and deterministic repeated calls.
 
@@ -140,3 +140,23 @@ In vLLM, walk `model_executor/layers/quantization/` into `model_executor/kernels
 ## Next
 
 Module 29 starts Phase 5 by deriving exact attention as an IO problem and building the online-softmax recurrence that makes tiled attention possible.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 28 — Quantized Kernel and System Integration
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/layers/quantization/base_config.py:L117-L143](../../../../OSS/vllm/vllm/model_executor/layers/quantization/base_config.py#L117-L143) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/base_config.py#L117-L143).
+  **What to learn here:** This boundary chooses a per-layer quantization method from model metadata and hardware capabilities. Trace fallback behavior instead of assuming a format name implies one kernel.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization](../../../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 1 source file linked from this page as part of its full component ledger of 19 tracked files.

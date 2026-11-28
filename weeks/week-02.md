@@ -127,3 +127,45 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Predict five tensor layouts and explain one measured copy.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 07 — Tensor Storage, Views, Strides, and Layouts](<../originals/pytorch-systems-and-deployment-curriculum/modules/07-tensor-storage-views-strides-and-layouts.md#local-source-walk>)** → [pytorch/torch/storage.py:L467-L493](../../OSS/pytorch/torch/storage.py#L467-L493) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/storage.py#L467-L493).
+  Storage owns the raw allocation beneath tensor views. Trace storage identity, byte size, and lifetime separately from a tensor’s shape and stride metadata.
+- **[Module 08 — Shapes, Indexing, Broadcasting, and einsum](<../originals/pytorch-systems-and-deployment-curriculum/modules/08-shapes-indexing-broadcasting-and-einsum.md#local-source-walk>)** → [pytorch/aten/src/ATen/native/TensorShape.cpp:L606-L632](../../OSS/pytorch/aten/src/ATen/native/TensorShape.cpp#L606-L632) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/aten/src/ATen/native/TensorShape.cpp#L606-L632).
+  The view/reshape path shows when shape changes can reuse storage and when a copy is required; compare its stride checks with the module’s examples.
+- **[Module 03 — Tensor Math, Shapes, and Einstein Notation](<../originals/inference-engineering-curriculum/modules/03-tensor-math-shapes-and-einsum.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml.c:L3393-L3419](../../OSS/llama.cpp/ggml/src/ggml.c#L3393-L3419) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml.c#L3393-L3419).
+  GGML operations carry explicit tensor shapes, strides, and backend semantics. Use matrix multiplication to check the module’s shape equations against the graph API.
+- **[Week 02: Control flow, numeric types and reproducible experiments](<../originals/edge-inference-roadmap/weeks/week-02.md#local-source-walk>)** → [llama.cpp/ggml/include/ggml.h:L214-L240](../../OSS/llama.cpp/ggml/include/ggml.h#L214-L240) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/include/ggml.h#L214-L240).
+  The GGML type definitions connect integer widths and element sizes to tensor storage. Check byte calculations against the exact type-size helpers used by the runtime.
+- **[Module 12 — torch.nn.functional and Dispatch Semantics](<../originals/pytorch-systems-and-deployment-curriculum/modules/12-torch-nn-functional-and-dispatch-semantics.md#local-source-walk>)** → [pytorch/aten/src/ATen/core/dispatch/Dispatcher.h:L573-L599](../../OSS/pytorch/aten/src/ATen/core/dispatch/Dispatcher.h#L573-L599) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/aten/src/ATen/core/dispatch/Dispatcher.h#L573-L599).
+  The dispatcher is the central operator registry and dispatch front door. Follow an operator schema from registration to the selected backend implementation.
+- **[Module 03 — Python Performance and Data Model](<../originals/pytorch-systems-and-deployment-curriculum/modules/03-python-performance-and-data-model.md#local-source-walk>)** → [pytorch/torch/_tensor.py:L98-L124](../../OSS/pytorch/torch/_tensor.py#L98-L124) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_tensor.py#L98-L124).
+  The Python tensor wrapper defines Python data-model and dispatch behavior around the native Tensor implementation; connect a Python operation to the ATen call it ultimately reaches.
+- **[Module 05 — Testing, Debugging, and Benchmark Discipline](<../originals/pytorch-systems-and-deployment-curriculum/modules/05-testing-debugging-and-benchmark-discipline.md#local-source-walk>)** → [pytorch/torch/testing/_comparison.py:L1411-L1437](../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  `assert_close` encodes dtype, device, tolerance, and mismatch-reporting rules; compare those rules with the module’s correctness contract before trusting a benchmark.
+- **[Module 04 — Tensor Math and Numerical Contracts](<../originals/pytorch-systems-and-deployment-curriculum/modules/04-tensor-math-and-numerical-contracts.md#local-source-walk>)** → [pytorch/aten/src/ATen/native/LinearAlgebra.cpp:L1618-L1644](../../OSS/pytorch/aten/src/ATen/native/LinearAlgebra.cpp#L1618-L1644) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/aten/src/ATen/native/LinearAlgebra.cpp#L1618-L1644).
+  This is a native linear-algebra implementation path. Trace shape checks and dispatch decisions before the backend kernel so the tensor equations in the module acquire concrete preconditions.
+- **[Module 05 — Performance Modeling and Roofline](<../originals/inference-engineering-curriculum/modules/05-performance-modeling-and-roofline.md#local-source-walk>)** → [vllm/vllm/benchmarks/throughput.py:L1021-L1047](../../OSS/vllm/vllm/benchmarks/throughput.py#L1021-L1047) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/throughput.py#L1021-L1047).
+  The benchmark harness separates workload construction, warm-up, timing, and reporting. Trace which request count and timing interval contribute to the reported throughput.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML Core Graph And Tensor](../oss-repo-guides/llama.cpp/components/ggml-core-graph-and-tensor.md) — explains the 1 source file linked from this page as part of its full component ledger of 8 tracked files.
+- [GGML Public Headers](../oss-repo-guides/llama.cpp/components/ggml-public-headers.md) — explains the 1 source file linked from this page as part of its full component ledger of 22 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 005: aten/src/ATen / core, cpu](../oss-repo-guides/pytorch/components/005-aten-src-aten-core-cpu.md) — explains the 1 source file linked from this page as part of its full component ledger of 221 tracked files.
+- [Component 010: aten/src/ATen/native / direct files, ao_sparse](../oss-repo-guides/pytorch/components/010-aten-src-aten-native-direct-files-ao-sparse.md) — explains the 2 source files linked from this page as part of its full component ledger of 254 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 2 source files linked from this page as part of its full component ledger of 226 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.

@@ -24,22 +24,22 @@ You can:
 
 A Triton launch creates a grid of program instances. Each instance obtains coordinates with `tl.program_id`, constructs vector or multidimensional offsets, loads masked blocks, computes on them, and stores masked results. The compiler assigns elements of those blocks across participating threads. You choose the program grid, blocked algorithm, dataflow, and compile-time meta-parameters; the compiler chooses much of the lane-level mapping and lowering.
 
-For \(C=A_{[M,K]}B_{[K,N]}\), a conventional grid has
+For $C=A_{[M,K]}B_{[K,N]}$, a conventional grid has
 
-\[
+$$
 G_M=\left\lceil M/B_M\right\rceil,\qquad
 G_N=\left\lceil N/B_N\right\rceil
-\]
+$$
 
-program tiles. Program \((p_m,p_n)\) accumulates \(C[p_mB_M:(p_m+1)B_M,\ p_nB_N:(p_n+1)B_N]\) while looping through \(K\) in \(B_K\) chunks:
+program tiles. Program $(p_m,p_n)$ accumulates $C[p_mB_M:(p_m+1)B_M,\ p_nB_N:(p_n+1)B_N]$ while looping through $K$ in $B_K$ chunks:
 
-\[
+$$
 C_{\mathrm{tile}}\mathrel{+}=
 A_{\mathrm{tile}}[:,k:k+B_K]\,
 B_{\mathrm{tile}}[k:k+B_K,:].
-\]
+$$
 
-Use masks for every incomplete dimension and zero-fill masked \(K\) loads. Accumulate explicitly in FP32 when that is the intended contract, then apply the epilogue and cast once. Grouping consecutive \(M\)-tiles can improve L2 reuse, but the best order depends on shape and target.
+Use masks for every incomplete dimension and zero-fill masked $K$ loads. Accumulate explicitly in FP32 when that is the intended contract, then apply the epilogue and cast once. Grouping consecutive $M$-tiles can improve L2 reuse, but the best order depends on shape and target.
 
 `BLOCK_SIZE_*`, `num_warps`, and `num_stages` are not decorations. Larger blocks increase reuse and live values. More warps add cooperation but consume threads. More stages allow software-pipelined iterations but spend storage. `triton.autotune` can benchmark candidate `Config`s keyed by relevant dimensions, yet each key may trigger multiple executions and compilation. A broad search can corrupt in-place outputs, inflate cold latency, and create a large cache. Prune candidates by resource and shape reasoning first.
 
@@ -62,7 +62,7 @@ The RTX 5060 Ti is CC12.0/SM120 consumer Blackwell. B200 is CC10.0/SM100 datacen
 
 ### 1. Reference
 
-Create `inference-lab/reference/fused_linear.py` with PyTorch oracles for bias-SiLU, row reduction, and \(XW^\top+\text{bias}\). Cover noncontiguous strides, zero-sized dimensions, odd tails, NaN/Inf inputs, and explicit accumulation/output precision.
+Create `inference-lab/reference/fused_linear.py` with PyTorch oracles for bias-SiLU, row reduction, and $XW^\top+\text{bias}$. Cover noncontiguous strides, zero-sized dimensions, odd tails, NaN/Inf inputs, and explicit accumulation/output precision.
 
 ### 2. Optimized
 
@@ -89,12 +89,12 @@ Commit:
 - `inference-lab/benchmarks/results/triton-sm120-shape-sweep.json`;
 - `inference-lab/notes/generated-code/triton-sm120-pipeline.md`.
 
-Record Triton/framework/compiler commits, backend and architecture, \(M,N,K\), strides, dtypes, meta-parameters, autotune key/winner, compile/cache/autotune time, warm latency, resource use, PTX/SASS evidence, error metrics, and fallback. Preserve raw dumps outside the result JSON and reference them by hash.
+Record Triton/framework/compiler commits, backend and architecture, $M,N,K$, strides, dtypes, meta-parameters, autotune key/winner, compile/cache/autotune time, warm latency, resource use, PTX/SASS evidence, error metrics, and fallback. Preserve raw dumps outside the result JSON and reference them by hash.
 
 ## Common failure modes
 
 - Missing a load or store mask on one tail dimension.
-- Using masked garbage rather than zero in a reduction or \(K\)-tail.
+- Using masked garbage rather than zero in a reduction or $K$-tail.
 - Assuming contiguous input from a tensor’s logical shape.
 - Letting autotuning repeatedly mutate an output or accumulator.
 - Timing compilation/autotuning as kernel execution for one backend only.
@@ -106,7 +106,7 @@ Record Triton/framework/compiler commits, backend and architecture, \(M,N,K\), s
 
 ## Mastery gate
 
-Given an odd \(M,N,K\), draw one program’s offsets and masks, predict its tile traffic, and identify its specialization key. Demonstrate reference parity, bounded autotuning, a warm speed result, and a complete TTIR-to-SASS trace on SM120. Explain one configuration reversal between decode and prefill and state exactly which portability claims remain untested.
+Given an odd $M,N,K$, draw one program’s offsets and masks, predict its tile traffic, and identify its specialization key. Demonstrate reference parity, bounded autotuning, a warm speed result, and a complete TTIR-to-SASS trace on SM120. Explain one configuration reversal between decode and prefill and state exactly which portability claims remain untested.
 
 ## Canonical code areas and OSS bridge
 
@@ -126,3 +126,23 @@ Strong upstream work includes a minimal odd-shape reproducer, generated-IR regre
 ## Next
 
 Module 40 rebuilds the same reasoning with CUTLASS and CuTe, making layout algebra, hardware atoms, mainloops, epilogues, and architecture policies explicit.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 39 — Triton Kernels
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/v1/attention/ops/triton_unified_attention.py:L292-L318](../../../../OSS/vllm/vllm/v1/attention/ops/triton_unified_attention.py#L292-L318) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/attention/ops/triton_unified_attention.py#L292-L318).
+  **What to learn here:** This kernel expresses attention in Triton blocks. Trace how query blocks traverse KV blocks and how online softmax state is combined across tiles.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / V1 / Attention](../../../oss-repo-guides/vllm/components/vllm-v1-attention.md) — explains the 1 source file linked from this page as part of its full component ledger of 133 tracked files.

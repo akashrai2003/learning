@@ -35,13 +35,13 @@ above tells you what to learn and build first.
 
 ## Mental model and theory
 
-Let an image encoder produce \(H_v\in\mathbb{R}^{B\times N_v\times D_v}\). A projector produces visual language-space tokens
+Let an image encoder produce $H_v\in\mathbb{R}^{B\times N_v\times D_v}$. A projector produces visual language-space tokens
 
-\[
+$$
 Z_v=H_vW_p+b_p\in\mathbb{R}^{B\times N_v\times D},
-\]
+$$
 
-and text embeddings are \(Z_t\in\mathbb{R}^{B\times N_t\times D}\). A prefix model may concatenate `[BOS, Z_v, text]`, giving sequence length \(N_v+N_t+1\); a cross-attention design instead keeps vision memory separate and computes \(\operatorname{softmax}(Q_tK_v^T/\sqrt d)V_v\). These choices alter KV cache growth, mask topology, RoPE/position assignment, and decode cost. Video makes \(N_v\) include time; audio makes feature-frame count part of the token budget.
+and text embeddings are $Z_t\in\mathbb{R}^{B\times N_t\times D}$. A prefix model may concatenate `[BOS, Z_v, text]`, giving sequence length $N_v+N_t+1$; a cross-attention design instead keeps vision memory separate and computes $\operatorname{softmax}(Q_tK_v^T/\sqrt d)V_v$. These choices alter KV cache growth, mask topology, RoPE/position assignment, and decode cost. Video makes $N_v$ include time; audio makes feature-frame count part of the token budget.
 
 The processor must specify deterministic ordering and all transformations: media decode, sample/frame selection, resolution policy, crop/patching, text template, special placeholders, truncation, padding, and metadata. Save its source revision/config with an example’s post-processor tensors. Treat images/audio as first-class request fields, not byte strings converted invisibly inside `forward`.
 
@@ -88,3 +88,23 @@ Read the pinned model’s processor/config/model source and its tests, then comp
 ## Next
 
 Module 28 gives the experiments in this phase a quality, reproducibility, and systems-evidence discipline.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 27 — Multimodal Models and Processors
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [transformers/src/transformers/models/llava/modeling_llava.py:L250-L276](../../../../OSS/transformers/src/transformers/models/llava/modeling_llava.py#L250-L276) · [pinned upstream `e5bbd1d6fe33`](https://github.com/huggingface/transformers/blob/e5bbd1d6fe33295fa200d34dabfbc20579d249cf/src/transformers/models/llava/modeling_llava.py#L250-L276).
+  **What to learn here:** This multimodal model joins image features with a language-model sequence. Trace processor-produced inputs, image-token expansion, and the point where visual embeddings enter the text model.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [Transformers](../../../oss-repo-guides/transformers/README.md)
+- [Llava model family](../../../oss-repo-guides/transformers/components/model-families-llava.md) — explains the 1 source file linked from this page as part of its full component ledger of 13 tracked files.

@@ -118,3 +118,23 @@ Read the subsection matching the daily study prompt. The assignment is original 
 - A list of open issues and the next action for each.
 
 [Back to navigation](../02-week-index.md) · [Milestone rubric](../guides/milestones.md)
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Week 13: INT4 packing, group quantization and fused dequantization
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/ggml/src/ggml-quants.c:L106-L132](../../../../OSS/llama.cpp/ggml/src/ggml-quants.c#L106-L132) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L106-L132).
+  **What to learn here:** The Q4 path packs two low-bit values into bytes and stores a block scale. Trace packing and dequantization together; file size alone does not predict quality or speed.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [GGML Quantization Reference And Types](../../../oss-repo-guides/llama.cpp/components/ggml-quantization-reference-and-types.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.

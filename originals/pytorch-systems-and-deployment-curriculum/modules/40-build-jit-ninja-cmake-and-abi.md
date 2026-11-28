@@ -95,3 +95,23 @@ Read `torch/utils/cpp_extension.py`, FlashInfer’s pinned `flashinfer/jit/` bui
 ## Next
 
 Module 41 covers CUDA Graph replay and allocator behavior once an operator/model is successfully built.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 40 — Build, JIT, Ninja, CMake, and ABI Forensics
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/tools/build_libtorch.py:L27-L53](../../../../OSS/pytorch/tools/build_libtorch.py#L27-L53) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/tools/build_libtorch.py#L27-L53).
+  **What to learn here:** The LibTorch build helper defines a native build path separate from importing the Python package; trace configuration, build invocation, and produced artifacts.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 078: tools / direct files, alerts, amd_build, autograd, more](../../../oss-repo-guides/pytorch/components/078-tools-direct-files-alerts-amd-build-autograd-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.

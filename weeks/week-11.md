@@ -127,3 +127,36 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain qparams and separate calibration data from evaluation data.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 18 — Quantization Fundamentals](<../originals/inference-engineering-curriculum/modules/18-quantization-fundamentals.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-quants.c:L106-L132](../../OSS/llama.cpp/ggml/src/ggml-quants.c#L106-L132) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L106-L132).
+  Use the reference block quantizer to connect scale selection and integer packing to the format’s error and storage calculations.
+- **[Module 19 — Calibration, Error Metrics, and Evaluation](<../originals/inference-engineering-curriculum/modules/19-calibration-error-metrics-and-evaluation.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/base_config.py:L117-L143](../../OSS/vllm/vllm/model_executor/layers/quantization/base_config.py#L117-L143) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/base_config.py#L117-L143).
+  A quantization config translates checkpoint metadata into layer methods and capabilities. Follow config validation before any low-level kernel is chosen.
+- **[Module 20 — INT8: Static, Dynamic, and SmoothQuant](<../originals/inference-engineering-curriculum/modules/20-int8-static-dynamic-and-smoothquant.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/input_quant_fp8.py:L79-L105](../../OSS/vllm/vllm/model_executor/layers/quantization/input_quant_fp8.py#L79-L105) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/input_quant_fp8.py#L79-L105).
+  This runtime activation-quantization path is a useful contrast with offline SmoothQuant: inspect where scales are computed/applied and what information must be calibrated ahead of time.
+- **[Module 24 — TorchAO: Quantization, Sparsity, and Low-Bit Tensors](<../originals/pytorch-systems-and-deployment-curriculum/modules/24-torchao-quantization-sparsity-and-low-bit.md#local-source-walk>)** → [pytorch/torch/ao/quantization/quantize_fx.py:L250-L276](../../OSS/pytorch/torch/ao/quantization/quantize_fx.py#L250-L276) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/ao/quantization/quantize_fx.py#L250-L276).
+  FX preparation inserts observers or fake-quant modules around graph operations. Trace which graph nodes are annotated and which calibration statistics later control conversion.
+- **[Module 28 — Evaluation, Quality, and Experiment Tracking](<../originals/pytorch-systems-and-deployment-curriculum/modules/28-evaluation-quality-and-experiment-tracking.md#local-source-walk>)** → [pytorch/torch/testing/_comparison.py:L1411-L1437](../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  Evaluation needs an explicit numerical contract. Read the comparison helper to distinguish exact equality from tolerance-based checks and to make failures diagnostic.
+- **[Week 12: INT8 quantization and quality evaluation](<../originals/edge-inference-roadmap/weeks/week-12.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-quants.c:L269-L295](../../OSS/llama.cpp/ggml/src/ggml-quants.c#L269-L295) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L269-L295).
+  The Q8 reference quantizer shows block scales and integer rounding. Compute a small block by hand and compare its reconstruction error with the measured metric.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML Quantization Reference And Types](../oss-repo-guides/llama.cpp/components/ggml-quantization-reference-and-types.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 082: torch / ao, autograd, backends, compiler, more](../oss-repo-guides/pytorch/components/082-torch-ao-autograd-backends-compiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 273 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization](../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 2 source files linked from this page as part of its full component ledger of 19 tracked files.

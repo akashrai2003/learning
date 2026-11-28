@@ -20,11 +20,11 @@ You can:
 
 ## Mental model: payload plus metadata plus compute rule
 
-A low-precision tensor is often not one array. It is packed payload \(q\), scale metadata \(s\), perhaps zero-points \(z\), and a layout contract interpreted by a particular kernel:
+A low-precision tensor is often not one array. It is packed payload $q$, scale metadata $s$, perhaps zero-points $z$, and a layout contract interpreted by a particular kernel:
 
-\[
+$$
 \hat{x}=s(q-z).
-\]
+$$
 
 Per-tensor scales are cheap but vulnerable to outliers. Per-channel or block scales track local dynamic range at the cost of metadata and layout work. Compression only improves wall time if the target hardware consumes the representation without expensive dequantization or rearrangement.
 
@@ -32,27 +32,27 @@ Per-tensor scales are cheap but vulnerable to outliers. Per-channel or block sca
 
 A normalized binary floating-point value is approximately
 
-\[
+$$
 (-1)^{b_s}\,2^{e-\mathrm{bias}}\,(1.f).
-\]
+$$
 
 Exponent bits buy range; fraction bits buy local precision. FP16 has more fraction precision but far less range than BF16. FP8 E4M3 favors precision, while E5M2 favors range. Products may use narrow operands and FP32 accumulation; saying “FP16 matmul” without the accumulator is incomplete.
 
-For round-to-nearest with unit roundoff \(u\), one operation is modeled by
+For round-to-nearest with unit roundoff $u$, one operation is modeled by
 
-\[
+$$
 \mathrm{fl}(x\circ y)=(x\circ y)(1+\delta),\quad |\delta|\le u.
-\]
+$$
 
-A naive length-\(n\) accumulation has a bound involving
-\(\gamma_n=nu/(1-nu)\) when \(nu<1\). It is a warning model, not a promise: cancellation, reduction order, fused multiply-add, subnormals, and overflow matter.
+A naive length-$n$ accumulation has a bound involving
+$\gamma_n=nu/(1-nu)$ when $nu<1$. It is a warning model, not a promise: cancellation, reduction order, fused multiply-add, subnormals, and overflow matter.
 
-For symmetric block quantization of \(X:[M,K]\) with block length \(G\),
+For symmetric block quantization of $X:[M,K]$ with block length $G$,
 scales may be `[M, ceil(K/G)]`, while packed 4-bit payload occupies roughly `M*K/2` bytes. OCP MX formats commonly share a power-of-two scale over 32 values. NVIDIA NVFP4 uses E2M1 payload, a local E4M3 scale for 16 values, and a global FP32 scale:
 
-\[
+$$
 \hat{x}=q_{\mathrm{E2M1}}\,s_{\mathrm{E4M3,block}}\,s_{\mathrm{FP32,global}}.
-\]
+$$
 
 Metadata, padding, and swizzled scale layouts must be included in actual byte counts.
 
@@ -129,3 +129,23 @@ Compare your logical scale arrays with Triton’s block-scaled tutorial and Tran
 ## Next
 
 Module 05 combines FLOPs and bytes into a roofline model so precision choices become performance hypotheses rather than slogans.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 04 — Numerical Formats and Error
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/ggml/src/ggml-quants.c:L106-L132](../../../../OSS/llama.cpp/ggml/src/ggml-quants.c#L106-L132) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L106-L132).
+  **What to learn here:** This reference quantizer makes block layout, scales, packed values, and rounding visible. Compare dequantization with the original row to reason about error rather than file size alone.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [GGML Quantization Reference And Types](../../../oss-repo-guides/llama.cpp/components/ggml-quantization-reference-and-types.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.

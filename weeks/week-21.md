@@ -127,3 +127,31 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain exact tiled attention without requiring a giant score matrix.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 29 — Attention IO Complexity and Online Softmax](<../originals/inference-engineering-curriculum/modules/29-attention-io-complexity-and-online-softmax.md#local-source-walk>)** → [vllm/vllm/v1/attention/backends/flash_attn.py:L392-L418](../../OSS/vllm/vllm/v1/attention/backends/flash_attn.py#L392-L418) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/attention/backends/flash_attn.py#L392-L418).
+  The attention backend receives query, key, value, and block/sequence metadata. Use its layout and launch contract to connect IO complexity to what the kernel can reuse.
+- **[Module 30 — FlashAttention Evolution](<../originals/inference-engineering-curriculum/modules/30-flashattention-evolution.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-cuda/fattn.cu:L550-L576](../../OSS/llama.cpp/ggml/src/ggml-cuda/fattn.cu#L550-L576) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-cuda/fattn.cu#L550-L576).
+  This CUDA implementation exposes the fused attention kernel route. Trace tile selection, mask handling, and the relationship between the graph op and kernel launch.
+- **[Module 10 — MHA, Masking, and Causal Attention](<../originals/inference-engineering-curriculum/modules/10-mha-masking-and-causal-attention.md#local-source-walk>)** → [vllm/vllm/v1/attention/backends/flash_attn.py:L392-L418](../../OSS/vllm/vllm/v1/attention/backends/flash_attn.py#L392-L418) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/attention/backends/flash_attn.py#L392-L418).
+  The backend wrapper selects an attention implementation and metadata contract; pair it with the CUDA kernel source below to separate dispatch from math.
+- **[Module 21 — Attention, KV Cache, and the PyTorch Bridge](<../originals/pytorch-systems-and-deployment-curriculum/modules/21-attention-kv-cache-and-pytorch-bridge.md#local-source-walk>)** → [pytorch/torch/nn/functional.py:L6507-L6533](../../OSS/pytorch/torch/nn/functional.py#L6507-L6533) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/functional.py#L6507-L6533).
+  Scaled dot-product attention is a public functional boundary that can dispatch to different kernels. Follow mask, causal, dropout, and layout inputs to see why equivalent equations may take different execution paths.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML CUDA Attention And Position](../oss-repo-guides/llama.cpp/components/ggml-cuda-attention-and-position.md) — explains the 1 source file linked from this page as part of its full component ledger of 9 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 085: torch / masked, monitor, mps, mtia, more](../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / V1 / Attention](../oss-repo-guides/vllm/components/vllm-v1-attention.md) — explains the 1 source file linked from this page as part of its full component ledger of 133 tracked files.

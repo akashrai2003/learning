@@ -1,0 +1,55 @@
+# UI Chat Lib Utils 02
+
+This UI module connects components, state, services, and tests into an inference application. Trace one user action from component event through a service/protocol call, streamed response, and state update; matching tests define visible behavior.
+
+**Scope:** 26 tracked paths. **Pinned snapshot:** 786da85942d2.
+
+## How the files work together
+
+Treat these files as one module: start at a public declaration, entry point, or build target; follow calls/imports through paired implementations and helpers; use tests, fixtures, or consumers to see the behavior contract. Related routes: [Tools Server Protocol And Routes](tools-server-protocol-and-routes.md), [Tools Server Task And Slot Runtime](tools-server-task-and-slot-runtime.md).
+
+For C/C++, read declarations beside definitions and trace ownership across create/use/free. For GPU code, follow type/shape dispatch before launch details. For UI, trace an event through state and the service boundary. File notes identify a symbol or likely role; they are navigation aids, not claims of complete line-by-line review.
+
+## Reading path
+
+1. Inspect build/configuration files to learn target membership, feature flags, and platform constraints.
+2. Read the interface and entry point, then follow one representative call/data path across paired source files.
+3. Read the narrowest test or fixture and map each assertion to the implementation branch it exercises.
+4. Read the remaining checklist by dependency order and note path/type/device or lifetime assumptions.
+
+## Tracked file checklist
+
+Every tracked path assigned to this module appears once. Check each file off as you read it.
+
+- [ ] [ui/apps/chat/src/lib/utils/request-helpers.ts:L7](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/request-helpers.ts#L7) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/request-helpers.ts#L7) — Defines or implements RequestBodySummary at L7, getRequestUrl at L12.
+- [ ] [ui/apps/chat/src/lib/utils/sandbox-tool.ts:L11](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/sandbox-tool.ts#L11) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/sandbox-tool.ts#L11) — Defines or implements nerdamer at L11, solve at L15.
+- [ ] [ui/apps/chat/src/lib/utils/sanitize-svg.ts:L21](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/sanitize-svg.ts#L21) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/sanitize-svg.ts#L21) — Defines or implements sanitizeSvg at L21.
+- [ ] [ui/apps/chat/src/lib/utils/sanitize.ts:L12](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/sanitize.ts#L12) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/sanitize.ts#L12) — Defines or implements sanitizeKeyValuePairKey at L12, sanitizeKeyValuePairValue at L21.
+- [ ] [ui/apps/chat/src/lib/utils/search-chats.ts:L33](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/search-chats.ts#L33) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/search-chats.ts#L33) — Defines or implements SearchChatsError at L33, constructor at L34.
+- [ ] [ui/apps/chat/src/lib/utils/search-results.ts:L52](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/search-results.ts#L52) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/search-results.ts#L52) — Defines or implements FieldKey at L52, splitChunks at L71.
+- [ ] [ui/apps/chat/src/lib/utils/server-config.ts:L18](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/server-config.ts#L18) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/server-config.ts#L18) — Defines or implements normalizeServerBase at L18, setServerBase at L33.
+- [ ] [ui/apps/chat/src/lib/utils/sidecars.ts:L3](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/sidecars.ts#L3) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/sidecars.ts#L3) — Defines or implements ModelSidecar at L3, sidecarFromFileToken at L14.
+- [ ] [ui/apps/chat/src/lib/utils/sse.ts:L24](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/sse.ts#L24) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/sse.ts#L24) — Defines or implements SseJsonEvent at L24, splitSseRecords at L33.
+- [ ] [ui/apps/chat/src/lib/utils/stream-identity.ts:L11](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/stream-identity.ts#L11) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/stream-identity.ts#L11) — Defines or implements streamIdentity at L11.
+- [ ] [ui/apps/chat/src/lib/utils/svg-shadow.ts:L7](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/svg-shadow.ts#L7) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/svg-shadow.ts#L7) — Defines or implements mountSvgShadow at L7.
+- [ ] [ui/apps/chat/src/lib/utils/svg-to-png.ts:L9](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/svg-to-png.ts#L9) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/svg-to-png.ts#L9) — Defines or implements svgBase64UrlToPngDataURL at L9, isSvgFile at L63.
+- [ ] [ui/apps/chat/src/lib/utils/syntax-highlight-language.ts:L4](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/syntax-highlight-language.ts#L4) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/syntax-highlight-language.ts#L4) — Defines or implements getLanguageFromFilename at L4.
+- [ ] [ui/apps/chat/src/lib/utils/text-files.ts:L15](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/text-files.ts#L15) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/text-files.ts#L15) — Defines or implements isTextFileByName at L15, readFileAsText at L26.
+- [ ] [ui/apps/chat/src/lib/utils/text.ts:L8](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/text.ts#L8) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/text.ts#L8) — Defines or implements getPreviewText at L8, generateConversationTitle at L19.
+- [ ] [ui/apps/chat/src/lib/utils/tool-call-meta.ts:L16](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/tool-call-meta.ts#L16) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/tool-call-meta.ts#L16) — Defines or implements tryParseToolResultObject at L16.
+- [ ] [ui/apps/chat/src/lib/utils/tool-call-shown-arg.ts:L5](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/tool-call-shown-arg.ts#L5) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/tool-call-shown-arg.ts#L5) — Defines or implements parseToolCallShownArgOverrides at L5, toolCallShownArg at L27.
+- [ ] [ui/apps/chat/src/lib/utils/tool-ui.ts:L10](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/tool-ui.ts#L10) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/tool-ui.ts#L10) — Defines or implements getToolUi at L10, getToolDisplay at L20.
+- [ ] [ui/apps/chat/src/lib/utils/type-to-focus.ts:L13](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/type-to-focus.ts#L13) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/type-to-focus.ts#L13) — Defines or implements shouldTypeToFocus at L13.
+- [ ] [ui/apps/chat/src/lib/utils/uri-template.ts:L25](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/uri-template.ts#L25) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/uri-template.ts#L25) — Defines or implements normalizeResourceUri at L25, UriTemplateVariable at L41.
+- [ ] [ui/apps/chat/src/lib/utils/url.ts:L11](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/url.ts#L11) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/url.ts#L11) — Defines or implements isIpAddress at L11, extractRootDomain at L29.
+- [ ] [ui/apps/chat/src/lib/utils/uuid.ts:L1](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/uuid.ts#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/uuid.ts#L1) — Defines or implements uuid at L1.
+- [ ] [ui/apps/chat/src/lib/utils/voice-attachment.ts:L14](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/voice-attachment.ts#L14) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/voice-attachment.ts#L14) — Defines or implements VoiceAttachmentSource at L14, voiceAttachmentSource at L27.
+- [ ] [ui/apps/chat/src/lib/utils/voice-mode.ts:L8](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/voice-mode.ts#L8) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/voice-mode.ts#L8) — Defines or implements VoiceModeInput at L8, VoiceModeResolution at L19.
+- [ ] [ui/apps/chat/src/lib/utils/webp-to-png.ts:L9](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/webp-to-png.ts#L9) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/webp-to-png.ts#L9) — Defines or implements webpBase64UrlToPngDataURL at L9, isWebpFile at L63.
+- [ ] [ui/apps/chat/src/lib/utils/working-directory.ts:L22](../../../../OSS/llama.cpp/ui/apps/chat/src/lib/utils/working-directory.ts#L22) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ui/apps/chat/src/lib/utils/working-directory.ts#L22) — Defines or implements PathQuery at L22, toPosixSeparators at L31.
+
+## Contribution practice
+
+Before changing this module, read the exact implementation and callers, preserve local conventions, and update the smallest relevant test. For numeric/backend work, state supported types, shapes, layouts, devices, and correctness evidence. For API/protocol changes, trace compatibility through examples, bindings, server/UI clients, and cleanup/error paths.
+
+[Back to the llama.cpp repo map](../README.md)

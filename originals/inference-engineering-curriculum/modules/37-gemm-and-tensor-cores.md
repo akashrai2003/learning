@@ -14,7 +14,7 @@ The successful RTX 5060 Ti FlashInfer build is a valuable starting point: one SM
 
 You can:
 
-- express inference linears as exact \(M,N,K\) GEMMs and identify decode versus prefill regimes;
+- express inference linears as exact $M,N,K$ GEMMs and identify decode versus prefill regimes;
 - calculate FLOPs, compulsory bytes, arithmetic intensity, and a local roofline bound;
 - explain scalar CUDA cores versus warp-cooperative Tensor Core MMA;
 - distinguish input, product, accumulator, and output precision;
@@ -22,31 +22,31 @@ You can:
 
 ## Mental model: one contraction, several ceilings
 
-For row-major activations \(X[M,K]\) and weights \(W[N,K]\),
+For row-major activations $X[M,K]$ and weights $W[N,K]$,
 
-\[
+$$
 Y[M,N]=\alpha XW^\top+\beta C,\qquad F\approx2MKN\text{ FLOPs}.
-\]
+$$
 
 With perfect reuse, a useful compulsory-traffic lower bound is
 
-\[
+$$
 Q_{\min}=s_XMK+s_WNK+s_YMN+Q_{\text{metadata}},
 \qquad I_{\max}=F/Q_{\min}.
-\]
+$$
 
-Here \(Q_{\text{metadata}}\) includes packed scales, zero points, and padding. Real traffic is higher because tiles are reloaded, caches miss, tails are padded, activations are quantized, or intermediates are materialized. Measured performance obeys
+Here $Q_{\text{metadata}}$ includes packed scales, zero points, and padding. Real traffic is higher because tiles are reloaded, caches miss, tails are padded, activations are quantized, or intermediates are materialized. Measured performance obeys
 
-\[
+$$
 P_{\mathrm{achieved}}\le
 \min(P_{\mathrm{local\ compute}}, I_{\mathrm{measured}}B_{\mathrm{level}}).
-\]
+$$
 
-Use measured clocks and bandwidth on the learner GPU, not a marketing peak. Hierarchical rooflines may reveal a shared/L1 or L2 ceiling before DRAM. During single-token decode, \(M\) is often one or a small live batch, so each weight has little reuse and the operation resembles GEMV. Larger prefill \(M\) amortizes weight reads and can become compute-bound.
+Use measured clocks and bandwidth on the learner GPU, not a marketing peak. Hierarchical rooflines may reveal a shared/L1 or L2 ceiling before DRAM. During single-token decode, $M$ is often one or a small live batch, so each weight has little reuse and the operation resembles GEMV. Larger prefill $M$ amortizes weight reads and can become compute-bound.
 
-A Tensor Core instruction computes a small matrix multiply-accumulate cooperatively across a warp or other architecture-defined thread group. A complete GEMM tiles the problem across CTAs, warps, instructions, and the \(K\)-loop. The hardware operation is not an arbitrary `float` triple loop: supported operand types, accumulator type, instruction shape, alignment, layout, and architecture target form an ABI. FP16 or BF16 inputs commonly accumulate in FP32; FP8 and block-scaled FP4 add conversion and scale semantics. Reduced input precision does not imply a four-bit accumulator.
+A Tensor Core instruction computes a small matrix multiply-accumulate cooperatively across a warp or other architecture-defined thread group. A complete GEMM tiles the problem across CTAs, warps, instructions, and the $K$-loop. The hardware operation is not an arbitrary `float` triple loop: supported operand types, accumulator type, instruction shape, alignment, layout, and architecture target form an ABI. FP16 or BF16 inputs commonly accumulate in FP32; FP8 and block-scaled FP4 add conversion and scale semantics. Reduced input precision does not imply a four-bit accumulator.
 
-Tensor Core eligibility is not Tensor Core efficiency. Too-small grids leave SMs idle; bad \(K\) alignment creates tails; poor layouts add transactions; large accumulator fragments consume registers; shared-memory tiles reduce resident CTAs. Occupancy helps hide latency but maximizing it can shrink useful tiles and reduce reuse. Inspect elapsed time, Tensor Core instruction activity, memory traffic, stalls, registers, shared memory, and achieved occupancy together.
+Tensor Core eligibility is not Tensor Core efficiency. Too-small grids leave SMs idle; bad $K$ alignment creates tails; poor layouts add transactions; large accumulator fragments consume registers; shared-memory tiles reduce resident CTAs. Occupancy helps hide latency but maximizing it can shrink useful tiles and reduce reuse. Inspect elapsed time, Tensor Core instruction activity, memory traffic, stalls, registers, shared memory, and achieved occupancy together.
 
 ## SM120 is its own result
 
@@ -58,7 +58,7 @@ For the working FlashInfer NVFP4 path, preserve the dispatch log, JIT target, pa
 
 ### 1. Reference
 
-Create `inference-lab/reference/gemm.py` with an FP64 triple-loop oracle and vectorized PyTorch reference. Accept explicit strides, transpose flags, \(\alpha,\beta\), bias, and tails. Add a shape reporter for model linears that prints \(M,N,K\), logical bytes, and ideal arithmetic intensity.
+Create `inference-lab/reference/gemm.py` with an FP64 triple-loop oracle and vectorized PyTorch reference. Accept explicit strides, transpose flags, $\alpha,\beta$, bias, and tails. Add a shape reporter for model linears that prints $M,N,K$, logical bytes, and ideal arithmetic intensity.
 
 ### 2. Optimized
 
@@ -66,11 +66,11 @@ Create `inference-lab/kernels/cuda/tensor_core_probe.cu`. Compare a scalar CUDA 
 
 ### 3. Integrated
 
-Create `inference-lab/engine/gemm_dispatch.py` to select a declared backend by device, dtype, layout, alignment, and \(M,N,K\). Trace one Gemma 4 FP8 linear and one NVFP4 linear through vLLM → FlashInfer/CUTLASS → JIT or prebuilt binary. Emit structured selection and rejection reasons.
+Create `inference-lab/engine/gemm_dispatch.py` to select a declared backend by device, dtype, layout, alignment, and $M,N,K$. Trace one Gemma 4 FP8 linear and one NVFP4 linear through vLLM → FlashInfer/CUTLASS → JIT or prebuilt binary. Emit structured selection and rejection reasons.
 
 ## Three 3-hour sessions
 
-1. **Shapes and ceilings:** inventory model linears, derive FLOPs/bytes, benchmark cuBLAS across \(M\), and place points on local rooflines.
+1. **Shapes and ceilings:** inventory model linears, derive FLOPs/bytes, benchmark cuBLAS across $M$, and place points on local rooflines.
 2. **Instruction proof:** implement scalar and MMA probes, inspect PTX/SASS, and relate instruction mix to alignment, tails, resources, and numerical error.
 3. **Engine trace:** capture FP8/NVFP4 backend selection, cold JIT and warm launches, then compare microkernel, layer, and serving effects.
 
@@ -85,11 +85,11 @@ Commit:
 - `inference-lab/benchmarks/results/sm120-gemm-regimes.json`;
 - `inference-lab/notes/source_walks/flashinfer-nvfp4-gemm.md`.
 
-Record logical and padded shapes, strides, operand/scale/accumulator/output types, backend, target architecture, compiler/library commits, cold/warm status, FLOPs, bytes by memory level, latency, TFLOP/s, effective bandwidth, resource usage, and profiler command. Include \(M=1\), small continuous batches, and representative prefills.
+Record logical and padded shapes, strides, operand/scale/accumulator/output types, backend, target architecture, compiler/library commits, cold/warm status, FLOPs, bytes by memory level, latency, TFLOP/s, effective bandwidth, resource usage, and profiler command. Include $M=1$, small continuous batches, and representative prefills.
 
 ## Common failure modes
 
-- Swapping \(W[N,K]\) and \(W^\top[K,N]\) while keeping plausible shapes.
+- Swapping $W[N,K]$ and $W^\top[K,N]$ while keeping plausible shapes.
 - Counting one fused multiply-add as one FLOP in one result and two in another.
 - Omitting quantization scales, padding, or conversion traffic.
 - Assuming a library call necessarily selected Tensor Cores.
@@ -101,7 +101,7 @@ Record logical and padded shapes, strides, operand/scale/accumulator/output type
 
 ## Mastery gate
 
-Given three model linears at decode and prefill \(M\), derive exact shapes, FLOPs, compulsory bytes, and roofline classification. Predict which case cannot fill the GPU, then verify backend, native instruction family, resources, and measured limiter on the RTX 5060 Ti. Explain any prediction error without citing peak TOPS alone.
+Given three model linears at decode and prefill $M$, derive exact shapes, FLOPs, compulsory bytes, and roofline classification. Predict which case cannot fill the GPU, then verify backend, native instruction family, resources, and measured limiter on the RTX 5060 Ti. Explain any prediction error without citing peak TOPS alone.
 
 ## Canonical code areas and OSS bridge
 
@@ -121,3 +121,23 @@ A useful upstream contribution is an SM120 shape regression, clearer `can_implem
 ## Next
 
 Module 38 opens the GEMM and deliberately changes tile reuse, pipeline depth, scheduling, and fusion to move its roofline position.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 37 — GEMM and Tensor Cores
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/layers/quantization/compressed_tensors/triton_scaled_mm.py:L18-L44](../../../../OSS/vllm/vllm/model_executor/layers/quantization/compressed_tensors/triton_scaled_mm.py#L18-L44) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/compressed_tensors/triton_scaled_mm.py#L18-L44).
+  **What to learn here:** This scaled matrix multiply shows how quantization metadata reaches a tiled GEMM. Inspect tile shape, accumulation dtype, and the scale application point.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization / Compressed Tensors](../../../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-compressed-tensors.md) — explains the 1 source file linked from this page as part of its full component ledger of 39 tracked files.

@@ -127,3 +127,48 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Reproduce one request or an explicit unavailable-runtime record from a fresh shell.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 01 — Systems Workflow for PyTorch](<../originals/pytorch-systems-and-deployment-curriculum/modules/01-systems-workflow-for-pytorch.md#local-source-walk>)** → [pytorch/torch/__init__.py:L2620-L2646](../../OSS/pytorch/torch/__init__.py#L2620-L2646) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/__init__.py#L2620-L2646).
+  The package bootstrap makes the Python-to-native boundary visible: trace how the public `torch` namespace loads its compiled core before operators and subpackages are used.
+- **[Module 02 — Reproducible Python, CUDA, and Packaging](<../originals/pytorch-systems-and-deployment-curriculum/modules/02-reproducible-python-cuda-and-packaging.md#local-source-walk>)** → [pytorch/setup.py:L46-L64](../../OSS/pytorch/setup.py#L46-L64) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/setup.py#L46-L64).
+  The build entry point turns platform and environment choices into a reproducible package build; follow its setup helpers to see where Python packaging hands off to CMake and native compilation.
+- **[Module 01 — The Inference System Map](<../originals/inference-engineering-curriculum/modules/01-inference-system-map.md#local-source-walk>)** → [vllm/vllm/v1/engine/async_llm.py:L100-L126](../../OSS/vllm/vllm/v1/engine/async_llm.py#L100-L126) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/engine/async_llm.py#L100-L126).
+  The async engine is a useful system map: follow request admission, engine-core handoff, scheduling, model execution, and streamed results as separate ownership boundaries.
+- **[Week 01: First C++ programs and an Android baseline](<../originals/edge-inference-roadmap/weeks/week-01.md#local-source-walk>)** → [llama.cpp/ggml/include/ggml.h:L214-L240](../../OSS/llama.cpp/ggml/include/ggml.h#L214-L240) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/include/ggml.h#L214-L240).
+  Start at GGML’s public tensor structure: note how a C API exposes shape, type, and ownership information that a first C++ program will later call into.
+- **[Module 03 — Python Performance and Data Model](<../originals/pytorch-systems-and-deployment-curriculum/modules/03-python-performance-and-data-model.md#local-source-walk>)** → [pytorch/torch/_tensor.py:L98-L124](../../OSS/pytorch/torch/_tensor.py#L98-L124) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_tensor.py#L98-L124).
+  The Python tensor wrapper defines Python data-model and dispatch behavior around the native Tensor implementation; connect a Python operation to the ATen call it ultimately reaches.
+- **[Module 05 — Testing, Debugging, and Benchmark Discipline](<../originals/pytorch-systems-and-deployment-curriculum/modules/05-testing-debugging-and-benchmark-discipline.md#local-source-walk>)** → [pytorch/torch/testing/_comparison.py:L1411-L1437](../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  `assert_close` encodes dtype, device, tolerance, and mismatch-reporting rules; compare those rules with the module’s correctness contract before trusting a benchmark.
+- **[Module 44 — Profiling, Benchmarking, and Correctness](<../originals/inference-engineering-curriculum/modules/44-profiling-benchmarking-and-correctness.md#local-source-walk>)** → [vllm/vllm/benchmarks/latency.py:L76-L102](../../OSS/vllm/vllm/benchmarks/latency.py#L76-L102) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/latency.py#L76-L102).
+  The latency harness defines request timing and aggregation. Check warm-up, first-token versus completion timing, and whether synchronization brackets actual device work.
+- **[Module 06 — Framework Landscape and Interoperability](<../originals/pytorch-systems-and-deployment-curriculum/modules/06-framework-landscape-and-interoperability.md#local-source-walk>)** → [pytorch/torch/export/__init__.py:L55-L81](../../OSS/pytorch/torch/export/__init__.py#L55-L81) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/export/__init__.py#L55-L81).
+  The export entry point captures a callable into a portable graph program. Follow the input constraints and returned program object to separate eager execution from captured execution.
+- **[Module 02 — Reproducible Stack and Toolchain](<../originals/inference-engineering-curriculum/modules/02-reproducible-stack-and-toolchain.md#local-source-walk>)** → [vllm/vllm/entrypoints/cli/collect_env.py:L20-L38](../../OSS/vllm/vllm/entrypoints/cli/collect_env.py#L20-L38) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/entrypoints/cli/collect_env.py#L20-L38).
+  Environment collection records the runtime assumptions behind a result. Connect each reported version and device field to the feature-selection code that consumes it.
+- **[Module 15 — Randomness, Determinism, and Reproducibility](<../originals/pytorch-systems-and-deployment-curriculum/modules/15-randomness-determinism-and-reproducibility.md#local-source-walk>)** → [pytorch/torch/random.py:L45-L71](../../OSS/pytorch/torch/random.py#L45-L71) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/random.py#L45-L71).
+  Seeding fans out to framework generators rather than making every external input deterministic. Follow the generator state APIs and record which random source each experiment controls.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML Public Headers](../oss-repo-guides/llama.cpp/components/ggml-public-headers.md) — explains the 1 source file linked from this page as part of its full component ledger of 22 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 031: repository root / direct files, .agents](../oss-repo-guides/pytorch/components/031-repository-root-direct-files-agents.md) — explains the 1 source file linked from this page as part of its full component ledger of 85 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 3 source files linked from this page as part of its full component ledger of 226 tracked files.
+- [Component 084: torch / distributions, export, fft, foreach, more](../oss-repo-guides/pytorch/components/084-torch-distributions-export-fft-foreach-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.
+- [Vllm / Entrypoints / Cli](../oss-repo-guides/vllm/components/vllm-entrypoints-cli.md) — explains the 1 source file linked from this page as part of its full component ledger of 21 tracked files.
+- [Vllm / V1 / Engine](../oss-repo-guides/vllm/components/vllm-v1-engine.md) — explains the 1 source file linked from this page as part of its full component ledger of 15 tracked files.

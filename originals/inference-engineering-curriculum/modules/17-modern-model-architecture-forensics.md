@@ -28,28 +28,28 @@ Treat architecture forensics as a three-way consistency check:
 
 No single source is sufficient. Remote code can reinterpret fields; conversion can transpose or fuse weights; heterogeneous models can override dimensions per layer.
 
-For a dense linear layer with stored weight \(W\in\mathbb{R}^{N\times K}\),
+For a dense linear layer with stored weight $W\in\mathbb{R}^{N\times K}$,
 
-\[
+$$
 X_{[B,S,K]}W^\top_{[K,N]}\rightarrow Y_{[B,S,N]},
 \qquad |W|=NK.
-\]
+$$
 
-For GQA with \(H_q\) query heads, \(H_{kv}\) KV heads, and head dimension \(D\),
+For GQA with $H_q$ query heads, $H_{kv}$ KV heads, and head dimension $D$,
 
-\[
+$$
 Q:[B,S,H_q,D],\quad K,V:[B,S,H_{kv},D].
-\]
+$$
 
-An unquantized per-request KV cache across \(L\) uniform layers costs
+An unquantized per-request KV cache across $L$ uniform layers costs
 
-\[
+$$
 2LSH_{kv}D\cdot \text{bytes(dtype)}.
-\]
+$$
 
 Do not apply that formula blindly to hybrid models: sliding-window layers, latent attention, cross-attention, or layer-specific head dimensions require separate cache groups.
 
-For top-\(k\) MoE with \(E\) experts, total expert parameters scale with \(E\), while token-level expert FLOPs scale with \(k\). Router logits have shape \([BS,E]\), selected expert IDs \([BS,k]\), and dispatch introduces sorting, padding, and communication costs that a parameter count hides.
+For top-$k$ MoE with $E$ experts, total expert parameters scale with $E$, while token-level expert FLOPs scale with $k$. Router logits have shape $[BS,E]$, selected expert IDs $[BS,k]$, and dispatch introduces sorting, padding, and communication costs that a parameter count hides.
 
 ## Forensic workflow
 
@@ -63,7 +63,7 @@ Start with an evidence table:
 | Full or local attention? | window/pattern fields | sometimes none | mask selection per layer |
 | Quantized? | quantization config | packed weights/scales | quant method and kernel dispatch |
 
-Then derive every projection. With \(d=4096\), \(H_q=32\), \(H_{kv}=8\), and \(D=128\), Q has 4096 rows, but K and V each have only \(8\cdot128=1024\). If the checkpoint disagrees, investigate tensor parallel sharding, fused QKV packing, or a nonstandard head dimension before loading anything.
+Then derive every projection. With $d=4096$, $H_q=32$, $H_{kv}=8$, and $D=128$, Q has 4096 rows, but K and V each have only $8\cdot128=1024$. If the checkpoint disagrees, investigate tensor parallel sharding, fused QKV packing, or a nonstandard head dimension before loading anything.
 
 Finally trace one prefill and one decode step. Record the exact positions at which RoPE is applied, new K/V are appended, masks are constructed, logits are sliced, and cache objects mutate. Decode equivalence—cached token-by-token logits matching full-prefix logits—is the strongest small test.
 
@@ -75,7 +75,7 @@ Write `inference-lab/reference/architecture_probe.py`. It should load JSON and s
 
 ### 2. Optimized
 
-Add streaming header inspection, fused-QKV recognizers, layer-pattern detection, and formulas for dense versus MoE active FLOPs. Generate separate prefill/decode shape tables and flag divisibility constraints such as \(H_q\bmod H_{kv}=0\).
+Add streaming header inspection, fused-QKV recognizers, layer-pattern detection, and formulas for dense versus MoE active FLOPs. Generate separate prefill/decode shape tables and flag divisibility constraints such as $H_q\bmod H_{kv}=0$.
 
 ### 3. Integrated
 
@@ -130,3 +130,23 @@ Read Hugging Face `configuration_*.py` beside `modeling_*.py`, especially [`mode
 ## Next
 
 Module 18 turns the tensor inventory into an explicit numerical representation: values, scales, zero points, groups, and packed storage.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 17 — Modern Model Architecture Forensics
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/models/registry.py:L1265-L1291](../../../../OSS/vllm/vllm/model_executor/models/registry.py#L1265-L1291) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/models/registry.py#L1265-L1291).
+  **What to learn here:** The model registry maps architecture names to implementations and exposes support/inspection hooks. Trace how checkpoint metadata selects a model class.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [vLLM model family: Registry](../../../oss-repo-guides/vllm/components/vllm-model-family-registry.md) — explains the 1 source file linked from this page as part of its full component ledger of 1 tracked file.

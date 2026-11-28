@@ -118,3 +118,28 @@ Read the subsection matching the daily study prompt. The assignment is original 
 - A list of open issues and the next action for each.
 
 [Back to navigation](../02-week-index.md) · [Milestone rubric](../guides/milestones.md)
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Week 19: Qualcomm NPU deployment and vendor runtime constraints
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [executorch/backends/qualcomm/runtime/QnnExecuTorchBackend.cpp:L34-L60](../../../../OSS/executorch/backends/qualcomm/runtime/QnnExecuTorchBackend.cpp#L34-L60) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/backends/qualcomm/runtime/QnnExecuTorchBackend.cpp#L34-L60).
+  **What to learn here:** The Qualcomm backend checks runtime availability and initializes delegated execution. Compare export-time support with device-time runtime and SDK requirements.
+- **Open:** [GenieX/sdk/plugins/qairt/src/llm.cpp:L138-L164](../../../../OSS/GenieX/sdk/plugins/qairt/src/llm.cpp#L138-L164) · [pinned upstream `cbc93b313d65`](https://github.com/qualcomm/GenieX/blob/cbc93b313d6524b056d67975b8cc9f1f9977727b/sdk/plugins/qairt/src/llm.cpp#L138-L164).
+  **What to learn here:** GenieX’s QAIRT plugin shows the application-facing runtime path. Contrast its model/configuration setup with ExecuTorch’s delegate interface.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [GenieX](../../../oss-repo-guides/GenieX/README.md)
+- [Qairt Plugin Llm Generation](../../../oss-repo-guides/GenieX/components/qairt-plugin-llm-generation.md) — explains the 1 source file linked from this page as part of its full component ledger of 1 tracked file.
+
+### [ExecuTorch](../../../oss-repo-guides/executorch/README.md)
+- [Backends / Qualcomm / Runtime](../../../oss-repo-guides/executorch/components/backends-qualcomm-runtime.md) — explains the 1 source file linked from this page as part of its full component ledger of 118 tracked files.

@@ -127,3 +127,45 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** The operator contract survives eager and supported capture paths.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 35 — `torch.library` and Python Custom Operators](<../originals/pytorch-systems-and-deployment-curriculum/modules/35-torch-library-and-python-custom-ops.md#local-source-walk>)** → [pytorch/torch/_library/custom_ops.py:L37-L63](../../OSS/pytorch/torch/_library/custom_ops.py#L37-L63) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_library/custom_ops.py#L37-L63).
+  The Python custom-op decorator registers a callable with dispatcher-visible schema and fake/meta behavior. Follow registration, implementation, and fake-tensor handling as one contract.
+- **[Module 41 — PyTorch Custom Operators](<../originals/inference-engineering-curriculum/modules/41-pytorch-custom-operators.md#local-source-walk>)** → [pytorch/torch/library.py:L208-L234](../../OSS/pytorch/torch/library.py#L208-L234) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/library.py#L208-L234).
+  Use the dispatcher-facing operator registration as the contract boundary, then compare how a runtime such as vLLM calls the registered op and validates fake/meta behavior.
+- **[Module 36 — C++/CUDA Custom Operators](<../originals/pytorch-systems-and-deployment-curriculum/modules/36-cpp-cuda-custom-operators.md#local-source-walk>)** → [pytorch/torch/library.py:L208-L234](../../OSS/pytorch/torch/library.py#L208-L234) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/library.py#L208-L234).
+  The library API registers native or Python operators under dispatcher namespaces. Trace schema definition, implementation registration, and lifetime of the registration object.
+- **[Week 06: Concurrency, Python bindings and systems foundations](<../originals/edge-inference-roadmap/weeks/week-06.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-cpu/ggml-cpu.c:L3544-L3570](../../OSS/llama.cpp/ggml/src/ggml-cpu/ggml-cpu.c#L3544-L3570) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-cpu/ggml-cpu.c#L3544-L3570).
+  This CPU backend schedules graph work across threads. Trace work partitioning, synchronization, and thread-pool ownership before measuring a speedup.
+- **[Module 37 — Dispatcher, ATen, and Autograd in C++](<../originals/pytorch-systems-and-deployment-curriculum/modules/37-dispatcher-aten-and-autograd-in-cpp.md#local-source-walk>)** → [pytorch/aten/src/ATen/core/dispatch/Dispatcher.h:L573-L599](../../OSS/pytorch/aten/src/ATen/core/dispatch/Dispatcher.h#L573-L599) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/aten/src/ATen/core/dispatch/Dispatcher.h#L573-L599).
+  Dispatcher lookup is where schema, dispatch key set, and registered kernels meet. Follow a call from the operator handle to the selected kernel and fallback.
+- **[Module 38 — `native_functions.yaml`, Codegen, and the Operator Lifecycle](<../originals/pytorch-systems-and-deployment-curriculum/modules/38-native-functions-codegen-and-operator-lifecycle.md#local-source-walk>)** → [pytorch/torchgen/gen.py:L2874-L2900](../../OSS/pytorch/torchgen/gen.py#L2874-L2900) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torchgen/gen.py#L2874-L2900).
+  `torchgen` turns operator metadata into generated declarations and registration code. Follow the generator inputs and emitted artifacts rather than editing generated files by hand.
+- **[Module 40 — Build, JIT, Ninja, CMake, and ABI Forensics](<../originals/pytorch-systems-and-deployment-curriculum/modules/40-build-jit-ninja-cmake-and-abi.md#local-source-walk>)** → [pytorch/tools/build_libtorch.py:L27-L53](../../OSS/pytorch/tools/build_libtorch.py#L27-L53) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/tools/build_libtorch.py#L27-L53).
+  The LibTorch build helper defines a native build path separate from importing the Python package; trace configuration, build invocation, and produced artifacts.
+- **[Module 43 — Build, JIT, Ninja, CMake, and ABI](<../originals/inference-engineering-curriculum/modules/43-build-jit-ninja-cmake-and-abi.md#local-source-walk>)** → [vllm/CMakeLists.txt:L10-L36](../../OSS/vllm/CMakeLists.txt#L10-L36) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/CMakeLists.txt#L10-L36).
+  The build file shows which native components and optional backends are compiled. Connect build-time feature gates to runtime availability checks and JIT paths.
+- **[Module 42 — Compiler Debugging, Minimization, and Regression Engineering](<../originals/pytorch-systems-and-deployment-curriculum/modules/42-compiler-debugging-minimization-and-regression.md#local-source-walk>)** → [pytorch/torch/_dynamo/utils.py:L758-L784](../../OSS/pytorch/torch/_dynamo/utils.py#L758-L784) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_dynamo/utils.py#L758-L784).
+  Compiler timing and diagnostics are instrumented around Dynamo work. Read this helper with the compiler logs in the module and distinguish frontend time from backend compile and execution time.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML CPU Backend And Architecture Kernels](../oss-repo-guides/llama.cpp/components/ggml-cpu-backend-and-architecture-kernels.md) — explains the 1 source file linked from this page as part of its full component ledger of 73 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 005: aten/src/ATen / core, cpu](../oss-repo-guides/pytorch/components/005-aten-src-aten-core-cpu.md) — explains the 1 source file linked from this page as part of its full component ledger of 221 tracked files.
+- [Component 033: repository root / torchgen](../oss-repo-guides/pytorch/components/033-repository-root-torchgen.md) — explains the 1 source file linked from this page as part of its full component ledger of 89 tracked files.
+- [Component 078: tools / direct files, alerts, amd_build, autograd, more](../oss-repo-guides/pytorch/components/078-tools-direct-files-alerts-amd-build-autograd-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.
+- [Component 080: torch / _export, _functorch, _higher_order_ops, _lazy, more](../oss-repo-guides/pytorch/components/080-torch-export-functorch-higher-order-ops-lazy-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 290 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 2 source files linked from this page as part of its full component ledger of 226 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [[Root]](../oss-repo-guides/vllm/components/repository-root.md) — explains the 1 source file linked from this page as part of its full component ledger of 17 tracked files.

@@ -20,28 +20,28 @@ You can:
 
 ## Mental model: local exponent, tiny mantissa
 
-For a block \(x_0,\ldots,x_{G-1}\), store one scale \(s_g\) and FP4 codes:
+For a block $x_0,\ldots,x_{G-1}$, store one scale $s_g$ and FP4 codes:
 
-\[
+$$
 q_i=\operatorname{cast}_{E2M1}(x_i/s_g),\qquad
 \hat x_i=s_gq_i.
-\]
+$$
 
 E2M1 has one sign, two exponent, and one mantissa bit; finite reconstruction levels are sparse. Local scaling is therefore essential.
 
 **MXFP4** follows the OCP microscaling specification: groups of 32 FP4 elements share an E8M0 scale, a power-of-two factor with no mantissa. Ideal payload is
 
-\[
+$$
 4+\frac{8}{32}=4.25\text{ bits/value}.
-\]
+$$
 
 Power-of-two scaling is cheap and standardized, but scale rounding itself loses precision.
 
 **NVFP4** uses finer blocks of 16 E2M1 elements and a more precise E4M3 FP8 block scale, with a tensor-level scale in the double-quantized representation used by NVIDIA software. Its approximate local payload is
 
-\[
+$$
 4+\frac{8}{16}=4.5\text{ bits/value},
-\]
+$$
 
 plus amortized tensor-scale and alignment overhead. The finer block and richer scale can reduce error at a metadata cost.
 
@@ -49,17 +49,17 @@ Always check the consuming API: some interfaces expose already-composed FP16/FP3
 
 ## Shapes and scale orientation
 
-For \(W[N,K]\) blocked along K:
+For $W[N,K]$ blocked along K:
 
-\[
+$$
 Q_W:[N,K/2]\ \text{bytes},\qquad
 S_W:[N,\lceil K/G\rceil].
-\]
+$$
 
-For \(A[M,K]\), dynamic block scales are
-\([M,\lceil K/G\rceil]\). Native block-scaled matrix multiplication requires exact K divisibility or a specified padding rule and specific physical scale layouts.
+For $A[M,K]$, dynamic block scales are
+$[M,\lceil K/G\rceil]$. Native block-scaled matrix multiplication requires exact K divisibility or a specified padding rule and specific physical scale layouts.
 
-Microscaling is directional. Rowwise blocks of a tensor do not become valid columnwise blocks when bytes are transposed. Training kernels needing both \(X\) and \(X^\top\) should quantize each orientation from the high-precision source rather than transpose an already quantized tensor and compound error.
+Microscaling is directional. Rowwise blocks of a tensor do not become valid columnwise blocks when bytes are transposed. Training kernels needing both $X$ and $X^\top$ should quantize each orientation from the high-precision source rather than transpose an already quantized tensor and compound error.
 
 ## Kernel implications
 
@@ -114,7 +114,7 @@ Record block axis/size, element and scale formats, global-scale convention, roun
 
 ## Mastery gate
 
-Given \(A[M,K]\), \(W[N,K]\), and a target architecture, produce exact packed and scale shapes for MXFP4 and NVFP4, calculate storage, implement golden dequantization, explain transpose handling, and prove which native or fallback kernel ran.
+Given $A[M,K]$, $W[N,K]$, and a target architecture, produce exact packed and scale shapes for MXFP4 and NVFP4, calculate storage, implement golden dequantization, explain transpose handling, and prove which native or fallback kernel ran.
 
 ## Canonical code paths and OSS bridge
 
@@ -131,3 +131,23 @@ Read the [OCP MX specification](https://www.opencompute.org/documents/ocp-micros
 ## Next
 
 Module 27 applies quantization to a stateful, growing activation: the KV cache, where scale axes and attention kernels differ from weight GEMM.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 26 — Microscaling, MXFP4, and NVFP4
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/layers/quantization/mxfp4.py:L52-L78](../../../../OSS/vllm/vllm/model_executor/layers/quantization/mxfp4.py#L52-L78) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/mxfp4.py#L52-L78).
+  **What to learn here:** MXFP4 code makes microscaling metadata and low-bit packing concrete. Trace scale blocks with packed values and verify which hardware/backend paths are enabled.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization](../../../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 1 source file linked from this page as part of its full component ledger of 19 tracked files.

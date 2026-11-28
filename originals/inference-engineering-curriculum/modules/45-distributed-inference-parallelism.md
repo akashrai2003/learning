@@ -20,21 +20,21 @@ You can:
 
 ## Mental model: partition work, then pay to restore dependencies
 
-For \(Y=XW^\top\), with \(X[M,K]\) and \(W[N,K]\):
+For $Y=XW^\top$, with $X[M,K]$ and $W[N,K]$:
 
-- **Column parallel:** shard \(W\) along \(N\). Rank \(r\) computes \(Y_r[M,N/P]\). The next operator may consume shards, or an all-gather restores \(Y\).
-- **Row parallel:** shard \(K\). Rank \(r\) computes a partial \(Y_r[M,N]\), followed by an all-reduce. Inputs must already be sharded along \(K\).
+- **Column parallel:** shard $W$ along $N$. Rank $r$ computes $Y_r[M,N/P]$. The next operator may consume shards, or an all-gather restores $Y$.
+- **Row parallel:** shard $K$. Rank $r$ computes a partial $Y_r[M,N]$, followed by an all-reduce. Inputs must already be sharded along $K$.
 
-Alternating column- and row-parallel linears avoids gathering between them, but leaves collective points at residual boundaries. For a ring all-reduce of \(n\) bytes across \(P\) ranks, a useful first model is
+Alternating column- and row-parallel linears avoids gathering between them, but leaves collective points at residual boundaries. For a ring all-reduce of $n$ bytes across $P$ ranks, a useful first model is
 
-\[
+$$
 T_{\mathrm{AR}}\approx 2(P-1)\alpha+
 2\frac{P-1}{P}n\beta,
-\]
+$$
 
-where \(\alpha\) is per-step latency and \(\beta\) is seconds/byte. Real topology, algorithms, protocols, contention, and reductions change the result. Small decode messages are often latency-dominated; large prefill collectives approach bandwidth limits.
+where $\alpha$ is per-step latency and $\beta$ is seconds/byte. Real topology, algorithms, protocols, contention, and reductions change the result. Small decode messages are often latency-dominated; large prefill collectives approach bandwidth limits.
 
-**Pipeline parallelism (PP)** assigns layer ranges to stages and sends activations. With \(m\) microbatches and \(p\) balanced stages, a simple feed-forward utilization ceiling is \(m/(m+p-1)\). Online decode, uneven layers, and communication add bubbles. **Data parallelism (DP)** replicates the model and routes independent requests; it scales service capacity but not single-request model fit. **Expert parallelism (EP)** shards experts and all-to-all routes token representations; capacity factors, hot experts, and padding determine imbalance. **Context/sequence parallelism** shards tokens or attention state, requiring collectives or ring exchanges to recover global attention.
+**Pipeline parallelism (PP)** assigns layer ranges to stages and sends activations. With $m$ microbatches and $p$ balanced stages, a simple feed-forward utilization ceiling is $m/(m+p-1)$. Online decode, uneven layers, and communication add bubbles. **Data parallelism (DP)** replicates the model and routes independent requests; it scales service capacity but not single-request model fit. **Expert parallelism (EP)** shards experts and all-to-all routes token representations; capacity factors, hot experts, and padding determine imbalance. **Context/sequence parallelism** shards tokens or attention state, requiring collectives or ring exchanges to recover global attention.
 
 KV cache follows sequences, layers, KV heads, and positions. TP may shard KV heads when divisible; PP shards cache by layer; DP owns separate request caches. Prefix-aware routing and disaggregated prefill/decode add placement and KV-transfer costs that are distinct from model collectives.
 
@@ -42,7 +42,7 @@ KV cache follows sequences, layers, KV heads, and positions. TP may shard KV hea
 
 ### 1. Reference
 
-Create `inference-lab/reference/parallel_cost.py` to calculate per-rank weights, KV, activations, collective bytes, and \(\alpha\)-\(\beta\) time for a model/config/workload. Validate tensor-shard reconstruction with small CPU process-group examples.
+Create `inference-lab/reference/parallel_cost.py` to calculate per-rank weights, KV, activations, collective bytes, and $\alpha$-$\beta$ time for a model/config/workload. Validate tensor-shard reconstruction with small CPU process-group examples.
 
 ### 2. Optimized
 
@@ -86,7 +86,7 @@ Record hosts/GPUs, rank mapping, PCIe/NVLink/network topology, process launcher,
 
 ## Mastery gate
 
-Given model dimensions, \(P\), sequence lengths, and topology, derive per-rank weights/KV plus every MLP/attention communication tensor for a chosen plan. Reconstruct exact outputs in a multi-process test, fit an \(\alpha\)-\(\beta\) model from collective measurements, and explain observed prefill/decode scaling. Diagnose an injected collective-order or shard-shape failure without guessing.
+Given model dimensions, $P$, sequence lengths, and topology, derive per-rank weights/KV plus every MLP/attention communication tensor for a chosen plan. Reconstruct exact outputs in a multi-process test, fit an $\alpha$-$\beta$ model from collective measurements, and explain observed prefill/decode scaling. Diagnose an injected collective-order or shard-shape failure without guessing.
 
 ## Canonical code areas and OSS bridge
 
@@ -104,3 +104,33 @@ In vLLM, trace parallel configuration into `vllm/distributed/`, executor/worker 
 ## Next
 
 Module 46 applies the complete curriculum to a vertical vLLM source walk and turns one evidence-backed observation into a maintainable contribution proposal.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 45 — Distributed Inference Parallelism
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/distributed/parallel_state.py:L423-L449](../../../../OSS/vllm/vllm/distributed/parallel_state.py#L423-L449) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/distributed/parallel_state.py#L423-L449).
+  **What to learn here:** The coordinator records rank groups and communication topology. Trace group construction to the collective or worker placement that consumes it.
+- **Compare native collective operations:** [Strata `NcclSession`](../../../../OSS/Strata/engine/src/tp/nccl_session.cpp#L60-L103) · [pinned upstream `4560d0379348`](https://github.com/Niko1221/Strata/blob/4560d03793482ef367294cfbd86a4df8d5679e72/engine/src/tp/nccl_session.cpp#L60-L103).
+  **What to learn here:** The C++ boundary wraps all-reduce, broadcast, point-to-point exchange, and all-gather on a caller-provided CUDA stream. Follow readiness/error handling and the single-rank path; a collective plan includes synchronization and buffer contracts, not only rank count.
+- **Compare model placement across cards:** [Basalt GPU share and layer split planning](../../../../OSS/basalt/src/model/multi_gpu.cpp#L50-L145) · [pinned upstream `e284ecf934c6`](https://github.com/jesdga95/basalt/blob/e284ecf934c622ba1c358f820cf3c6dba272a3b5/src/model/multi_gpu.cpp#L50-L145).
+  **What to learn here:** Basalt derives per-card shares from configured weights, free VRAM, or bandwidth, then chooses contiguous layer cut points and checks each card's required bytes against available room. Contrast this placement problem with tensor-parallel collectives: fitting weights across cards and reducing per-layer activations are different costs.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [Strata](../../../oss-repo-guides/Strata/README.md)
+- [Engine tensor parallel](../../../oss-repo-guides/Strata/components/engine-tensor-parallel.md) — explains the 1 source file linked from this page as part of its full component ledger of 3 tracked files.
+
+### [Basalt](../../../oss-repo-guides/basalt/README.md)
+- [Src / Model](../../../oss-repo-guides/basalt/components/src-model.md) — explains the 1 source file linked from this page as part of its full component ledger of 9 tracked files.
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Distributed](../../../oss-repo-guides/vllm/components/vllm-distributed.md) — explains the 1 source file linked from this page as part of its full component ledger of 242 tracked files.

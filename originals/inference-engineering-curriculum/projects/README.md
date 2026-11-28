@@ -25,3 +25,6 @@ Each capstone must have:
 Do not merge all projects into one giant package. Keep boundaries clear enough
 that a reviewer can understand each artifact independently.
 
+## Code-to-theory source links
+
+Use the [local OSS source map](../../../OSS_SOURCE_MAP.md) for commit-pinned repository links and reading instructions. Each PyTorch/inference module and edge week now includes clickable local file-and-line links plus a matching pinned upstream link; the combined weekly plans also point directly to the code for their assigned original readings.

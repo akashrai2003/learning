@@ -178,3 +178,7 @@ collects the recurring references.
 
 Links and repository layouts evolve. At the start of a module, record the
 repository commit or documentation version you actually studied.
+
+## Code-to-theory source links
+
+Each of the 48 modules and the six project briefs links its local source slices to a component guide that groups and explains the related files. Start with the [inference repository route](../../oss-repo-guides/README.md#repository-status): [vLLM](../../oss-repo-guides/vllm/README.md), [SGLang](../../oss-repo-guides/sglang/README.md), [llama.cpp](../../oss-repo-guides/llama.cpp/README.md), [Strata](../../oss-repo-guides/Strata/README.md), and [Basalt](../../oss-repo-guides/basalt/README.md). The linked pages include comparison paths into PyTorch and Transformers where those frameworks own adjacent behavior. See the [source map](../../OSS_SOURCE_MAP.md) for pinned commits and link conventions.

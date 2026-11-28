@@ -127,3 +127,45 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Defend a format choice from measured evidence.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 24 — TorchAO: Quantization, Sparsity, and Low-Bit Tensors](<../originals/pytorch-systems-and-deployment-curriculum/modules/24-torchao-quantization-sparsity-and-low-bit.md#local-source-walk>)** → [pytorch/torch/ao/quantization/quantize_fx.py:L250-L276](../../OSS/pytorch/torch/ao/quantization/quantize_fx.py#L250-L276) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/ao/quantization/quantize_fx.py#L250-L276).
+  FX preparation inserts observers or fake-quant modules around graph operations. Trace which graph nodes are annotated and which calibration statistics later control conversion.
+- **[Module 28 — Quantized Kernel and System Integration](<../originals/inference-engineering-curriculum/modules/28-quantized-kernel-and-system-integration.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/base_config.py:L117-L143](../../OSS/vllm/vllm/model_executor/layers/quantization/base_config.py#L117-L143) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/base_config.py#L117-L143).
+  This boundary chooses a per-layer quantization method from model metadata and hardware capabilities. Trace fallback behavior instead of assuming a format name implies one kernel.
+- **[Module 22 — GPTQ and Approximate Second-Order PTQ](<../originals/inference-engineering-curriculum/modules/22-gptq-second-order-ptq.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/auto_gptq.py:L100-L126](../../OSS/vllm/vllm/model_executor/layers/quantization/auto_gptq.py#L100-L126) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/auto_gptq.py#L100-L126).
+  GPTQ loading connects serialized second-order quantization metadata to packed linear layers. Identify group size, zero points, and the dequantize/GEMM boundary.
+- **[Module 23 — AWQ: Activation-Aware Weight Quantization](<../originals/inference-engineering-curriculum/modules/23-awq-activation-aware-quantization.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/auto_awq.py:L172-L198](../../OSS/vllm/vllm/model_executor/layers/quantization/auto_awq.py#L172-L198) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/auto_awq.py#L172-L198).
+  Follow the AWQ config into its linear method to see how checkpoint packing and kernel capability determine the actual inference path.
+- **[Module 24 — Low-Bit Formats: NF4, Codebooks, and GGUF](<../originals/inference-engineering-curriculum/modules/24-low-bit-formats-nf4-codebooks-and-gguf.md#local-source-walk>)** → [llama.cpp/src/llama-model-loader.cpp:L1729-L1755](../../OSS/llama.cpp/src/llama-model-loader.cpp#L1729-L1755) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/llama-model-loader.cpp#L1729-L1755).
+  The model loader reads GGUF metadata and tensor records before architecture-specific graph construction. Trace one tensor name from file metadata to its in-memory tensor.
+- **[Module 25 — FP8 Training and Inference](<../originals/inference-engineering-curriculum/modules/25-fp8-training-and-inference.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/fp8.py:L88-L114](../../OSS/vllm/vllm/model_executor/layers/quantization/fp8.py#L88-L114) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/fp8.py#L88-L114).
+  The FP8 path applies format-specific scales and chooses compatible kernels. Record scale granularity, activation/weight dtype, and the fallback decision.
+- **[Module 26 — Microscaling, MXFP4, and NVFP4](<../originals/inference-engineering-curriculum/modules/26-microscaling-mxfp4-and-nvfp4.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/mxfp4.py:L52-L78](../../OSS/vllm/vllm/model_executor/layers/quantization/mxfp4.py#L52-L78) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/mxfp4.py#L52-L78).
+  MXFP4 code makes microscaling metadata and low-bit packing concrete. Trace scale blocks with packed values and verify which hardware/backend paths are enabled.
+- **[Module 27 — KV-Cache Quantization](<../originals/inference-engineering-curriculum/modules/27-kv-cache-quantization.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/kv_cache.py:L41-L67](../../OSS/vllm/vllm/model_executor/layers/quantization/kv_cache.py#L41-L67) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/kv_cache.py#L41-L67).
+  KV-cache quantization is a separate policy from weight quantization. Follow key/value scale creation and cache write/read so accuracy and memory claims stay tied to the same format.
+- **[Module 12 — MQA, GQA, and the KV Cache](<../originals/inference-engineering-curriculum/modules/12-mqa-gqa-and-kv-cache.md#local-source-walk>)** → [vllm/vllm/v1/core/kv_cache_manager.py:L128-L154](../../OSS/vllm/vllm/v1/core/kv_cache_manager.py#L128-L154) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/kv_cache_manager.py#L128-L154).
+  The KV manager maps request progress to physical cache blocks. Trace allocation, append, and free operations while distinguishing logical token positions from physical storage.
+- **[Module 28 — Evaluation, Quality, and Experiment Tracking](<../originals/pytorch-systems-and-deployment-curriculum/modules/28-evaluation-quality-and-experiment-tracking.md#local-source-walk>)** → [pytorch/torch/testing/_comparison.py:L1411-L1437](../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  Evaluation needs an explicit numerical contract. Read the comparison helper to distinguish exact equality from tolerance-based checks and to make failures diagnostic.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [Src Model Loading GGUF And Vocabulary](../oss-repo-guides/llama.cpp/components/src-model-loading-gguf-and-vocabulary.md) — explains the 1 source file linked from this page as part of its full component ledger of 6 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 082: torch / ao, autograd, backends, compiler, more](../oss-repo-guides/pytorch/components/082-torch-ao-autograd-backends-compiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 273 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization](../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 6 source files linked from this page as part of its full component ledger of 19 tracked files.
+- [Vllm / V1 / Core](../oss-repo-guides/vllm/components/vllm-v1-core.md) — explains the 1 source file linked from this page as part of its full component ledger of 20 tracked files.

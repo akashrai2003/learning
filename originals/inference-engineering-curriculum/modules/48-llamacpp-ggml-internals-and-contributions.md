@@ -24,17 +24,17 @@ GGUF stores typed metadata plus aligned tensor descriptors/data. The loader maps
 
 ggml tensors store up to four dimensions with byte strides. Project convention calls dimension 0 columns, dimension 1 rows, and dimension 2 matrices; dimension 0 is contiguous in a standard row. Matrix multiply notation is intentionally worth deriving. The contribution guide states:
 
-\[
+$$
 C=\texttt{ggml\_mul\_mat}(A,B)
 \quad\Longleftrightarrow\quad
 C^\top=AB^\top
 \quad\Longleftrightarrow\quad
 C=BA^\top.
-\]
+$$
 
 A model-specific graph builder creates operations—embedding lookup, normalization, matmul, RoPE, attention, FFN, logits—without immediately executing them. A graph allocator assigns buffers. The backend scheduler queries which backend supports each operation/buffer, partitions the graph, inserts copies as required, and invokes backend execution.
 
-CPU, CUDA, Metal, Vulkan, and other backends need not support identical operations or quantized types. Partial GPU offload places selected tensors/layers in backend buffers; crossing a backend boundary costs copies and synchronization. Prompt processing uses larger GEMMs and batches; token generation repeatedly executes small-\(M\) work and KV attention. `llama-bench` reports these regimes separately, so never summarize both as one speed number.
+CPU, CUDA, Metal, Vulkan, and other backends need not support identical operations or quantized types. Partial GPU offload places selected tensors/layers in backend buffers; crossing a backend boundary costs copies and synchronization. Prompt processing uses larger GEMMs and batches; token generation repeatedly executes small-$M$ work and KV attention. `llama-bench` reports these regimes separately, so never summarize both as one speed number.
 
 At the server layer, slots represent concurrent sequences around a shared model/context policy. Trace request parsing, slot assignment, tokenization/chat templates, batching/decode, sampler chain, stop handling, and streaming independently from the ggml compute graph.
 
@@ -117,3 +117,23 @@ Trace public APIs in `include/llama.h`; model loading and architecture graph bui
 ## Next
 
 The 48-module core is complete. Choose one primary runtime, finish the capstone contribution in a human-owned branch, and use the extension roadmap for deeper kernels, distributed serving, multimodality, or production operations.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 48 — llama.cpp/ggml Internals and Contributions
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/src/llama-context.cpp:L2143-L2169](../../../../OSS/llama.cpp/src/llama-context.cpp#L2143-L2169) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/llama-context.cpp#L2143-L2169).
+  **What to learn here:** Follow decode from the public context API into batch preparation, graph execution, and sampling. Then inspect the GGUF loader and GGML backend to complete the model-to-kernel trace.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [Src Context Decode And Memory](../../../oss-repo-guides/llama.cpp/components/src-context-decode-and-memory.md) — explains the 1 source file linked from this page as part of its full component ledger of 28 tracked files.

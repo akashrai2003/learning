@@ -19,6 +19,7 @@ Start with [START_HERE.md](START_HERE.md), then open [Week 01, Day 001](weeks/we
 | Know what to build and reuse | [Connected projects](PROJECTS.md) |
 | Find resources and understand verification limits | [Resource guide](RESOURCES.md) |
 | See where every original topic went | [Coverage map](COVERAGE.md) |
+| Follow source code into repository components | [OSS guide index](oss-repo-guides/README.md) and [cross-repository language paths](oss-repo-guides/LANGUAGE_PATHS.md) |
 | Continue into deeper specializations | [Extensions](EXTENSIONS.md) |
 
 ## The working rhythm
@@ -39,9 +40,9 @@ This is selected depth across all four curricula. It does **not** promise comple
 
 ## Original materials
 
-All four original directories now live together in [originals/](originals/README.md). Their **250 files are byte-for-byte preserved**, including the hidden `.zip` file. Sibling-directory relationships were retained, so original relative cross-curriculum links keep their structure. The move changes absolute paths and old bookmarks; no compatibility symlinks were added.
+All four original directories now live together in [originals/](originals/README.md), with 250 archived files including the hidden `.zip`. Their starting sizes and SHA-256 values are recorded in the manifest. Every PyTorch and inference module, edge week and code-bearing project brief has clickable local source links plus links to its repository component guide. The 39 outer weeks collect component links for both their direct source entries and the original readings they assign. The validator checks the pre-annotation text separately from these added sections. Sibling-directory relationships remain intact, so original relative cross-curriculum links keep their structure. The move changes absolute paths and old bookmarks; no compatibility symlinks were added.
 
-[ORIGINALS_MANIFEST.json](ORIGINALS_MANIFEST.json) records old paths, new paths, sizes and SHA-256 checksums. Original content may contain dated links, old schedules or machine-specific assumptions; follow the combined plan's pacing and verify hardware/software when a lab begins.
+[ORIGINALS_MANIFEST.json](ORIGINALS_MANIFEST.json) records the archived paths and checksums, plus the preserved text prefix for files with appended source links. Original content may contain dated links, old schedules or machine-specific assumptions; follow the combined plan's pacing and verify hardware/software when a lab begins.
 
 To check preservation, schedule totals and local links again:
 
@@ -50,3 +51,7 @@ python3 learning/scripts/validate.py
 ```
 
 Run that command from the parent of `learning/`, or run `python3 scripts/validate.py` from inside it. See [VALIDATION.md](VALIDATION.md) for what was actually checked.
+
+## Code-to-theory source links
+
+Use the [local OSS source map](OSS_SOURCE_MAP.md) for commit-pinned repository links and reading instructions. Each original reading and assigned weekly plan now links the source file to a component page and repo traversal; the 12 project briefs also route their code entries into those guides. Start at the [repository guide index](oss-repo-guides/README.md) or follow the Python and C++/CUDA [cross-repository language paths](oss-repo-guides/LANGUAGE_PATHS.md).

@@ -127,3 +127,40 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Relate the simulator to actual behavior without assuming identical internals.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 46 — vLLM Internals and Contributions](<../originals/inference-engineering-curriculum/modules/46-vllm-internals-and-contributions.md#local-source-walk>)** → [vllm/vllm/v1/core/sched/scheduler.py:L728-L754](../../OSS/vllm/vllm/v1/core/sched/scheduler.py#L728-L754) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/sched/scheduler.py#L728-L754).
+  Trace one request through scheduler output, KV block allocation, worker execution, and sampled-token return; write down which process owns each state transition.
+- **[Module 31 — PagedAttention and KV Memory Management](<../originals/inference-engineering-curriculum/modules/31-pagedattention-and-memory-management.md#local-source-walk>)** → [vllm/vllm/v1/core/block_pool.py:L103-L129](../../OSS/vllm/vllm/v1/core/block_pool.py#L103-L129) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/block_pool.py#L103-L129).
+  The block pool owns physical KV blocks and reference counts. Follow allocation and eviction to connect PagedAttention’s logical block table to memory management.
+- **[Module 34 — Continuous Batching, Chunked Prefill, and Prefix Cache](<../originals/inference-engineering-curriculum/modules/34-continuous-batching-chunked-prefill-and-prefix-cache.md#local-source-walk>)** → [sglang/python/sglang/srt/managers/scheduler.py:L2240-L2266](../../OSS/sglang/python/sglang/srt/managers/scheduler.py#L2240-L2266) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/managers/scheduler.py#L2240-L2266).
+  The scheduler event loop ingests requests, chooses a batch, and coordinates model-worker progress. Compare prefill/decode choices with the queue and radix-cache state before attributing throughput gains.
+- **[Module 44 — Profiling, Benchmarking, and Correctness](<../originals/inference-engineering-curriculum/modules/44-profiling-benchmarking-and-correctness.md#local-source-walk>)** → [vllm/vllm/benchmarks/latency.py:L76-L102](../../OSS/vllm/vllm/benchmarks/latency.py#L76-L102) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/latency.py#L76-L102).
+  The latency harness defines request timing and aggregation. Check warm-up, first-token versus completion timing, and whether synchronization brackets actual device work.
+- **[Module 60 — PyTorch Testing, CI, and Triage](<../originals/pytorch-systems-and-deployment-curriculum/modules/60-pytorch-testing-ci-and-triage.md#local-source-walk>)** → [pytorch/test/test_torch.py:L5184-L5210](../../OSS/pytorch/test/test_torch.py#L5184-L5210) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/test/test_torch.py#L5184-L5210).
+  This test makes device semantics executable: inspect its fixture, assertion, and failure case, then trace the implementation that satisfies the expected behavior.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [Strata](../oss-repo-guides/Strata/README.md)
+- [Terminal server request and runtime support](../oss-repo-guides/Strata/components/terminal-server-request-and-runtime-support.md) — explains the 1 source file linked from this page as part of its full component ledger of 9 tracked files.
+
+### [Basalt](../oss-repo-guides/basalt/README.md)
+- [Include / Basalt / Model](../oss-repo-guides/basalt/components/include-basalt-model.md) — explains the 1 source file linked from this page as part of its full component ledger of 11 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 037: test / direct files, ao, autograd, backends, more](../oss-repo-guides/pytorch/components/037-test-direct-files-ao-autograd-backends-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 192 tracked files.
+
+### [SGLang](../oss-repo-guides/sglang/README.md)
+- [SRT managers](../oss-repo-guides/sglang/components/srt-managers.md) — explains the 1 source file linked from this page as part of its full component ledger of 70 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.
+- [Vllm / V1 / Core](../oss-repo-guides/vllm/components/vllm-v1-core.md) — explains the 2 source files linked from this page as part of its full component ledger of 20 tracked files.

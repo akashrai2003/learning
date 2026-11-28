@@ -22,7 +22,7 @@ You can:
 
 Dynamo hooks CPython frame evaluation and symbolically executes bytecode. Capturable tensor work becomes an FX graph; unsupported or data-dependent Python can cause a graph break. The compiled callable is valid only while guards hold. Typical guards cover Python identities/constants and tensor device, dtype, rank, sizes, and strides.
 
-If a guard fails, Dynamo chooses another cached graph or recompiles. With lengths \(L_1,L_2,\ldots\), fully static specialization may produce one artifact per shape. Symbolic dimensions can reduce variants but require every operation and backend to support them. “Dynamic” is not “no guards”; ranges, relations, strides, and control flow still matter.
+If a guard fails, Dynamo chooses another cached graph or recompiles. With lengths $L_1,L_2,\ldots$, fully static specialization may produce one artifact per shape. Symbolic dimensions can reduce variants but require every operation and backend to support them. “Dynamic” is not “no guards”; ranges, relations, strides, and control flow still matter.
 
 The simplified inference path is:
 
@@ -106,3 +106,23 @@ Study `torch/_dynamo/`, `torch/fx/`, `torch/_subclasses/fake_tensor.py`, `torch/
 ## Next
 
 Module 43 opens the native-build box: emitted Ninja rules, CUDA compiler parallelism, shared objects, dynamic linking, and ABI compatibility.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 42 — Compiler Stack: Dynamo, Inductor, and Triton
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/_dynamo/convert_frame.py:L830-L856](../../../../OSS/pytorch/torch/_dynamo/convert_frame.py#L830-L856) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_dynamo/convert_frame.py#L830-L856).
+  **What to learn here:** Dynamo frame conversion explains graph capture and guard creation beneath runtime compilation. Relate graph breaks and cache reuse to the serving engine’s warm-up behavior.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../../../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.

@@ -37,13 +37,13 @@ above tells you what to learn and build first.
 
 Supervised instruction tuning minimizes masked next-token cross entropy:
 
-\[
+$$
 L=-\frac{1}{\sum_t m_t}\sum_t m_t\log p_\theta(y_t\mid y_{<t},x),
-\]
+$$
 
-where the loss mask \(m_t\) prevents prompt/padding positions from training the answer model accidentally. Shape discipline is central: tokens `(B,T)`, logits `(B,T,V)`, labels `(B,T)`, attention mask `(B,T)` or an architecture-specific representation. A one-token shift error can yield apparently decreasing loss while training the wrong objective.
+where the loss mask $m_t$ prevents prompt/padding positions from training the answer model accidentally. Shape discipline is central: tokens `(B,T)`, logits `(B,T,V)`, labels `(B,T)`, attention mask `(B,T)` or an architecture-specific representation. A one-token shift error can yield apparently decreasing loss while training the wrong objective.
 
-LoRA freezes \(W_0\in\mathbb{R}^{d_{out}\times d_{in}}\) and trains a low-rank update \(\Delta W=\alpha BA/r\), with \(A\in\mathbb{R}^{r\times d_{in}}\), \(B\in\mathbb{R}^{d_{out}\times r}\). It lowers optimizer and gradient memory, but target-module choice and merge/export semantics matter. QLoRA combines quantized frozen base weights with trainable adapters; its memory advantage is not evidence that the eventual inference kernel understands the chosen format. Keep checkpoint format, quantization metadata, tokenizer revision, prompt template, and evaluation set in the experiment record.
+LoRA freezes $W_0\in\mathbb{R}^{d_{out}\times d_{in}}$ and trains a low-rank update $\Delta W=\alpha BA/r$, with $A\in\mathbb{R}^{r\times d_{in}}$, $B\in\mathbb{R}^{d_{out}\times r}$. It lowers optimizer and gradient memory, but target-module choice and merge/export semantics matter. QLoRA combines quantized frozen base weights with trainable adapters; its memory advantage is not evidence that the eventual inference kernel understands the chosen format. Keep checkpoint format, quantization metadata, tokenizer revision, prompt template, and evaluation set in the experiment record.
 
 Recipe configuration should be read as a dependency graph: component factories, YAML/CLI overrides, and a launcher produce a training program. Start by rendering resolved configuration and tracing it to Python symbols. Never change a rank, learning rate, packing mode, and dataset template in one run; that destroys the attribution needed for engineering judgment.
 
@@ -88,3 +88,23 @@ Trace `recipes/`, `recipes/configs/`, `torchtune/training/`, `torchtune/modules/
 ## Next
 
 Module 24 makes the training-to-serving quantization boundary explicit with torchao.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 23 — Torchtune Recipes and Fine-Tuning
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/nn/utils/clip_grad.py:L192-L218](../../../../OSS/pytorch/torch/nn/utils/clip_grad.py#L192-L218) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/utils/clip_grad.py#L192-L218).
+  **What to learn here:** Gradient clipping computes a norm across parameters and rescales gradients in place. Check sparse-gradient handling, non-finite behavior, and the order relative to optimizer updates.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 085: torch / masked, monitor, mps, mtia, more](../../../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.

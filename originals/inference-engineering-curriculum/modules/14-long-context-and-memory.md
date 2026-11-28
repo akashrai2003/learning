@@ -114,3 +114,23 @@ Trace vLLM’s [`block_pool.py`](https://github.com/vllm-project/vllm/blob/main/
 ## Next
 
 Module 15 introduces variable-sized non-text inputs whose preprocessing, token expansion, and cache identity must join this same engine contract.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 14 — Long Context and Memory
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [sglang/python/sglang/srt/mem_cache/radix_cache.py:L278-L304](../../../../OSS/sglang/python/sglang/srt/mem_cache/radix_cache.py#L278-L304) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/mem_cache/radix_cache.py#L278-L304).
+  **What to learn here:** The radix cache represents reusable token prefixes as a tree. Trace a prefix match through reference counts and KV locations to understand long-context memory reuse.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [SGLang](../../../oss-repo-guides/sglang/README.md)
+- [KV memory/cache: core](../../../oss-repo-guides/sglang/components/srt-mem-cache-core.md) — explains the 1 source file linked from this page as part of its full component ledger of 59 tracked files.

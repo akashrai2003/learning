@@ -20,20 +20,20 @@ You can:
 
 ## Mental model: a growing, repeatedly consumed activation
 
-For batch \(B\), cached length \(S\), \(L\) uniform layers, \(H_{kv}\) KV heads, head dimension \(D\), and \(b\) bits/element,
+For batch $B$, cached length $S$, $L$ uniform layers, $H_{kv}$ KV heads, head dimension $D$, and $b$ bits/element,
 
-\[
+$$
 \text{KV bytes}=2BLSH_{kv}D\frac{b}{8}+\text{scale/metadata bytes}.
-\]
+$$
 
-GQA reduces \(H_{kv}\); sliding-window or hybrid models require a sum over layer groups and retained lengths rather than one \(S\).
+GQA reduces $H_{kv}$; sliding-window or hybrid models require a sum over layer groups and retained lengths rather than one $S$.
 
-At decode step \(t\), query \(Q_t[B,H_q,D]\) consumes cached
-\(K,V[B,t,H_{kv},D]\):
+At decode step $t$, query $Q_t[B,H_q,D]$ consumes cached
+$K,V[B,t,H_{kv},D]$:
 
-\[
+$$
 P_t=\operatorname{softmax}(Q_tK^\top/\sqrt D),\qquad O_t=P_tV.
-\]
+$$
 
 Key error perturbs logits before an exponential; value error perturbs the weighted sum. Therefore identical quantizers need not suit K and V.
 
@@ -43,17 +43,17 @@ KIVI’s distribution study motivates per-channel key quantization and per-token
 
 For affine quantization:
 
-\[
+$$
 q=\operatorname{clamp}(\operatorname{round}(x/s)+z),\qquad
 \hat x=s(q-z).
-\]
+$$
 
 Possible scale shapes include:
 
 - per layer/tensor: scalar `k_scale`, `v_scale`;
-- per head: \([L,H_{kv}]\);
-- per token/vector: \([B,S,H_{kv},1]\);
-- per channel across tokens: \([L,H_{kv},D]\);
+- per head: $[L,H_{kv}]$;
+- per token/vector: $[B,S,H_{kv},1]$;
+- per channel across tokens: $[L,H_{kv},D]$;
 - per cache page/block, optionally with subgroups.
 
 Fine granularity reduces error but consumes metadata and adds reductions/addressing. Static scales can be calibrated and stored in a checkpoint. Dynamic scales adapt as tokens arrive but add work and create versioning questions when old cached tokens used different scales.
@@ -74,7 +74,7 @@ Implement `inference-lab/reference/quantized_kv.py`: append FP32/BF16 K/V, quant
 
 ### 2. Optimized
 
-Add a paged layout with scale sidecars and fuse dequantization into a tiled decode-attention prototype. Measure append cost, cache bytes, cache-read bandwidth, and attention latency across \(S\).
+Add a paged layout with scale sidecars and fuse dequantization into a tiled decode-attention prototype. Measure append cost, cache bytes, cache-read bandwidth, and attention latency across $S$.
 
 ### 3. Integrated
 
@@ -131,3 +131,23 @@ Study [KIVI](https://arxiv.org/abs/2402.02750) with its [official code](https://
 ## Next
 
 Module 28 closes the phase by treating checkpoint metadata, repacking, capability checks, kernels, compilation, and fallbacks as one end-to-end quantized operator.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 27 — KV-Cache Quantization
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/layers/quantization/kv_cache.py:L41-L67](../../../../OSS/vllm/vllm/model_executor/layers/quantization/kv_cache.py#L41-L67) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/kv_cache.py#L41-L67).
+  **What to learn here:** KV-cache quantization is a separate policy from weight quantization. Follow key/value scale creation and cache write/read so accuracy and memory claims stay tied to the same format.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization](../../../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 1 source file linked from this page as part of its full component ledger of 19 tracked files.

@@ -230,3 +230,7 @@ from practitioner explanations, official repositories, and implementation
 material. The [source atlas](resources/SOURCE_ATLAS.md) completes that route
 with production-source reading for all 62 modules. The recurring live resources
 remain in [Primary sources](resources/PRIMARY_SOURCES.md).
+
+## Code-to-theory source links
+
+Each of the 62 modules and six project briefs links its local source slices to component guides for the implementation, tests, and related modules. Start with the [PyTorch repository guide](../../oss-repo-guides/pytorch/README.md), then use [Transformers](../../oss-repo-guides/transformers/README.md) for model implementations and [ExecuTorch](../../oss-repo-guides/executorch/README.md) for export/runtime/delegate behavior. Serving modules also link into the vLLM and SGLang guides. See the [cross-repository language paths](../../oss-repo-guides/LANGUAGE_PATHS.md) and [source map](../../OSS_SOURCE_MAP.md) for the broader route and pinned commits.

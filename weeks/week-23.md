@@ -127,3 +127,36 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain fairness, cache reclamation and request-level metrics.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 31 — PagedAttention and KV Memory Management](<../originals/inference-engineering-curriculum/modules/31-pagedattention-and-memory-management.md#local-source-walk>)** → [vllm/vllm/v1/core/block_pool.py:L103-L129](../../OSS/vllm/vllm/v1/core/block_pool.py#L103-L129) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/block_pool.py#L103-L129).
+  The block pool owns physical KV blocks and reference counts. Follow allocation and eviction to connect PagedAttention’s logical block table to memory management.
+- **[Module 34 — Continuous Batching, Chunked Prefill, and Prefix Cache](<../originals/inference-engineering-curriculum/modules/34-continuous-batching-chunked-prefill-and-prefix-cache.md#local-source-walk>)** → [sglang/python/sglang/srt/managers/scheduler.py:L2240-L2266](../../OSS/sglang/python/sglang/srt/managers/scheduler.py#L2240-L2266) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/managers/scheduler.py#L2240-L2266).
+  The scheduler event loop ingests requests, chooses a batch, and coordinates model-worker progress. Compare prefill/decode choices with the queue and radix-cache state before attributing throughput gains.
+- **[Module 33 — Speculative Decoding](<../originals/inference-engineering-curriculum/modules/33-speculative-decoding.md#local-source-walk>)** → [sglang/python/sglang/srt/speculative/base_spec_worker.py:L43-L69](../../OSS/sglang/python/sglang/srt/speculative/base_spec_worker.py#L43-L69) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/speculative/base_spec_worker.py#L43-L69).
+  The speculative worker separates draft generation from target verification and accepted-token commit. Follow the state that is rolled back or retained after rejection.
+- **[Module 32 — Decoding, Sampling, and Logits Processing](<../originals/inference-engineering-curriculum/modules/32-decoding-sampling-and-logits-processing.md#local-source-walk>)** → [vllm/vllm/v1/sample/ops/topk_topp_triton.py:L1614-L1640](../../OSS/vllm/vllm/v1/sample/ops/topk_topp_triton.py#L1614-L1640) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/sample/ops/topk_topp_triton.py#L1614-L1640).
+  This sampler applies top-k/top-p filtering to logits on the execution path. Trace temperature, masks, random state, and returned token IDs.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [Strata](../oss-repo-guides/Strata/README.md)
+- [Terminal server request and runtime support](../oss-repo-guides/Strata/components/terminal-server-request-and-runtime-support.md) — explains the 1 source file linked from this page as part of its full component ledger of 9 tracked files.
+
+### [Basalt](../oss-repo-guides/basalt/README.md)
+- [Include / Basalt / Model](../oss-repo-guides/basalt/components/include-basalt-model.md) — explains the 1 source file linked from this page as part of its full component ledger of 11 tracked files.
+
+### [SGLang](../oss-repo-guides/sglang/README.md)
+- [SRT managers](../oss-repo-guides/sglang/components/srt-managers.md) — explains the 1 source file linked from this page as part of its full component ledger of 70 tracked files.
+- [SRT speculative](../oss-repo-guides/sglang/components/srt-speculative.md) — explains the 1 source file linked from this page as part of its full component ledger of 77 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / V1 / Core](../oss-repo-guides/vllm/components/vllm-v1-core.md) — explains the 1 source file linked from this page as part of its full component ledger of 20 tracked files.
+- [Vllm / V1 / Sample](../oss-repo-guides/vllm/components/vllm-v1-sample.md) — explains the 1 source file linked from this page as part of its full component ledger of 4 tracked files.

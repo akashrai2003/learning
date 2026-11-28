@@ -127,3 +127,50 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Choose one deployment route and explain rejected alternatives.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 47 — SGLang Internals and Contributions](<../originals/inference-engineering-curriculum/modules/47-sglang-internals-and-contributions.md#local-source-walk>)** → [sglang/python/sglang/srt/managers/scheduler.py:L2240-L2266](../../OSS/sglang/python/sglang/srt/managers/scheduler.py#L2240-L2266) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/managers/scheduler.py#L2240-L2266).
+  Trace SGLang’s iteration loop into RadixAttention and prefix-cache state. Compare request ordering, cache reuse, and structured-output ownership with vLLM’s route.
+- **[Module 48 — llama.cpp/ggml Internals and Contributions](<../originals/inference-engineering-curriculum/modules/48-llamacpp-ggml-internals-and-contributions.md#local-source-walk>)** → [llama.cpp/src/llama-context.cpp:L2143-L2169](../../OSS/llama.cpp/src/llama-context.cpp#L2143-L2169) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/llama-context.cpp#L2143-L2169).
+  Follow decode from the public context API into batch preparation, graph execution, and sampling. Then inspect the GGUF loader and GGML backend to complete the model-to-kernel trace.
+- **[Week 20: Backend comparison and inference infrastructure](<../originals/edge-inference-roadmap/weeks/week-20.md#local-source-walk>)** → [GenieX/sdk/src/registry.cpp:L199-L224](../../OSS/GenieX/sdk/src/registry.cpp#L199-L224) · [pinned upstream `cbc93b313d65`](https://github.com/qualcomm/GenieX/blob/cbc93b313d6524b056d67975b8cc9f1f9977727b/sdk/src/registry.cpp#L199-L224).
+  The registry selects a backend through a stable SDK interface. Trace registration, capability selection, and instance creation to see how runtime comparison can share one caller contract.
+- **[Module 54 — TensorRT and Torch-TensorRT](<../originals/pytorch-systems-and-deployment-curriculum/modules/54-tensorrt-and-torch-tensorrt.md#local-source-walk>)** → [pytorch/torch/export/__init__.py:L55-L81](../../OSS/pytorch/torch/export/__init__.py#L55-L81) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/export/__init__.py#L55-L81).
+  This is the PyTorch capture boundary that downstream TensorRT tooling consumes. Inspect dynamic-shape constraints and operator support before tracing the external runtime path.
+- **[Module 55 — TensorRT-LLM and Runtime Integration](<../originals/pytorch-systems-and-deployment-curriculum/modules/55-tensorrt-llm-and-runtime-integration.md#local-source-walk>)** → [vllm/vllm/v1/engine/async_llm.py:L100-L126](../../OSS/vllm/vllm/v1/engine/async_llm.py#L100-L126) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/engine/async_llm.py#L100-L126).
+  Use this serving-engine entry point to compare a training/export artifact with runtime loading, scheduling, and request execution; TensorRT-LLM’s implementation is a separate project boundary.
+- **[Module 56 — AOTInductor Packaging and Native Deployment](<../originals/pytorch-systems-and-deployment-curriculum/modules/56-aotinductor-packaging-and-native-deployment.md#local-source-walk>)** → [pytorch/torch/_inductor/package/package.py:L17-L43](../../OSS/pytorch/torch/_inductor/package/package.py#L17-L43) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_inductor/package/package.py#L17-L43).
+  AOTInductor packaging serializes a compiled model and its runtime-facing metadata. Follow package creation and loading to understand what must ship with a native deployment.
+- **[Module 06 — Framework Landscape and Interoperability](<../originals/pytorch-systems-and-deployment-curriculum/modules/06-framework-landscape-and-interoperability.md#local-source-walk>)** → [pytorch/torch/export/__init__.py:L55-L81](../../OSS/pytorch/torch/export/__init__.py#L55-L81) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/export/__init__.py#L55-L81).
+  The export entry point captures a callable into a portable graph program. Follow the input constraints and returned program object to separate eager execution from captured execution.
+- **[Module 62 — PyTorch Ecosystem Capstone](<../originals/pytorch-systems-and-deployment-curriculum/modules/62-pytorch-ecosystem-capstone.md#local-source-walk>)** → [executorch/runtime/executor/method.cpp:L1946-L1972](../../OSS/executorch/runtime/executor/method.cpp#L1946-L1972) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/runtime/executor/method.cpp#L1946-L1972).
+  The runtime method executes a loaded program’s instruction stream. Trace the program-to-runtime handoff and compare it with the PyTorch export artifact from this module.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [GenieX](../oss-repo-guides/GenieX/README.md)
+- [SDK plugin registry and loader](../oss-repo-guides/GenieX/components/sdk-plugin-registry-and-loader.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.
+
+### [ExecuTorch](../oss-repo-guides/executorch/README.md)
+- [Runtime / Executor](../oss-repo-guides/executorch/components/runtime-executor.md) — explains the 1 source file linked from this page as part of its full component ledger of 43 tracked files.
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [Src Context Decode And Memory](../oss-repo-guides/llama.cpp/components/src-context-decode-and-memory.md) — explains the 1 source file linked from this page as part of its full component ledger of 28 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 084: torch / distributions, export, fft, foreach, more](../oss-repo-guides/pytorch/components/084-torch-distributions-export-fft-foreach-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.
+- [Component 090: torch/_inductor / heuristics, kernel, lookup_table, package, more](../oss-repo-guides/pytorch/components/090-torch-inductor-heuristics-kernel-lookup-table-package-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 157 tracked files.
+
+### [SGLang](../oss-repo-guides/sglang/README.md)
+- [KV memory/cache: core](../oss-repo-guides/sglang/components/srt-mem-cache-core.md) — explains the 1 source file linked from this page as part of its full component ledger of 59 tracked files.
+- [SRT managers](../oss-repo-guides/sglang/components/srt-managers.md) — explains the 1 source file linked from this page as part of its full component ledger of 70 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / V1 / Engine](../oss-repo-guides/vllm/components/vllm-v1-engine.md) — explains the 1 source file linked from this page as part of its full component ledger of 15 tracked files.

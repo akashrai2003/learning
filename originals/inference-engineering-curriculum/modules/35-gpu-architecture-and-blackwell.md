@@ -22,9 +22,9 @@ You can:
 
 A CUDA grid contains thread blocks; blocks are scheduled on streaming multiprocessors (SMs); threads execute in 32-thread warps under SIMT. Divergent lanes serialize paths, while inactive lanes still consume an issued warp slot. A block stays on one SM and consumes registers, shared memory, thread slots, and a block slot until completion.
 
-If a kernel uses \(R_t\) registers per thread, \(T_b\) threads and \(S_b\) bytes of shared memory per block, resident blocks per SM are bounded by
+If a kernel uses $R_t$ registers per thread, $T_b$ threads and $S_b$ bytes of shared memory per block, resident blocks per SM are bounded by
 
-\[
+$$
 B_{\mathrm{res}}\le
 \min\left(
 B_{\mathrm{arch}},
@@ -32,15 +32,15 @@ B_{\mathrm{arch}},
 \left\lfloor\frac{R_{\mathrm{SM}}}{R_tT_b}\right\rfloor,
 \left\lfloor\frac{S_{\mathrm{SM}}}{S_b}\right\rfloor
 \right),
-\]
+$$
 
 with allocation granularity and other architectural limits applied in practice. Occupancy is active warps divided by the architectural maximum. More resident warps can hide latency, but fewer warps with better locality, instruction-level parallelism, or Tensor Core utilization may run faster. Measure both occupancy and elapsed time.
 
 The memory path is not a single “VRAM bandwidth” number. Threads hold values in registers; blocks explicitly share data through shared memory, which shares physical resources with L1 on current NVIDIA designs; L2 is chip-wide; device DRAM is largest and slowest. Coalescing, cache reuse, bank conflicts, and bytes moved at each level determine the applicable roofline:
 
-\[
+$$
 P\le\min(P_{\text{compute}}, I_{\text{level}}B_{\text{level}}).
-\]
+$$
 
 Hierarchical rooflines can expose an L1/shared or L2 ceiling even when DRAM bandwidth looks underused.
 
@@ -115,3 +115,23 @@ Study CUDA platform checks and kernel registries in [vLLM](https://github.com/vl
 ## Next
 
 Module 36 turns the static hardware map into correct asynchronous execution, memory access, allocation, and synchronization experiments.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 35 — GPU Architecture and Blackwell
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/csrc/attention/mla/cutlass_sm100_mla/kernel/sm100_mla_tile_scheduler.hpp:L44-L70](../../../../OSS/vllm/csrc/attention/mla/cutlass_sm100_mla/kernel/sm100_mla_tile_scheduler.hpp#L44-L70) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/csrc/attention/mla/cutlass_sm100_mla/kernel/sm100_mla_tile_scheduler.hpp#L44-L70).
+  **What to learn here:** This SM100-specific scheduler encodes hardware tile/work assignment for an attention kernel. Read the launch assumptions alongside the target GPU capability checks; do not generalize one architecture’s path to every GPU.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Csrc / Attention](../../../oss-repo-guides/vllm/components/csrc-attention.md) — explains the 1 source file linked from this page as part of its full component ledger of 38 tracked files.

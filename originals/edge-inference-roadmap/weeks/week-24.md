@@ -118,3 +118,23 @@ Read the subsection matching the daily study prompt. The assignment is original 
 - A list of open issues and the next action for each.
 
 [Back to navigation](../02-week-index.md) · [Milestone rubric](../guides/milestones.md)
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Week 24: Release engineering, portfolio and the next specialization
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [GenieX/sdk/src/version.cpp:L3-L8](../../../../OSS/GenieX/sdk/src/version.cpp#L3-L8) · [pinned upstream `cbc93b313d65`](https://github.com/qualcomm/GenieX/blob/cbc93b313d6524b056d67975b8cc9f1f9977727b/sdk/src/version.cpp#L3-L8).
+  **What to learn here:** Version reporting is part of a reproducible release. Tie the SDK version to the model/runtime manifest and inspect the repository’s release workflow before tagging artifacts.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [GenieX](../../../oss-repo-guides/GenieX/README.md)
+- [Sdk Errors Logging Utils And Version](../../../oss-repo-guides/GenieX/components/sdk-errors-logging-utils-and-version.md) — explains the 1 source file linked from this page as part of its full component ledger of 5 tracked files.

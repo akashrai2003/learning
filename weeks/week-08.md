@@ -127,3 +127,38 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Full-sequence and incremental outputs agree within declared tolerances.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 11 — Positional Encoding, RoPE, and Scaling](<../originals/inference-engineering-curriculum/modules/11-positional-encoding-rope-and-scaling.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/rotary_embedding/base.py:L13-L39](../../OSS/vllm/vllm/model_executor/layers/rotary_embedding/base.py#L13-L39) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/rotary_embedding/base.py#L13-L39).
+  RoPE transforms query/key pairs using position-dependent rotations. Track the position IDs, rotary dimension, scaling policy, and cache reuse assumptions.
+- **[Module 12 — MQA, GQA, and the KV Cache](<../originals/inference-engineering-curriculum/modules/12-mqa-gqa-and-kv-cache.md#local-source-walk>)** → [vllm/vllm/v1/core/kv_cache_manager.py:L128-L154](../../OSS/vllm/vllm/v1/core/kv_cache_manager.py#L128-L154) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/core/kv_cache_manager.py#L128-L154).
+  The KV manager maps request progress to physical cache blocks. Trace allocation, append, and free operations while distinguishing logical token positions from physical storage.
+- **[Module 21 — Attention, KV Cache, and the PyTorch Bridge](<../originals/pytorch-systems-and-deployment-curriculum/modules/21-attention-kv-cache-and-pytorch-bridge.md#local-source-walk>)** → [pytorch/torch/nn/functional.py:L6507-L6533](../../OSS/pytorch/torch/nn/functional.py#L6507-L6533) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/functional.py#L6507-L6533).
+  Scaled dot-product attention is a public functional boundary that can dispatch to different kernels. Follow mask, causal, dropout, and layout inputs to see why equivalent equations may take different execution paths.
+- **[Module 32 — Decoding, Sampling, and Logits Processing](<../originals/inference-engineering-curriculum/modules/32-decoding-sampling-and-logits-processing.md#local-source-walk>)** → [vllm/vllm/v1/sample/ops/topk_topp_triton.py:L1614-L1640](../../OSS/vllm/vllm/v1/sample/ops/topk_topp_triton.py#L1614-L1640) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/sample/ops/topk_topp_triton.py#L1614-L1640).
+  This sampler applies top-k/top-p filtering to logits on the execution path. Trace temperature, masks, random state, and returned token IDs.
+- **[Module 14 — Long Context and Memory](<../originals/inference-engineering-curriculum/modules/14-long-context-and-memory.md#local-source-walk>)** → [sglang/python/sglang/srt/mem_cache/radix_cache.py:L278-L304](../../OSS/sglang/python/sglang/srt/mem_cache/radix_cache.py#L278-L304) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/mem_cache/radix_cache.py#L278-L304).
+  The radix cache represents reusable token prefixes as a tree. Trace a prefix match through reference counts and KV locations to understand long-context memory reuse.
+- **[Module 05 — Performance Modeling and Roofline](<../originals/inference-engineering-curriculum/modules/05-performance-modeling-and-roofline.md#local-source-walk>)** → [vllm/vllm/benchmarks/throughput.py:L1021-L1047](../../OSS/vllm/vllm/benchmarks/throughput.py#L1021-L1047) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/throughput.py#L1021-L1047).
+  The benchmark harness separates workload construction, warm-up, timing, and reporting. Trace which request count and timing interval contribute to the reported throughput.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 085: torch / masked, monitor, mps, mtia, more](../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.
+
+### [SGLang](../oss-repo-guides/sglang/README.md)
+- [KV memory/cache: core](../oss-repo-guides/sglang/components/srt-mem-cache-core.md) — explains the 1 source file linked from this page as part of its full component ledger of 59 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.
+- [Vllm / Model Executor / Layers / Rotary Embedding](../oss-repo-guides/vllm/components/vllm-model-executor-layers-rotary-embedding.md) — explains the 1 source file linked from this page as part of its full component ledger of 19 tracked files.
+- [Vllm / V1 / Core](../oss-repo-guides/vllm/components/vllm-v1-core.md) — explains the 1 source file linked from this page as part of its full component ledger of 20 tracked files.
+- [Vllm / V1 / Sample](../oss-repo-guides/vllm/components/vllm-v1-sample.md) — explains the 1 source file linked from this page as part of its full component ledger of 4 tracked files.

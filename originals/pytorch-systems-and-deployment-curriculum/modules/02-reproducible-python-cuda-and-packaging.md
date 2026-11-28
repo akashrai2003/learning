@@ -46,11 +46,11 @@ GPU capability -> kernel driver -> CUDA driver API -> runtime libraries
 
 Record an environment tuple:
 
-\[
+$$
 E=(\text{OS/glibc},\ \text{Python},\ \text{resolver+lock},\ \text{Torch build},\ \text{CUDA runtime},\ \text{toolkit},\ \text{driver},\ \text{GPU/SM},\ \text{compiler},\ \text{extension flags}).
-\]
+$$
 
-Reproducibility means a known transformation from the lockfile and \(E\) to a test result—not that every machine has identical hardware.
+Reproducibility means a known transformation from the lockfile and $E$ to a test result—not that every machine has identical hardware.
 
 ## Packaging and native-build theory
 
@@ -97,3 +97,23 @@ From a new environment, install the project from its lock, run CPU and GPU smoke
 ## OSS bridge and next
 
 PyTorch contributors need reproducible environments before debugging a dispatcher, compiler, or CUDA failure. Practice by running a selected unit test with `pytest`/the project’s documented test command and preserving its build logs. Next, strengthen the Python control plane so it does not dominate an otherwise fast GPU system in [Module 03](03-python-performance-and-data-model.md).
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 02 — Reproducible Python, CUDA, and Packaging
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/setup.py:L46-L64](../../../../OSS/pytorch/setup.py#L46-L64) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/setup.py#L46-L64).
+  **What to learn here:** The build entry point turns platform and environment choices into a reproducible package build; follow its setup helpers to see where Python packaging hands off to CMake and native compilation.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 031: repository root / direct files, .agents](../../../oss-repo-guides/pytorch/components/031-repository-root-direct-files-agents.md) — explains the 1 source file linked from this page as part of its full component ledger of 85 tracked files.

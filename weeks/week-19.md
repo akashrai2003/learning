@@ -127,3 +127,34 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain threads, blocks, memory spaces and synchronization.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 35 — GPU Architecture and Blackwell](<../originals/inference-engineering-curriculum/modules/35-gpu-architecture-and-blackwell.md#local-source-walk>)** → [vllm/csrc/attention/mla/cutlass_sm100_mla/kernel/sm100_mla_tile_scheduler.hpp:L44-L70](../../OSS/vllm/csrc/attention/mla/cutlass_sm100_mla/kernel/sm100_mla_tile_scheduler.hpp#L44-L70) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/csrc/attention/mla/cutlass_sm100_mla/kernel/sm100_mla_tile_scheduler.hpp#L44-L70).
+  This SM100-specific scheduler encodes hardware tile/work assignment for an attention kernel. Read the launch assumptions alongside the target GPU capability checks; do not generalize one architecture’s path to every GPU.
+- **[Module 36 — CUDA Execution, Memory, and Streams](<../originals/inference-engineering-curriculum/modules/36-cuda-execution-memory-and-streams.md#local-source-walk>)** → [pytorch/c10/cuda/CUDAStream.cpp:L221-L247](../../OSS/pytorch/c10/cuda/CUDAStream.cpp#L221-L247) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/c10/cuda/CUDAStream.cpp#L221-L247).
+  CUDA stream access is part of the execution contract around kernel launches. Trace stream selection and synchronization before interpreting host-side timing or graph capture.
+- **[Module 09 — Devices, Dtypes, Memory, and Streams](<../originals/pytorch-systems-and-deployment-curriculum/modules/09-devices-dtypes-memory-and-streams.md#local-source-walk>)** → [pytorch/c10/core/Device.h:L27-L53](../../OSS/pytorch/c10/core/Device.h#L27-L53) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/c10/core/Device.h#L27-L53).
+  `Device` stores a device type and optional index as a small value object. Follow how that identity is validated and consumed by dispatch and allocation code.
+- **[Module 36 — C++/CUDA Custom Operators](<../originals/pytorch-systems-and-deployment-curriculum/modules/36-cpp-cuda-custom-operators.md#local-source-walk>)** → [pytorch/torch/library.py:L208-L234](../../OSS/pytorch/torch/library.py#L208-L234) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/library.py#L208-L234).
+  The library API registers native or Python operators under dispatcher namespaces. Trace schema definition, implementation registration, and lifetime of the registration object.
+- **[Module 41 — PyTorch Custom Operators](<../originals/inference-engineering-curriculum/modules/41-pytorch-custom-operators.md#local-source-walk>)** → [pytorch/torch/library.py:L208-L234](../../OSS/pytorch/torch/library.py#L208-L234) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/library.py#L208-L234).
+  Use the dispatcher-facing operator registration as the contract boundary, then compare how a runtime such as vLLM calls the registered op and validates fake/meta behavior.
+- **[Module 44 — Profiling, Benchmarking, and Correctness](<../originals/inference-engineering-curriculum/modules/44-profiling-benchmarking-and-correctness.md#local-source-walk>)** → [vllm/vllm/benchmarks/latency.py:L76-L102](../../OSS/vllm/vllm/benchmarks/latency.py#L76-L102) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/latency.py#L76-L102).
+  The latency harness defines request timing and aggregation. Check warm-up, first-token versus completion timing, and whether synchronization brackets actual device work.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 024: c10 / direct files, benchmark, core, cuda, more](../oss-repo-guides/pytorch/components/024-c10-direct-files-benchmark-core-cuda-more.md) — explains the 2 source files linked from this page as part of its full component ledger of 262 tracked files.
+- [Component 083: torch / direct files, _C, _C_flatbuffer, _awaits, more](../oss-repo-guides/pytorch/components/083-torch-direct-files-c-c-flatbuffer-awaits-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 226 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Csrc / Attention](../oss-repo-guides/vllm/components/csrc-attention.md) — explains the 1 source file linked from this page as part of its full component ledger of 38 tracked files.
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.

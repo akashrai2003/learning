@@ -267,3 +267,6 @@ You are ready to open the PR when you can answer:
 - Have you followed the repository's current contribution and AI-use rules?
 - Can you explain every line without an assistant?
 
+## Code-to-theory source links
+
+Use the [local OSS source map](../../OSS_SOURCE_MAP.md) for commit-pinned repository links and reading instructions. Each PyTorch/inference module and edge week now includes clickable local file-and-line links plus a matching pinned upstream link; the combined weekly plans also point directly to the code for their assigned original readings.

@@ -28,13 +28,13 @@ SLO/serving -> model phase -> operator -> kernel -> instruction/memory counters
 kernel -> operator parity -> model quality -> serving/SLO regression
 ```
 
-At the operator level, compare with a trusted explicit implementation across shape, dtype, layout, tails, seeds, and streams. Use absolute/relative error, ULP where meaningful, NaN/Inf, and repeatability; choose tolerances from accumulation behavior rather than copying a default. At the model level, use logits/KL or top-\(k\) agreement plus PPL/tasks and cached decode. Sampling text equality is neither necessary nor sufficient for stochastic systems.
+At the operator level, compare with a trusted explicit implementation across shape, dtype, layout, tails, seeds, and streams. Use absolute/relative error, ULP where meaningful, NaN/Inf, and repeatability; choose tolerances from accumulation behavior rather than copying a default. At the model level, use logits/KL or top-$k$ agreement plus PPL/tasks and cached decode. Sampling text equality is neither necessary nor sufficient for stochastic systems.
 
-For a kernel processing \(W\) operations and \(Q\) measured bytes in time \(t\),
+For a kernel processing $W$ operations and $Q$ measured bytes in time $t$,
 
-\[
+$$
 P=W/t,\qquad B=Q/t,\qquad I=W/Q.
-\]
+$$
 
 Compare achieved performance with the relevant compute and hierarchical memory ceilings. Theoretical tensor bytes are not profiler-measured DRAM bytes when caches/reuse intervene. Occupancy, Tensor Core utilization, stalls, and cache metrics are clues that must support a mechanism, not scores to maximize independently.
 
@@ -115,3 +115,23 @@ Use [vLLM benchmark CLI/source](https://docs.vllm.ai/en/latest/cli/bench/) and i
 ## Next
 
 Module 45 expands the measurement model across ranks, where collective latency, topology, sharding, and synchronization join the critical path.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 44 — Profiling, Benchmarking, and Correctness
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/benchmarks/latency.py:L76-L102](../../../../OSS/vllm/vllm/benchmarks/latency.py#L76-L102) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/latency.py#L76-L102).
+  **What to learn here:** The latency harness defines request timing and aggregation. Check warm-up, first-token versus completion timing, and whether synchronization brackets actual device work.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../../../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.

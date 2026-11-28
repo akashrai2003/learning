@@ -1,6 +1,6 @@
 # Weekly index
 
-Follow these weeks in order. Buffer weeks 12, 24 and 36 are already included in the 39-week total. Day 7 is a protected rest day.
+Follow these weeks in order. Each weekly plan includes direct code entry points plus links to component guides for its assigned original readings; the component pages link back to the connected weeks and theory chapters. Start at the [OSS guide index](oss-repo-guides/README.md) or use the [cross-repository language paths](oss-repo-guides/LANGUAGE_PATHS.md) to compare Python and C++/CUDA implementations. Buffer weeks 12, 24 and 36 are already included in the 39-week total. Day 7 is a protected rest day.
 
 | Week | Days | Focus | Deliverable |
 |---|---|---|---|

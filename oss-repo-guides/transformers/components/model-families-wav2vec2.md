@@ -1,0 +1,45 @@
+# Wav2Vec2 model family
+
+**Repository:** Transformers · **Pinned revision:** [`e5bbd1d6fe33295fa200d34dabfbc20579d249cf`](https://github.com/huggingface/transformers/tree/e5bbd1d6fe33295fa200d34dabfbc20579d249cf) · **Tracked files in this component:** 14
+
+## Component responsibility
+
+This family folder is the self-contained architecture adapter: configuration and optional processor/tokenizer files describe checkpoint inputs; modeling files translate checkpoint tensors into Transformers modules and define forward/output behavior; family tests and model documentation state the expected contract. The Auto registry connects model_type/architecture metadata to the exported class.
+
+This page is both a component walkthrough and a file ledger. It lists every tracked file assigned to this unit exactly once. A symbol/doc heading cue is a navigation aid; read the full implementation and its callers before treating it as understood.
+
+## File-by-file map
+
+| Tracked file | What the file owns / where to start |
+|---|---|
+| [`docs/source/en/model_doc/wav2vec2.md`#L18](../../../../OSS/transformers/docs/source/en/model_doc/wav2vec2.md#L18) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Wav2Vec2` (L18), `Overview` (L25), `Usage tips` (L47), `Using Flash Attention 2` (L53), `Installation` (L57), `Usage` (L67). |
+| [`src/transformers/models/wav2vec2/__init__.py`#L1](../../../../OSS/transformers/src/transformers/models/wav2vec2/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/models/wav2vec2/configuration_wav2vec2.py`#L27](../../../../OSS/transformers/src/transformers/models/wav2vec2/configuration_wav2vec2.py#L27) | Wav2Vec2 model configuration; key declarations: Wav2Vec2Config **Declarations:** `Wav2Vec2Config` (L27). |
+| [`src/transformers/models/wav2vec2/convert_wav2vec2_original_pytorch_checkpoint_to_pytorch.py`#L73](../../../../OSS/transformers/src/transformers/models/wav2vec2/convert_wav2vec2_original_pytorch_checkpoint_to_pytorch.py#L73) | Convert Wav2Vec2 checkpoint.; key declarations: read_txt_into_dict, set_recursively, rename_dict, load_wav2vec2_layer, recursively_load_weights, load_conv_layer, convert_wav2vec2_checkpoint **Declarations:** `read_txt_into_dict` (L73), `set_recursively` (L86), `rename_dict` (L148), `load_wav2vec2_layer` (L175), `recursively_load_weights` (L203), `load_conv_layer` (L228), `convert_wav2vec2_checkpoint` (L273). |
+| [`src/transformers/models/wav2vec2/convert_wav2vec2_original_s3prl_checkpoint_to_pytorch.py`#L34](../../../../OSS/transformers/src/transformers/models/wav2vec2/convert_wav2vec2_original_s3prl_checkpoint_to_pytorch.py#L34) | Convert Hubert checkpoint.; key declarations: convert_classification, convert_diarization, convert_xvector, convert_s3prl_checkpoint **Declarations:** `convert_classification` (L34), `convert_diarization` (L43), `convert_xvector` (L50), `convert_s3prl_checkpoint` (L69). |
+| [`src/transformers/models/wav2vec2/feature_extraction_wav2vec2.py`#L28](../../../../OSS/transformers/src/transformers/models/wav2vec2/feature_extraction_wav2vec2.py#L28) | Feature extractor class for Wav2Vec2; key declarations: Wav2Vec2FeatureExtractor **Declarations:** `Wav2Vec2FeatureExtractor` (L28). |
+| [`src/transformers/models/wav2vec2/modeling_wav2vec2.py`#L76](../../../../OSS/transformers/src/transformers/models/wav2vec2/modeling_wav2vec2.py#L76) | PyTorch Wav2Vec2 model.; key declarations: Wav2Vec2ForPreTrainingOutput, _compute_mask_indices, _sample_negative_indices, Wav2Vec2NoLayerNormConvLayer, Wav2Vec2LayerNormConvLayer, Wav2Vec2GroupNormConvLayer, Wav2Vec2PositionalConvEmbedding, Wav2Vec2SamePadLayer **Declarations:** `Wav2Vec2ForPreTrainingOutput` (L76), `_compute_mask_indices` (L105), `_sample_negative_indices` (L224), `Wav2Vec2NoLayerNormConvLayer` (L258), `Wav2Vec2LayerNormConvLayer` (L279), `Wav2Vec2GroupNormConvLayer` (L306), `Wav2Vec2PositionalConvEmbedding` (L330), `Wav2Vec2SamePadLayer` (L375), `Wav2Vec2FeatureEncoder` (L386), `Wav2Vec2FeatureProjection` (L426), `eager_attention_forward` (L442), `Wav2Vec2Attention` (L470) … 12 more top-level declarations. |
+| [`src/transformers/models/wav2vec2/processing_wav2vec2.py`#L25](../../../../OSS/transformers/src/transformers/models/wav2vec2/processing_wav2vec2.py#L25) | Speech processor class for Wav2Vec2; key declarations: Wav2Vec2Processor **Declarations:** `Wav2Vec2Processor` (L25). |
+| [`src/transformers/models/wav2vec2/tokenization_wav2vec2.py`#L80](../../../../OSS/transformers/src/transformers/models/wav2vec2/tokenization_wav2vec2.py#L80) | Tokenization class for Wav2Vec2.; key declarations: Wav2Vec2CTCTokenizerOutput, Wav2Vec2CTCTokenizer **Declarations:** `Wav2Vec2CTCTokenizerOutput` (L80), `Wav2Vec2CTCTokenizer` (L101). |
+| [`tests/models/wav2vec2/__init__.py`](../../../../OSS/transformers/tests/models/wav2vec2/__init__.py) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. |
+| [`tests/models/wav2vec2/test_feature_extraction_wav2vec2.py`#L28](../../../../OSS/transformers/tests/models/wav2vec2/test_feature_extraction_wav2vec2.py#L28) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Wav2Vec2FeatureExtractionTester` (L28), `Wav2Vec2FeatureExtractionTest` (L80). |
+| [`tests/models/wav2vec2/test_modeling_wav2vec2.py`#L77](../../../../OSS/transformers/tests/models/wav2vec2/test_modeling_wav2vec2.py#L77) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Wav2Vec2ModelTester` (L77), `Wav2Vec2ModelTest` (L397), `Wav2Vec2RobustModelTester` (L593), `Wav2Vec2RobustModelTest` (L604), `Wav2Vec2UtilsTest` (L1028), `Wav2Vec2ModelIntegrationTest` (L1199). |
+| [`tests/models/wav2vec2/test_processing_wav2vec2.py`#L26](../../../../OSS/transformers/tests/models/wav2vec2/test_processing_wav2vec2.py#L26) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Wav2Vec2ProcessorTest` (L26). |
+| [`tests/models/wav2vec2/test_tokenization_wav2vec2.py`#L28](../../../../OSS/transformers/tests/models/wav2vec2/test_tokenization_wav2vec2.py#L28) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Wav2Vec2CTCTokenizerTest` (L28). |
+
+## Trace the architecture and its checkpoint contract
+
+1. Begin with the family configuration class. Record `model_type`, defaults, derived fields, accepted config keys, and backward-compatibility behavior; compare with a real checkpoint `config.json` or processor/tokenizer metadata.
+2. Follow the public Auto mapping from model type/architecture to class. Then follow the model class constructor, nested layer structure, `forward`, output dataclass, and cache/attention path. The common Auto selection path is in [`configuration_auto.py`](../../../../OSS/transformers/src/transformers/models/auto/configuration_auto.py#L288-L334) and [`auto_factory.py`](../../../../OSS/transformers/src/transformers/models/auto/auto_factory.py#L250-L330).
+3. Trace checkpoint loading into parameter names and tensor transforms. Write down tied weights, shape/layout conversions, missing/unexpected keys, dtype/device placement, and whether the family uses a tokenizer, processor, image/audio/video processor, or multiple modalities.
+4. Compare one test from this family with the model test harness. Identify its tiny config, fake inputs, expected output shapes, and which shared mixins add coverage. Model docs in this component describe the supported tasks, checkpoint examples and limitations.
+5. If `modular_*.py` is assigned here, treat it as a generator source. The repository `AGENTS.md` says generated standalone model files may be rewritten by `make fix-repo`; inspect every generated file changed by the converter. `# Copied from` blocks similarly point to a source of truth.
+
+### Contribution drills
+
+- Draw the input/output tensor shapes for embedding, one transformer block, normalization and task head. State which dimensions are config-derived and which are checkpoint-derived.
+- Map one checkpoint key to the destination module parameter, including any transpose/concatenation/sharding conversion. Find the test that protects this mapping.
+- Change one config default on paper and list affected Auto mappings, docs, serialization, tests, generation/cache semantics and model variants before editing.
+- For a modular model, modify a tiny behavior in the modular source on a scratch branch and predict every generated file that should change; never edit the clone for this learning guide.
+
+**Coverage note:** these 14 paths are assigned to this component at `e5bbd1d6fe33295fa200d34dabfbc20579d249cf`. The ledger confirms repository-path coverage, not that every line of every file has been manually read; generated copies, model fixtures, media, vendored files and translations require the provenance/consumer method described above.

@@ -24,11 +24,11 @@ A stream is an ordered device-work queue. Operations in one stream execute in is
 
 For a one-dimensional grid-stride loop,
 
-\[
+$$
 i=\text{blockIdx.x}\cdot\text{blockDim.x}+\text{threadIdx.x},
 \qquad
 i\mathrel{+}=\text{blockDim.x}\cdot\text{gridDim.x}.
-\]
+$$
 
 Every access still needs a bound. Adjacent lanes should access adjacent suitably aligned elements so transactions coalesce. Reuse may justify loading a tile from global memory into shared memory, synchronizing the block, and computing many times. Padding can remove shared-memory bank conflicts. Too many live values spill registers into local memory, which is physically backed by device memory and can turn a compute kernel into a memory-bound one.
 
@@ -107,3 +107,23 @@ Use the [CUDA samples](https://github.com/NVIDIA/cuda-samples) for idiomatic run
 ## Next
 
 Module 37 uses these execution and memory primitives to construct GEMM tiles and reach Tensor Cores with evidence from shapes, instructions, and rooflines.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 36 — CUDA Execution, Memory, and Streams
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/c10/cuda/CUDAStream.cpp:L221-L247](../../../../OSS/pytorch/c10/cuda/CUDAStream.cpp#L221-L247) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/c10/cuda/CUDAStream.cpp#L221-L247).
+  **What to learn here:** CUDA stream access is part of the execution contract around kernel launches. Trace stream selection and synchronization before interpreting host-side timing or graph capture.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 024: c10 / direct files, benchmark, core, cuda, more](../../../oss-repo-guides/pytorch/components/024-c10-direct-files-benchmark-core-cuda-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 262 tracked files.

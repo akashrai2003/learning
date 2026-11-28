@@ -127,3 +127,34 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain lowered graphs, unsupported operators and fallback coverage.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 57 — ExecuTorch Architecture, EXIR, and Backends](<../originals/pytorch-systems-and-deployment-curriculum/modules/57-executorch-architecture-exir-and-backends.md#local-source-walk>)** → [executorch/exir/program/_program.py:L442-L468](../../OSS/executorch/exir/program/_program.py#L442-L468) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/exir/program/_program.py#L442-L468).
+  This method lowers an exported graph into an ExecuTorch program. Trace the transition from graph/module metadata to the serialized runtime artifact.
+- **[Week 18: ExecuTorch export, graph lowering and delegation](<../originals/edge-inference-roadmap/weeks/week-18.md#local-source-walk>)** → [executorch/exir/program/_program.py:L442-L468](../../OSS/executorch/exir/program/_program.py#L442-L468) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/exir/program/_program.py#L442-L468).
+  `to_executorch` lowers an exported graph into the program consumed by the mobile runtime. Trace graph transformations, serialization, and the runtime method entry point.
+- **[Module 58 — ExecuTorch Quantization, Delegates, and Edge Deployment](<../originals/pytorch-systems-and-deployment-curriculum/modules/58-executorch-quantization-delegates-and-edge.md#local-source-walk>)** → [executorch/backends/qualcomm/quantizer/quantizer.py:L334-L360](../../OSS/executorch/backends/qualcomm/quantizer/quantizer.py#L334-L360) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/backends/qualcomm/quantizer/quantizer.py#L334-L360).
+  The Qualcomm quantizer annotates graph operations with backend-specific quantization policy; follow annotation, calibration, and delegation as separate transformations.
+- **[Module 24 — TorchAO: Quantization, Sparsity, and Low-Bit Tensors](<../originals/pytorch-systems-and-deployment-curriculum/modules/24-torchao-quantization-sparsity-and-low-bit.md#local-source-walk>)** → [pytorch/torch/ao/quantization/quantize_fx.py:L250-L276](../../OSS/pytorch/torch/ao/quantization/quantize_fx.py#L250-L276) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/ao/quantization/quantize_fx.py#L250-L276).
+  FX preparation inserts observers or fake-quant modules around graph operations. Trace which graph nodes are annotated and which calibration statistics later control conversion.
+- **[Week 20: Backend comparison and inference infrastructure](<../originals/edge-inference-roadmap/weeks/week-20.md#local-source-walk>)** → [GenieX/sdk/src/registry.cpp:L199-L224](../../OSS/GenieX/sdk/src/registry.cpp#L199-L224) · [pinned upstream `cbc93b313d65`](https://github.com/qualcomm/GenieX/blob/cbc93b313d6524b056d67975b8cc9f1f9977727b/sdk/src/registry.cpp#L199-L224).
+  The registry selects a backend through a stable SDK interface. Trace registration, capability selection, and instance creation to see how runtime comparison can share one caller contract.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [GenieX](../oss-repo-guides/GenieX/README.md)
+- [SDK plugin registry and loader](../oss-repo-guides/GenieX/components/sdk-plugin-registry-and-loader.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.
+
+### [ExecuTorch](../oss-repo-guides/executorch/README.md)
+- [Backends / Qualcomm / Quantizer](../oss-repo-guides/executorch/components/backends-qualcomm-quantizer.md) — explains the 1 source file linked from this page as part of its full component ledger of 18 tracked files.
+- [Exir / Program](../oss-repo-guides/executorch/components/exir-program.md) — explains the 1 source file linked from this page as part of its full component ledger of 8 tracked files.
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 082: torch / ao, autograd, backends, compiler, more](../oss-repo-guides/pytorch/components/082-torch-ao-autograd-backends-compiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 273 tracked files.

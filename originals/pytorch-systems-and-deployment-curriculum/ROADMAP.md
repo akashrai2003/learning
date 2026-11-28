@@ -94,3 +94,7 @@ Add an extra week, never skip the evidence, when any of these happens:
   correctness comparison.
 
 That discipline is what turns framework proficiency into systems engineering.
+
+## Code-to-theory source links
+
+Use the [local OSS source map](../../OSS_SOURCE_MAP.md) for commit-pinned repository links and reading instructions. Each PyTorch/inference module and edge week now includes clickable local file-and-line links plus a matching pinned upstream link; the combined weekly plans also point directly to the code for their assigned original readings.

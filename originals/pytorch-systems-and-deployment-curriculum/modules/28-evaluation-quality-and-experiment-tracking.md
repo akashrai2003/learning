@@ -35,7 +35,7 @@ above tells you what to learn and build first.
 
 ## Mental model and theory
 
-Every optimization sits on a Pareto surface: quality, latency, throughput, memory, cost, energy, reliability, and build complexity. State the non-negotiable constraint first—for example, “no more than 0.5 percentage-point accuracy loss,” “same tokenized prompt,” or “p99 TTFT below 500 ms”—then compare speed. For a mean metric \(\bar x\), bootstrap confidence intervals come from resampling the measured units (requests, examples, or trials) with replacement; do not report a tiny per-token standard deviation as independent evidence when requests share a batch or cache.
+Every optimization sits on a Pareto surface: quality, latency, throughput, memory, cost, energy, reliability, and build complexity. State the non-negotiable constraint first—for example, “no more than 0.5 percentage-point accuracy loss,” “same tokenized prompt,” or “p99 TTFT below 500 ms”—then compare speed. For a mean metric $\bar x$, bootstrap confidence intervals come from resampling the measured units (requests, examples, or trials) with replacement; do not report a tiny per-token standard deviation as independent evidence when requests share a batch or cache.
 
 For classification track accuracy, per-class F1, calibration, and confusion slices. For generation record exact prompt/template, tokenizer, system/decode parameters, seed, EOS behavior, parsing rules, safety filters, and judge version; a single BLEU/LLM-judge number is insufficient. For vision/audio retain raw example IDs and preprocessing hashes. For numerical changes record output error distributions and task metric, not just one max difference.
 
@@ -82,3 +82,23 @@ Read test/benchmark harnesses in PyTorch, vLLM, SGLang, TorchAO, and your target
 ## Next
 
 Module 29 begins the compiler track: FX makes many of these model and export contracts visible as graphs.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 28 — Evaluation, Quality, and Experiment Tracking
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/testing/_comparison.py:L1411-L1437](../../../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  **What to learn here:** Evaluation needs an explicit numerical contract. Read the comparison helper to distinguish exact equality from tolerance-based checks and to make failures diagnostic.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 087: torch / testing, utils](../../../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.

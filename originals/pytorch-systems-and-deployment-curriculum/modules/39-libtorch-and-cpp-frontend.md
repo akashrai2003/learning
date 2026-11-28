@@ -84,3 +84,23 @@ Read `torch/csrc/api/`, `aten/`, `c10/`, C++ examples, and your installed LibTor
 ## Next
 
 Module 40 traces the JIT/Ninja/CMake/dynamic-loader chain that makes native artifacts trustworthy.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 39 — LibTorch and the C++ Frontend
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/csrc/api/include/torch/nn/module.h:L59-L85](../../../../OSS/pytorch/torch/csrc/api/include/torch/nn/module.h#L59-L85) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/csrc/api/include/torch/nn/module.h#L59-L85).
+  **What to learn here:** The C++ frontend’s `Module` mirrors recursive parameter, buffer, and child-module ownership. Compare its registration and traversal rules with Python `nn.Module`.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 092: torch/csrc / direct files, acc, api](../../../oss-repo-guides/pytorch/components/092-torch-csrc-direct-files-acc-api.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.

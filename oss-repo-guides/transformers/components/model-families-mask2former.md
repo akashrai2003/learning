@@ -1,0 +1,48 @@
+# Mask2Former model family
+
+**Repository:** Transformers · **Pinned revision:** [`e5bbd1d6fe33295fa200d34dabfbc20579d249cf`](https://github.com/huggingface/transformers/tree/e5bbd1d6fe33295fa200d34dabfbc20579d249cf) · **Tracked files in this component:** 11
+
+## Component responsibility
+
+This family folder is the self-contained architecture adapter: configuration and optional processor/tokenizer files describe checkpoint inputs; modeling files translate checkpoint tensors into Transformers modules and define forward/output behavior; family tests and model documentation state the expected contract. The Auto registry connects model_type/architecture metadata to the exported class.
+
+This page is both a component walkthrough and a file ledger. It lists every tracked file assigned to this unit exactly once. A symbol/doc heading cue is a navigation aid; read the full implementation and its callers before treating it as understood.
+
+## File-by-file map
+
+| Tracked file | What the file owns / where to start |
+|---|---|
+| [`docs/source/en/model_doc/mask2former.md`#L18](../../../../OSS/transformers/docs/source/en/model_doc/mask2former.md#L18) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Mask2Former` (L18), `Overview` (L21), `Usage tips` (L36), `Resources` (L41), `Mask2FormerConfig` (L50), `MaskFormer specific outputs` (L54). |
+| [`src/transformers/models/mask2former/__init__.py`#L1](../../../../OSS/transformers/src/transformers/models/mask2former/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/models/mask2former/configuration_mask2former.py`#L28](../../../../OSS/transformers/src/transformers/models/mask2former/configuration_mask2former.py#L28) | Mask2Former model configuration; key declarations: Mask2FormerConfig **Declarations:** `Mask2FormerConfig` (L28). |
+| [`src/transformers/models/mask2former/convert_mask2former_original_pytorch_checkpoint_to_pytorch.py`#L56](../../../../OSS/transformers/src/transformers/models/mask2former/convert_mask2former_original_pytorch_checkpoint_to_pytorch.py#L56) | Fake command line arguments needed by mask2former/detectron implementation; key declarations: TrackedStateDict, prepare_img, Args, setup_cfg, OriginalMask2FormerConfigToOursConverter, OriginalMask2FormerConfigToImageProcessorConverter, OriginalMask2FormerCheckpointToOursConverter, test **Declarations:** `TrackedStateDict` (L56), `prepare_img` (L88), `Args` (L96), `setup_cfg` (L102), `OriginalMask2FormerConfigToOursConverter` (L112), `OriginalMask2FormerConfigToImageProcessorConverter` (L196), `OriginalMask2FormerCheckpointToOursConverter` (L212), `test` (L847), `get_model_name` (L908). |
+| [`src/transformers/models/mask2former/image_processing_mask2former.py`#L50](../../../../OSS/transformers/src/transformers/models/mask2former/image_processing_mask2former.py#L50) | ignore_index (`int`, *optional*):
+    Label to be assigned to background pixels in segmentation maps. If provided, segmentation map pixels
+    denoted with 0 (background) will be replaced with `ignore_index`.
+do_reduce_l; key declarations: Mask2FormerImageProcessorKwargs, binary_mask_to_rle, convert_segmentation_to_rle, remove_low_and_no_objects, check_segment_validity, compute_segments, convert_segmentation_map_to_binary_masks_fast, Mask2FormerImageProcessor **Declarations:** `Mask2FormerImageProcessorKwargs` (L50), `binary_mask_to_rle` (L77), `convert_segmentation_to_rle` (L100), `remove_low_and_no_objects` (L121), `check_segment_validity` (L149), `compute_segments` (L167), `convert_segmentation_map_to_binary_masks_fast` (L227), `Mask2FormerImageProcessor` (L263). |
+| [`src/transformers/models/mask2former/image_processing_pil_mask2former.py`#L55](../../../../OSS/transformers/src/transformers/models/mask2former/image_processing_pil_mask2former.py#L55) | ignore_index (`int`, *optional*):
+    Label to be assigned to background pixels in segmentation maps. If provided, segmentation map pixels
+    denoted with 0 (background) will be replaced with `ignore_index`.
+do_reduce_l; key declarations: Mask2FormerImageProcessorKwargs, convert_segmentation_map_to_binary_masks, binary_mask_to_rle, check_segment_validity, compute_segments, convert_segmentation_to_rle, remove_low_and_no_objects, Mask2FormerImageProcessorPil **Declarations:** `Mask2FormerImageProcessorKwargs` (L55), `convert_segmentation_map_to_binary_masks` (L81), `binary_mask_to_rle` (L118), `check_segment_validity` (L143), `compute_segments` (L162), `convert_segmentation_to_rle` (L223), `remove_low_and_no_objects` (L245), `Mask2FormerImageProcessorPil` (L274). |
+| [`src/transformers/models/mask2former/modeling_mask2former.py`#L53](../../../../OSS/transformers/src/transformers/models/mask2former/modeling_mask2former.py#L53) | PyTorch Mask2Former model.; key declarations: Mask2FormerPixelDecoderOutput, Mask2FormerMaskedAttentionDecoderOutput, Mask2FormerPixelLevelModuleOutput, Mask2FormerModelOutput, Mask2FormerForUniversalSegmentationOutput, sample_point, dice_loss, sigmoid_cross_entropy_loss **Declarations:** `Mask2FormerPixelDecoderOutput` (L53), `Mask2FormerMaskedAttentionDecoderOutput` (L80), `Mask2FormerPixelLevelModuleOutput` (L115), `Mask2FormerModelOutput` (L143), `Mask2FormerForUniversalSegmentationOutput` (L196), `sample_point` (L245), `dice_loss` (L278), `sigmoid_cross_entropy_loss` (L308), `pair_wise_dice_loss` (L328), `pair_wise_sigmoid_cross_entropy_loss` (L350), `Mask2FormerHungarianMatcher` (L378), `Mask2FormerLoss` (L491) … 12 more top-level declarations. |
+| [`src/transformers/models/mask2former/modular_mask2former.py`#L36](../../../../OSS/transformers/src/transformers/models/mask2former/modular_mask2former.py#L36) | Modular model source; the repository converter derives one or more standalone modeling/configuration files from this source. Edit and reason from this file, then inspect every generated output the converter updates. **Declarations:** `Mask2FormerImageProcessor` (L36), `Mask2FormerImageProcessorPil` (L332). |
+| [`tests/models/mask2former/__init__.py`](../../../../OSS/transformers/tests/models/mask2former/__init__.py) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. |
+| [`tests/models/mask2former/test_image_processing_mask2former.py`#L43](../../../../OSS/transformers/tests/models/mask2former/test_image_processing_mask2former.py#L43) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Mask2FormerImageProcessingTester` (L43), `Mask2FormerImageProcessingTest` (L80). |
+| [`tests/models/mask2former/test_modeling_mask2former.py`#L53](../../../../OSS/transformers/tests/models/mask2former/test_modeling_mask2former.py#L53) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `Mask2FormerModelTester` (L53), `Mask2FormerModelTest` (L198), `prepare_img` (L357), `Mask2FormerModelIntegrationTest` (L364). |
+
+## Trace the architecture and its checkpoint contract
+
+1. Begin with the family configuration class. Record `model_type`, defaults, derived fields, accepted config keys, and backward-compatibility behavior; compare with a real checkpoint `config.json` or processor/tokenizer metadata.
+2. Follow the public Auto mapping from model type/architecture to class. Then follow the model class constructor, nested layer structure, `forward`, output dataclass, and cache/attention path. The common Auto selection path is in [`configuration_auto.py`](../../../../OSS/transformers/src/transformers/models/auto/configuration_auto.py#L288-L334) and [`auto_factory.py`](../../../../OSS/transformers/src/transformers/models/auto/auto_factory.py#L250-L330).
+3. Trace checkpoint loading into parameter names and tensor transforms. Write down tied weights, shape/layout conversions, missing/unexpected keys, dtype/device placement, and whether the family uses a tokenizer, processor, image/audio/video processor, or multiple modalities.
+4. Compare one test from this family with the model test harness. Identify its tiny config, fake inputs, expected output shapes, and which shared mixins add coverage. Model docs in this component describe the supported tasks, checkpoint examples and limitations.
+5. If `modular_*.py` is assigned here, treat it as a generator source. The repository `AGENTS.md` says generated standalone model files may be rewritten by `make fix-repo`; inspect every generated file changed by the converter. `# Copied from` blocks similarly point to a source of truth.
+
+### Contribution drills
+
+- Draw the input/output tensor shapes for embedding, one transformer block, normalization and task head. State which dimensions are config-derived and which are checkpoint-derived.
+- Map one checkpoint key to the destination module parameter, including any transpose/concatenation/sharding conversion. Find the test that protects this mapping.
+- Change one config default on paper and list affected Auto mappings, docs, serialization, tests, generation/cache semantics and model variants before editing.
+- For a modular model, modify a tiny behavior in the modular source on a scratch branch and predict every generated file that should change; never edit the clone for this learning guide.
+
+**Coverage note:** these 11 paths are assigned to this component at `e5bbd1d6fe33295fa200d34dabfbc20579d249cf`. The ledger confirms repository-path coverage, not that every line of every file has been manually read; generated copies, model fixtures, media, vendored files and translations require the provenance/consumer method described above.

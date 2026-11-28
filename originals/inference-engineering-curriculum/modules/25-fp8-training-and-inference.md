@@ -27,26 +27,26 @@ FP8 encodings contain one sign bit and either:
 
 Exact special-value and maximum-value behavior depends on the standardized variant. NVIDIA Transformer Engine’s E4M3 description gives maximum magnitude 448, while E5M2 reaches 57,344. Pin the dtype (`float8_e4m3fn`, `float8_e5m2`, and so on), not only “FP8.”
 
-For real tensor \(X\), store \(Q=\operatorname{cast}_{FP8}(X/s)\) and reconstruct
+For real tensor $X$, store $Q=\operatorname{cast}_{FP8}(X/s)$ and reconstruct
 
-\[
+$$
 \hat X=sQ.
-\]
+$$
 
-Equivalently some APIs store an inverse scale \(r=1/s\) and cast
-\(\operatorname{cast}(rX)\). State the convention. With amax scaling,
+Equivalently some APIs store an inverse scale $r=1/s$ and cast
+$\operatorname{cast}(rX)$. State the convention. With amax scaling,
 
-\[
+$$
 r=\frac{F_{\max}}{\max|X|},
-\]
+$$
 
 then values outside range saturate and tiny values may underflow. Tensorwise, rowwise, and blockwise scales have different metadata and kernel interfaces.
 
-For \(A[M,K]\) and \(B[K,N]\), scaled GEMM conceptually computes
+For $A[M,K]$ and $B[K,N]$, scaled GEMM conceptually computes
 
-\[
+$$
 C \approx (s_A Q_A)(s_B Q_B),
-\]
+$$
 
 with higher-precision accumulation and an output dtype/scale chosen separately. Scale tensors must broadcast in exactly the pattern supported by the hardware kernel.
 
@@ -56,10 +56,10 @@ with higher-precision accumulation and an output dtype/scale chosen separately. 
 
 **Delayed scaling** predicts the next scale from an amax history, allowing conversion in one data pass while updating history for future steps:
 
-\[
+$$
 r_t = F_{\max}/\operatorname{amax\_reduce}(h_{t-1}),\qquad
 h_t\leftarrow h_{t-1}\cup\{\max|X_t|\}.
-\]
+$$
 
 It saves traffic but stale scales can clip after distribution shifts. Distributed training must reduce amax over every rank that shares the logical tensor, and all ranks must execute collectives consistently.
 
@@ -118,7 +118,7 @@ Given a tensor distribution and target FP8 kernel, choose format, granularity, a
 
 ## Canonical code paths and OSS bridge
 
-Read the format paper beside Transformer Engine’s [current-scaling](https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/features/low_precision_training/fp8_current_scaling/fp8_current_scaling.html) and [delayed-scaling](https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/features/low_precision_training/fp8_delayed_scaling/fp8_delayed_scaling.html) implementations. Trace recipe → quantizer → fused linear → scaled GEMM. Compare TorchAO’s FP8 workflows and your engine’s FP8 quantization config. Useful OSS work includes scale-convention documentation, edge-value tests, saturation telemetry, and small-\(M\) benchmarks.
+Read the format paper beside Transformer Engine’s [current-scaling](https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/features/low_precision_training/fp8_current_scaling/fp8_current_scaling.html) and [delayed-scaling](https://docs.nvidia.com/deeplearning/transformer-engine/user-guide/features/low_precision_training/fp8_delayed_scaling/fp8_delayed_scaling.html) implementations. Trace recipe → quantizer → fused linear → scaled GEMM. Compare TorchAO’s FP8 workflows and your engine’s FP8 quantization config. Useful OSS work includes scale-convention documentation, edge-value tests, saturation telemetry, and small-$M$ benchmarks.
 
 ## Primary and authoritative sources
 
@@ -130,3 +130,23 @@ Read the format paper beside Transformer Engine’s [current-scaling](https://do
 ## Next
 
 Module 26 shrinks element precision again and compensates with local shared exponents/scales: OCP MXFP4 and NVIDIA NVFP4.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 25 — FP8 Training and Inference
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/layers/quantization/fp8.py:L88-L114](../../../../OSS/vllm/vllm/model_executor/layers/quantization/fp8.py#L88-L114) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/fp8.py#L88-L114).
+  **What to learn here:** The FP8 path applies format-specific scales and chooses compatible kernels. Record scale granularity, activation/weight dtype, and the fallback decision.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization](../../../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 1 source file linked from this page as part of its full component ledger of 19 tracked files.

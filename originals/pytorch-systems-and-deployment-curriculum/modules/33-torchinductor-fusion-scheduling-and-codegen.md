@@ -39,7 +39,7 @@ Given a functional graph, Inductor applies decompositions/lowerings, constructs 
 
 Fusion avoids materializing an intermediate. If `a = x * scale; y = silu(a + bias)`, separate kernels write/read `a` through HBM; a fused kernel can keep it in registers or shared/local memory. But fusion changes scheduling/register pressure and may reduce occupancy or block use of a better library GEMM. Reduction ordering changes floating-point results; layout conversion can dominate a seemingly cheap op. Thus a graph with fewer kernels is not automatically faster or numerically identical bit-for-bit.
 
-For an elementwise chain with \(n\) elements, arithmetic intensity is low and HBM traffic dominates; fusion helps most by reducing reads/writes. For GEMM, \(2MNK\) FLOPs and reusable tiles may be compute-bound; Inductor may select an autotuned template or leave a library call rather than synthesize a naive loop. Inspect profiles: kernel name, launch count, shapes, achieved time, allocation, and source. Never infer a tensor-core path from a high-level `matmul` alone.
+For an elementwise chain with $n$ elements, arithmetic intensity is low and HBM traffic dominates; fusion helps most by reducing reads/writes. For GEMM, $2MNK$ FLOPs and reusable tiles may be compute-bound; Inductor may select an autotuned template or leave a library call rather than synthesize a naive loop. Inspect profiles: kernel name, launch count, shapes, achieved time, allocation, and source. Never infer a tensor-core path from a high-level `matmul` alone.
 
 Generated code belongs in a cache keyed by versions/options/shape/device assumptions. It can include host compilation, autotuning, and JIT work, so separate compilation overhead from warm performance. Preserve an artifact copy and metadata for debugging; delete only with a reason. Module 40 extends this to C++/CUDA/Ninja ABI mechanics.
 
@@ -84,3 +84,23 @@ Read `torch/_inductor/graph.py`, `lowering.py`, `scheduler.py`, `codegen/`, `sel
 ## Next
 
 Module 34 gives you direct control over the Triton kernels that Inductor often emits.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 33 — TorchInductor: Fusion, Scheduling, and Code Generation
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/_inductor/compile_fx.py:L3177-L3203](../../../../OSS/pytorch/torch/_inductor/compile_fx.py#L3177-L3203) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_inductor/compile_fx.py#L3177-L3203).
+  **What to learn here:** This is a major FX-to-Inductor compilation entry point. Trace graph lowering, scheduling, code generation, and the executable returned to the caller.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 089: torch/_inductor / direct files, analysis, autoheuristic, codegen, more](../../../oss-repo-guides/pytorch/components/089-torch-inductor-direct-files-analysis-autoheuristic-codegen-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 299 tracked files.

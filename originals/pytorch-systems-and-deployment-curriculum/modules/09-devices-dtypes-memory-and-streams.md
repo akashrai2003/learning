@@ -98,3 +98,23 @@ Explain a run with high reserved memory but lower allocated memory. Build a two-
 ## OSS bridge and next
 
 A credible PyTorch issue or contribution starts with a small stream/lifetime reproducer, exact versions, and profiler or allocator evidence. Do not propose a synchronization workaround until you can state what dependency it repairs. Module 10 adds autograd graph and gradient lifetimes to the same systems picture.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 09 — Devices, Dtypes, Memory, and Streams
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/c10/core/Device.h:L27-L53](../../../../OSS/pytorch/c10/core/Device.h#L27-L53) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/c10/core/Device.h#L27-L53).
+  **What to learn here:** `Device` stores a device type and optional index as a small value object. Follow how that identity is validated and consumed by dispatch and allocation code.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 024: c10 / direct files, benchmark, core, cuda, more](../../../oss-repo-guides/pytorch/components/024-c10-direct-files-benchmark-core-cuda-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 262 tracked files.

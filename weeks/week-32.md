@@ -127,3 +127,45 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Explain how model differences affect state, shapes and runtime support.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 13 — Mixture of Experts](<../originals/inference-engineering-curriculum/modules/13-mixture-of-experts.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/fused_moe/layer.py:L91-L117](../../OSS/vllm/vllm/model_executor/layers/fused_moe/layer.py#L91-L117) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/fused_moe/layer.py#L91-L117).
+  This implementation ties the mathematical top-k router to expert dispatch and return ordering. Check how inactive experts and grouped routing change the work performed.
+- **[Module 15 — Multimodal Inference](<../originals/inference-engineering-curriculum/modules/15-multimodal-inference.md#local-source-walk>)** → [sglang/python/sglang/srt/managers/io_struct.py:L216-L242](../../OSS/sglang/python/sglang/srt/managers/io_struct.py#L216-L242) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/managers/io_struct.py#L216-L242).
+  The request schema makes image, video, and audio payloads explicit before scheduling. Trace how modality fields and normalized batch shapes reach the model worker.
+- **[Module 27 — Multimodal Models and Processors](<../originals/pytorch-systems-and-deployment-curriculum/modules/27-multimodal-models-and-processors.md#local-source-walk>)** → [transformers/src/transformers/models/llava/modeling_llava.py:L250-L276](../../OSS/transformers/src/transformers/models/llava/modeling_llava.py#L250-L276) · [pinned upstream `e5bbd1d6fe33`](https://github.com/huggingface/transformers/blob/e5bbd1d6fe33295fa200d34dabfbc20579d249cf/src/transformers/models/llava/modeling_llava.py#L250-L276).
+  This multimodal model joins image features with a language-model sequence. Trace processor-produced inputs, image-token expansion, and the point where visual embeddings enter the text model.
+- **[Module 16 — SSM, Recurrent, and Hybrid Models](<../originals/inference-engineering-curriculum/modules/16-ssm-recurrent-and-hybrid-models.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/mamba/mamba_mixer2.py:L269-L295](../../OSS/vllm/vllm/model_executor/layers/mamba/mamba_mixer2.py#L269-L295) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/mamba/mamba_mixer2.py#L269-L295).
+  This recurrent/SSM mixer carries state across sequence chunks rather than storing a full attention matrix. Identify state initialization, update, and reset boundaries.
+- **[Module 25 — Torchvision and Vision Model Engineering](<../originals/pytorch-systems-and-deployment-curriculum/modules/25-torchvision-and-vision-model-engineering.md#local-source-walk>)** → [pytorch/torch/nn/modules/conv.py:L384-L410](../../OSS/pytorch/torch/nn/modules/conv.py#L384-L410) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/conv.py#L384-L410).
+  `Conv2d` specifies the tensor, weight, bias, stride, padding, dilation, and groups contract used by vision models; follow its forward call into the functional and native operator path.
+- **[Module 26 — TorchAudio, TorchCodec, and Streaming Audio](<../originals/pytorch-systems-and-deployment-curriculum/modules/26-torchaudio-and-streaming-audio.md#local-source-walk>)** → [pytorch/torch/nn/modules/rnn.py:L44-L70](../../OSS/pytorch/torch/nn/modules/rnn.py#L44-L70) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/rnn.py#L44-L70).
+  The recurrent module stores hidden-state and sequence-layout behavior. Use it to reason about state carried across chunks in streaming audio models.
+- **[Module 17 — Modern Model Architecture Forensics](<../originals/inference-engineering-curriculum/modules/17-modern-model-architecture-forensics.md#local-source-walk>)** → [vllm/vllm/model_executor/models/registry.py:L1265-L1291](../../OSS/vllm/vllm/model_executor/models/registry.py#L1265-L1291) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/models/registry.py#L1265-L1291).
+  The model registry maps architecture names to implementations and exposes support/inspection hooks. Trace how checkpoint metadata selects a model class.
+- **[Module 28 — Evaluation, Quality, and Experiment Tracking](<../originals/pytorch-systems-and-deployment-curriculum/modules/28-evaluation-quality-and-experiment-tracking.md#local-source-walk>)** → [pytorch/torch/testing/_comparison.py:L1411-L1437](../../OSS/pytorch/torch/testing/_comparison.py#L1411-L1437) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/testing/_comparison.py#L1411-L1437).
+  Evaluation needs an explicit numerical contract. Read the comparison helper to distinguish exact equality from tolerance-based checks and to make failures diagnostic.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 085: torch / masked, monitor, mps, mtia, more](../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 2 source files linked from this page as part of its full component ledger of 281 tracked files.
+- [Component 087: torch / testing, utils](../oss-repo-guides/pytorch/components/087-torch-testing-utils.md) — explains the 1 source file linked from this page as part of its full component ledger of 295 tracked files.
+
+### [SGLang](../oss-repo-guides/sglang/README.md)
+- [SRT managers](../oss-repo-guides/sglang/components/srt-managers.md) — explains the 1 source file linked from this page as part of its full component ledger of 70 tracked files.
+
+### [Transformers](../oss-repo-guides/transformers/README.md)
+- [Llava model family](../oss-repo-guides/transformers/components/model-families-llava.md) — explains the 1 source file linked from this page as part of its full component ledger of 13 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Fused Moe](../oss-repo-guides/vllm/components/vllm-model-executor-layers-fused-moe-direct-files.md) — explains the 1 source file linked from this page as part of its full component ledger of 31 tracked files.
+- [Vllm / Model Executor / Layers / Mamba](../oss-repo-guides/vllm/components/vllm-model-executor-layers-mamba.md) — explains the 1 source file linked from this page as part of its full component ledger of 77 tracked files.
+- [vLLM model family: Registry](../oss-repo-guides/vllm/components/vllm-model-family-registry.md) — explains the 1 source file linked from this page as part of its full component ledger of 1 tracked file.

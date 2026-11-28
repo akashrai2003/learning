@@ -81,3 +81,23 @@ Read `torch/onnx/`, `test/onnx/`, [ONNX](https://github.com/onnx/onnx), and expo
 ## Next
 
 Module 53 executes the same artifact in ONNX Runtime and makes execution-provider partitioning visible.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 52 — ONNX Export and ONNX IR
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/onnx/_internal/exporter/_core.py:L1339-L1365](../../../../OSS/pytorch/torch/onnx/_internal/exporter/_core.py#L1339-L1365) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/onnx/_internal/exporter/_core.py#L1339-L1365).
+  **What to learn here:** The ONNX exporter translates a captured/exported graph into ONNX IR. Trace decomposition and translation so an unsupported operator can be localized to the right stage.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 086: torch / onnx, optim, package, profiler, more](../../../oss-repo-guides/pytorch/components/086-torch-onnx-optim-package-profiler-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 200 tracked files.

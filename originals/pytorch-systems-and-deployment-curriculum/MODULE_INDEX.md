@@ -71,3 +71,7 @@ specific bridge to the existing inference curriculum.
 
 For implementation specifics and prerequisite order, use the individual module
 instead of treating the table as a checklist.
+
+## Code-to-theory source links
+
+Use the [local OSS source map](../../OSS_SOURCE_MAP.md) for commit-pinned repository links and reading instructions. Each PyTorch/inference module and edge week now includes clickable local file-and-line links plus a matching pinned upstream link; the combined weekly plans also point directly to the code for their assigned original readings.

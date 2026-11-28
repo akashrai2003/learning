@@ -32,17 +32,17 @@ From SM 9.0 onward, CUDA distinguishes baseline, family-specific, and architectu
 
 Treat an environment as a tuple:
 
-\[
+$$
 E=(\text{GPU PCI ID},\text{SM},\text{driver},\text{OS/glibc},
 \text{Python},\text{Torch build},\text{CUDA libs},\text{engine commit},
 \text{kernel packages},\text{flags},\text{cache key}).
-\]
+$$
 
-A benchmark is reproducible only relative to \(E\), model/checkpoint hash, input distribution, and measurement method.
+A benchmark is reproducible only relative to $E$, model/checkpoint hash, input distribution, and measurement method.
 
 Your smoke tensor contract is deliberately small:
 
-- \(A:[M,K]\), \(B:[K,N]\), \(C=A B:[M,N]\);
+- $A:[M,K]$, $B:[K,N]$, $C=A B:[M,N]$;
 - compare CPU FP64 reference, CPU FP32, and GPU framework output;
 - exercise a shape not divisible by common tile sizes, such as `[37, 113] @ [113, 29]`;
 - synchronize before timing and test finite values plus a tolerance derived from dtype.
@@ -121,3 +121,23 @@ Run `flashinfer show-config`, `python -m torch.utils.collect_env`, and the engin
 ## Next
 
 Module 03 establishes shape algebra, the language used to verify every model and kernel boundary that follows.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 02 — Reproducible Stack and Toolchain
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/entrypoints/cli/collect_env.py:L20-L38](../../../../OSS/vllm/vllm/entrypoints/cli/collect_env.py#L20-L38) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/entrypoints/cli/collect_env.py#L20-L38).
+  **What to learn here:** Environment collection records the runtime assumptions behind a result. Connect each reported version and device field to the feature-selection code that consumes it.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Entrypoints / Cli](../../../oss-repo-guides/vllm/components/vllm-entrypoints-cli.md) — explains the 1 source file linked from this page as part of its full component ledger of 21 tracked files.

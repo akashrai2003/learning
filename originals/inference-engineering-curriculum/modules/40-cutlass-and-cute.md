@@ -22,13 +22,13 @@ You can:
 
 ## Mental model: layouts compose; policies specialize
 
-A CuTe layout maps a logical coordinate to a linear index. For a two-dimensional coordinate \((i,j)\),
+A CuTe layout maps a logical coordinate to a linear index. For a two-dimensional coordinate $(i,j)$,
 
-\[
+$$
 \mathcal{L}(i,j)=i\,d_0+j\,d_1.
-\]
+$$
 
-Row-major shape \((M,N)\) has stride \((N,1)\); column-major has \((1,M)\). Hierarchical modes can represent CTA, warp, instruction, or packed tiles. Composition and partitioning show which elements a thread group owns, whether access is contiguous, and whether a fragment matches its copy or MMA atom.
+Row-major shape $(M,N)$ has stride $(N,1)$; column-major has $(1,M)$. Hierarchical modes can represent CTA, warp, instruction, or packed tiles. Composition and partitioning show which elements a thread group owns, whether access is contiguous, and whether a fragment matches its copy or MMA atom.
 
 A CuTe `Tensor` combines an iterator or pointer with a layout. It does not magically transpose bytes. Two layouts can cover the same number of elements yet disagree about logical coordinates, packed nibbles, or NVFP4 scale blocks. Print and test small layouts before instantiating a large kernel.
 
@@ -41,7 +41,7 @@ device adapter
           → architecture-specific copy / MMA atoms
 ```
 
-For \(D=\alpha AB+\beta C\), the mainloop moves and accumulates \(K\)-tiles; the epilogue reorganizes fragments for coalesced output and may fuse bias, activation, conversion, or scale generation. A scheduler maps tiles to CTAs and may be static, split-K, or persistent. Every generated kernel has a concrete tile, stage count, alignment, shared footprint, and target.
+For $D=\alpha AB+\beta C$, the mainloop moves and accumulates $K$-tiles; the epilogue reorganizes fragments for coalesced output and may fuse bias, activation, conversion, or scale generation. A scheduler maps tiles to CTAs and may be static, split-K, or persistent. Every generated kernel has a concrete tile, stage count, alignment, shared footprint, and target.
 
 CuTe exists in C++ templates and NVIDIA’s Python DSL. The DSL lowers through MLIR and `ptxas`; C++ commonly produces AOT template instantiations. JIT adds cache and cold-start concerns; indiscriminate AOT creates enormous binaries.
 
@@ -61,7 +61,7 @@ Create `inference-lab/reference/cute_layout_oracle.py`. Model hierarchical shape
 
 ### 2. Optimized
 
-Create `inference-lab/kernels/cutlass/sm120_gemm.cu` using the smallest suitable CUTLASS 3.x builder path, and `inference-lab/kernels/cute/sm120_layout_gemm.py` for a CuTe DSL counterpart where supported. Start with BF16/FP32 accumulation before attempting NVFP4. Limit instantiations to a few real \(M,N,K\) regimes, fuse one epilogue, run `can_implement`, and inspect PTX/SASS.
+Create `inference-lab/kernels/cutlass/sm120_gemm.cu` using the smallest suitable CUTLASS 3.x builder path, and `inference-lab/kernels/cute/sm120_layout_gemm.py` for a CuTe DSL counterpart where supported. Start with BF16/FP32 accumulation before attempting NVFP4. Limit instantiations to a few real $M,N,K$ regimes, fuse one epilogue, run `can_implement`, and inspect PTX/SASS.
 
 ### 3. Integrated
 
@@ -95,14 +95,14 @@ Record CUTLASS/CuTe/CUDA commits, build target and flags, logical and physical l
 - Instantiating thousands of kernels and mistaking build time for required complexity.
 - Skipping `can_implement` and debugging the resulting launch failure.
 - Using an architecture atom with a generic or incompatible target.
-- Assuming a builder default is optimal for skinny decode \(M\).
+- Assuming a builder default is optimal for skinny decode $M$.
 - Comparing a fused CUTLASS epilogue with an unfused competitor.
 - Mixing CuTe DSL cold JIT with warm AOT timings.
 - Running or extrapolating an SM100/B200 kernel on SM120.
 
 ## Mastery gate
 
-Given logical \(A,B,C\) and scale tensors, write each CuTe shape/stride mapping and show one thread partition by hand. Assemble a restricted kernel, justify atom/tile/stage/epilogue choices, pass `can_implement`, prove parity on tails, and identify the emitted SM120 binary/instruction path. Explain one Triton–CUTLASS/CuTe trade-off using maintainability, coverage, compile cost, and measured performance.
+Given logical $A,B,C$ and scale tensors, write each CuTe shape/stride mapping and show one thread partition by hand. Assemble a restricted kernel, justify atom/tile/stage/epilogue choices, pass `can_implement`, prove parity on tails, and identify the emitted SM120 binary/instruction path. Explain one Triton–CUTLASS/CuTe trade-off using maintainability, coverage, compile cost, and measured performance.
 
 ## Canonical code areas and OSS bridge
 
@@ -123,3 +123,23 @@ Useful contributions include a CuTe layout golden test, missing `can_implement` 
 ## Next
 
 Module 41 packages a native kernel as a framework custom operator and follows `torch.compile` through dispatch, FakeTensor/meta behavior, graph guards, lowering, and caches.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 40 — CUTLASS and CuTe
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/csrc/cutlass_extensions/cute_utils.cuh:L1-L27](../../../../OSS/vllm/csrc/cutlass_extensions/cute_utils.cuh#L1-L27) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/csrc/cutlass_extensions/cute_utils.cuh#L1-L27).
+  **What to learn here:** This helper layer adapts CUTLASS/CUTE types and layouts to vLLM kernels. Follow a layout or tile type into the consuming kernel rather than treating the helper as a standalone implementation.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Csrc / Cutlass Extensions](../../../oss-repo-guides/vllm/components/csrc-cutlass-extensions.md) — explains the 1 source file linked from this page as part of its full component ledger of 13 tracked files.

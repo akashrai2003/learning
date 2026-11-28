@@ -1,0 +1,66 @@
+# Src Models Dense Architectures A G
+
+These architecture implementations build GGML graphs from GGUF metadata and model tensor names. Shared registry/loading supplies hyperparameters and weights; architecture code builds layers and output nodes; GGML executes the graph. Compare family members for tensor naming, attention/position logic, state, and output behavior.
+
+**Scope:** 37 tracked paths. **Pinned snapshot:** 786da85942d2.
+
+## How the files work together
+
+Treat these files as one module: start at a public declaration, entry point, or build target; follow calls/imports through paired implementations and helpers; use tests, fixtures, or consumers to see the behavior contract. Related routes: [Src Model Loading GGUF And Vocabulary](src-model-loading-gguf-and-vocabulary.md), [Src Model Graph Construction](src-model-graph-construction.md), [GGML Core Graph And Tensor](ggml-core-graph-and-tensor.md).
+
+For C/C++, read declarations beside definitions and trace ownership across create/use/free. For GPU code, follow type/shape dispatch before launch details. For UI, trace an event through state and the service boundary. File notes identify a symbol or likely role; they are navigation aids, not claims of complete line-by-line review.
+
+## Reading path
+
+1. Inspect build/configuration files to learn target membership, feature flags, and platform constraints.
+2. Read the interface and entry point, then follow one representative call/data path across paired source files.
+3. Read the narrowest test or fixture and map each assertion to the implementation branch it exercises.
+4. Read the remaining checklist by dependency order and note path/type/device or lifetime assumptions.
+
+## Tracked file checklist
+
+Every tracked path assigned to this module appears once. Check each file off as you read it.
+
+- [ ] [src/models/apertus.cpp:L1](../../../../OSS/llama.cpp/src/models/apertus.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/apertus.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/arcee.cpp:L1](../../../../OSS/llama.cpp/src/models/arcee.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/arcee.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/baichuan.cpp:L1](../../../../OSS/llama.cpp/src/models/baichuan.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/baichuan.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/beam.cpp:L109](../../../../OSS/llama.cpp/src/models/beam.cpp#L109) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/beam.cpp#L109) — Defines or implements beam_residual_add at L109.
+- [ ] [src/models/bitnet.cpp:L1](../../../../OSS/llama.cpp/src/models/bitnet.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/bitnet.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/bloom.cpp:L1](../../../../OSS/llama.cpp/src/models/bloom.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/bloom.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/chatglm.cpp:L1](../../../../OSS/llama.cpp/src/models/chatglm.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/chatglm.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/clef.cpp:L106](../../../../OSS/llama.cpp/src/models/clef.cpp#L106) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/clef.cpp#L106) — Defines or implements clef_spans at L106, question at L107.
+- [ ] [src/models/codeshell.cpp:L1](../../../../OSS/llama.cpp/src/models/codeshell.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/codeshell.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/cohere2.cpp:L1](../../../../OSS/llama.cpp/src/models/cohere2.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/cohere2.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/command-r.cpp:L47](../../../../OSS/llama.cpp/src/models/command-r.cpp#L47) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/command-r.cpp#L47) — Defines or implements llm_graph_context at L47.
+- [ ] [src/models/deci.cpp:L1](../../../../OSS/llama.cpp/src/models/deci.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/deci.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/dflash.cpp:L225](../../../../OSS/llama.cpp/src/models/dflash.cpp#L225) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/dflash.cpp#L225) — Defines or implements build_inp_target_features at L225.
+- [ ] [src/models/dflash2.cpp:L120](../../../../OSS/llama.cpp/src/models/dflash2.cpp#L120) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/dflash2.cpp#L120) — Defines or implements build_dflash2_selector at L120.
+- [ ] [src/models/domyn-edge.cpp:L76](../../../../OSS/llama.cpp/src/models/domyn-edge.cpp#L76) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/domyn-edge.cpp#L76) — Defines or implements llm_graph_context at L76.
+- [ ] [src/models/dots1.cpp:L75](../../../../OSS/llama.cpp/src/models/dots1.cpp#L75) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/dots1.cpp#L75) — Defines or implements llm_graph_context at L75.
+- [ ] [src/models/dots3note.cpp:L161](../../../../OSS/llama.cpp/src/models/dots3note.cpp#L161) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/dots3note.cpp#L161) — Defines or implements llm_graph_context at L161.
+- [ ] [src/models/dream.cpp:L53](../../../../OSS/llama.cpp/src/models/dream.cpp#L53) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/dream.cpp#L53) — Defines or implements llm_graph_context at L53.
+- [ ] [src/models/dspark.cpp:L1](../../../../OSS/llama.cpp/src/models/dspark.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/dspark.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/eagle3.cpp:L1](../../../../OSS/llama.cpp/src/models/eagle3.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/eagle3.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/ernie4-5.cpp:L77](../../../../OSS/llama.cpp/src/models/ernie4-5.cpp#L77) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/ernie4-5.cpp#L77) — Defines or implements llm_graph_context at L77.
+- [ ] [src/models/exaone.cpp:L47](../../../../OSS/llama.cpp/src/models/exaone.cpp#L47) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/exaone.cpp#L47) — Defines or implements llm_graph_context at L47.
+- [ ] [src/models/exaone4.cpp:L94](../../../../OSS/llama.cpp/src/models/exaone4.cpp#L94) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/exaone4.cpp#L94) — Defines or implements llm_graph_context at L94, constexpr at L111.
+- [ ] [src/models/falcon.cpp:L1](../../../../OSS/llama.cpp/src/models/falcon.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/falcon.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/flint.cpp:L88](../../../../OSS/llama.cpp/src/models/flint.cpp#L88) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/flint.cpp#L88) — Defines or implements llm_graph_context at L88.
+- [ ] [src/models/gemma.cpp:L1](../../../../OSS/llama.cpp/src/models/gemma.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gemma.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/gemma2.cpp:L1](../../../../OSS/llama.cpp/src/models/gemma2.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gemma2.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/gemma3.cpp:L99](../../../../OSS/llama.cpp/src/models/gemma3.cpp#L99) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gemma3.cpp#L99) — Defines or implements constexpr at L99.
+- [ ] [src/models/gemma3n.cpp:L88](../../../../OSS/llama.cpp/src/models/gemma3n.cpp#L88) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gemma3n.cpp#L88) — Defines or implements gemma3n_view_2d_slice at L88, i_altup_act at L99.
+- [ ] [src/models/gemma4-assistant.cpp:L85](../../../../OSS/llama.cpp/src/models/gemma4-assistant.cpp#L85) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gemma4-assistant.cpp#L85) — Defines or implements llm_graph_context at L85.
+- [ ] [src/models/gemma4.cpp:L155](../../../../OSS/llama.cpp/src/models/gemma4.cpp#L155) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gemma4.cpp#L155) — Defines or implements gemma4_view_2d_slice at L155, llm_graph_input_gemma4_prune at L160.
+- [ ] [src/models/glm-dsa.cpp:L195](../../../../OSS/llama.cpp/src/models/glm-dsa.cpp#L195) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/glm-dsa.cpp#L195) — Defines or implements llm_graph_context at L195.
+- [ ] [src/models/glm4.cpp:L1](../../../../OSS/llama.cpp/src/models/glm4.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/glm4.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/glm5-next.cpp:L231](../../../../OSS/llama.cpp/src/models/glm5-next.cpp#L231) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/glm5-next.cpp#L231) — Defines or implements llama_model_glm5_next at L231, llm_graph_input_kpool at L233.
+- [ ] [src/models/gpt2.cpp:L1](../../../../OSS/llama.cpp/src/models/gpt2.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gpt2.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/gptneox.cpp:L1](../../../../OSS/llama.cpp/src/models/gptneox.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/gptneox.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+- [ ] [src/models/granite.cpp:L1](../../../../OSS/llama.cpp/src/models/granite.cpp#L1) · [pinned upstream](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/models/granite.cpp#L1) — Implementation translation unit for the subsystem named by its path; trace its callers and tests.
+
+## Contribution practice
+
+Before changing this module, read the exact implementation and callers, preserve local conventions, and update the smallest relevant test. For numeric/backend work, state supported types, shapes, layouts, devices, and correctness evidence. For API/protocol changes, trace compatibility through examples, bindings, server/UI clients, and cleanup/error paths.
+
+[Back to the llama.cpp repo map](../README.md)

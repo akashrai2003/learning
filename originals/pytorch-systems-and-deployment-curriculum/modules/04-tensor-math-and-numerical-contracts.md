@@ -53,21 +53,21 @@ For linear `y=xW^T+b`, PyTorch `nn.Linear(in_features, out_features)` stores `we
 
 Softmax is
 
-\[
+$$
 p_i=\frac{e^{z_i}}{\sum_j e^{z_j}}.
-\]
+$$
 
 Computing `exp(z)` directly overflows. Subtracting the row maximum preserves the result:
 
-\[
+$$
 \operatorname{softmax}(z)_i=\frac{e^{z_i-m}}{\sum_j e^{z_j-m}},\quad m=\max_jz_j.
-\]
+$$
 
-For class target \(y\), negative log likelihood is \(-z_y+\log\sum_j e^{z_j}\), which is why `torch.nn.functional.cross_entropy` consumes unnormalized logits rather than manually softmaxed probabilities. A probability zero may be valid; `log(0)` is not. Use the framework’s stable fused primitive unless a reference implementation is being taught/tested.
+For class target $y$, negative log likelihood is $-z_y+\log\sum_j e^{z_j}$, which is why `torch.nn.functional.cross_entropy` consumes unnormalized logits rather than manually softmaxed probabilities. A probability zero may be valid; `log(0)` is not. Use the framework’s stable fused primitive unless a reference implementation is being taught/tested.
 
-Floating-point arithmetic rounds. A useful model is \(\mathrm{fl}(a\circ b)=(a\circ b)(1+\delta)\), \(|\delta|\le u\), where \(u\) depends on format and operation. Reduction order changes results, especially in fp16/bf16. An operand format, accumulation dtype, output dtype, and tolerances are therefore one contract. `torch.allclose` with arbitrary defaults is not one: use absolute tolerance near zero and relative tolerance elsewhere, check NaN/Inf explicitly, and make tolerance proportional to expected reduction depth.
+Floating-point arithmetic rounds. A useful model is $\mathrm{fl}(a\circ b)=(a\circ b)(1+\delta)$, $|\delta|\le u$, where $u$ depends on format and operation. Reduction order changes results, especially in fp16/bf16. An operand format, accumulation dtype, output dtype, and tolerances are therefore one contract. `torch.allclose` with arbitrary defaults is not one: use absolute tolerance near zero and relative tolerance elsewhere, check NaN/Inf explicitly, and make tolerance proportional to expected reduction depth.
 
-For comparison vectors \(a,b\), choose among max absolute error \(\max_i|a_i-b_i|\), relative error when the reference magnitude is material, cosine similarity for direction, and logit/KL or top-k agreement for model behavior. Do not use cosine similarity to excuse a one-hot classification error, or text equality to prove transformer parity.
+For comparison vectors $a,b$, choose among max absolute error $\max_i|a_i-b_i|$, relative error when the reference magnitude is material, cosine similarity for direction, and logit/KL or top-k agreement for model behavior. Do not use cosine similarity to excuse a one-hot classification error, or text equality to prove transformer parity.
 
 ## Implementation ladder in the proposed `torch-lab/`
 
@@ -106,3 +106,23 @@ Implement an attention-like operator from the written equations, then pass rando
 ## OSS bridge and next
 
 Numerical regression tests are a major form of PyTorch contribution: they document edge cases as well as prevent regressions. Keep the reference paths small, readable, and independent of the optimized path. Next, learn how tests and measurements make those contracts trustworthy in [Module 05](05-testing-debugging-and-benchmark-discipline.md).
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 04 — Tensor Math and Numerical Contracts
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/aten/src/ATen/native/LinearAlgebra.cpp:L1618-L1644](../../../../OSS/pytorch/aten/src/ATen/native/LinearAlgebra.cpp#L1618-L1644) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/aten/src/ATen/native/LinearAlgebra.cpp#L1618-L1644).
+  **What to learn here:** This is a native linear-algebra implementation path. Trace shape checks and dispatch decisions before the backend kernel so the tensor equations in the module acquire concrete preconditions.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 010: aten/src/ATen/native / direct files, ao_sparse](../../../oss-repo-guides/pytorch/components/010-aten-src-aten-native-direct-files-ao-sparse.md) — explains the 1 source file linked from this page as part of its full component ledger of 254 tracked files.

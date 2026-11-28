@@ -127,3 +127,36 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Handle group tails and account for metadata bytes.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 21 — Weight-Only INT8/INT4 and Packing](<../originals/inference-engineering-curriculum/modules/21-weight-only-int8-int4-and-packing.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/awq_triton.py:L283-L309](../../OSS/vllm/vllm/model_executor/layers/quantization/awq_triton.py#L283-L309) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/awq_triton.py#L283-L309).
+  AWQ runtime code consumes precomputed activation-aware scales and packed weights. Trace weight unpacking, activation scaling, and the selected matrix kernel.
+- **[Module 18 — Quantization Fundamentals](<../originals/inference-engineering-curriculum/modules/18-quantization-fundamentals.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-quants.c:L106-L132](../../OSS/llama.cpp/ggml/src/ggml-quants.c#L106-L132) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L106-L132).
+  Use the reference block quantizer to connect scale selection and integer packing to the format’s error and storage calculations.
+- **[Week 13: INT4 packing, group quantization and fused dequantization](<../originals/edge-inference-roadmap/weeks/week-13.md#local-source-walk>)** → [llama.cpp/ggml/src/ggml-quants.c:L106-L132](../../OSS/llama.cpp/ggml/src/ggml-quants.c#L106-L132) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-quants.c#L106-L132).
+  The Q4 path packs two low-bit values into bytes and stores a block scale. Trace packing and dequantization together; file size alone does not predict quality or speed.
+- **[Module 24 — Low-Bit Formats: NF4, Codebooks, and GGUF](<../originals/inference-engineering-curriculum/modules/24-low-bit-formats-nf4-codebooks-and-gguf.md#local-source-walk>)** → [llama.cpp/src/llama-model-loader.cpp:L1729-L1755](../../OSS/llama.cpp/src/llama-model-loader.cpp#L1729-L1755) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/llama-model-loader.cpp#L1729-L1755).
+  The model loader reads GGUF metadata and tensor records before architecture-specific graph construction. Trace one tensor name from file metadata to its in-memory tensor.
+- **[Module 28 — Quantized Kernel and System Integration](<../originals/inference-engineering-curriculum/modules/28-quantized-kernel-and-system-integration.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/base_config.py:L117-L143](../../OSS/vllm/vllm/model_executor/layers/quantization/base_config.py#L117-L143) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/base_config.py#L117-L143).
+  This boundary chooses a per-layer quantization method from model metadata and hardware capabilities. Trace fallback behavior instead of assuming a format name implies one kernel.
+- **[Module 05 — Performance Modeling and Roofline](<../originals/inference-engineering-curriculum/modules/05-performance-modeling-and-roofline.md#local-source-walk>)** → [vllm/vllm/benchmarks/throughput.py:L1021-L1047](../../OSS/vllm/vllm/benchmarks/throughput.py#L1021-L1047) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/benchmarks/throughput.py#L1021-L1047).
+  The benchmark harness separates workload construction, warm-up, timing, and reporting. Trace which request count and timing interval contribute to the reported throughput.
+- **[Module 19 — Calibration, Error Metrics, and Evaluation](<../originals/inference-engineering-curriculum/modules/19-calibration-error-metrics-and-evaluation.md#local-source-walk>)** → [vllm/vllm/model_executor/layers/quantization/base_config.py:L117-L143](../../OSS/vllm/vllm/model_executor/layers/quantization/base_config.py#L117-L143) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/base_config.py#L117-L143).
+  A quantization config translates checkpoint metadata into layer methods and capabilities. Follow config validation before any low-level kernel is chosen.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [llama.cpp](../oss-repo-guides/llama.cpp/README.md)
+- [GGML Quantization Reference And Types](../oss-repo-guides/llama.cpp/components/ggml-quantization-reference-and-types.md) — explains the 1 source file linked from this page as part of its full component ledger of 2 tracked files.
+- [Src Model Loading GGUF And Vocabulary](../oss-repo-guides/llama.cpp/components/src-model-loading-gguf-and-vocabulary.md) — explains the 1 source file linked from this page as part of its full component ledger of 6 tracked files.
+
+### [vLLM](../oss-repo-guides/vllm/README.md)
+- [Vllm / Benchmarks](../oss-repo-guides/vllm/components/vllm-benchmarks.md) — explains the 1 source file linked from this page as part of its full component ledger of 35 tracked files.
+- [Vllm / Model Executor / Layers / Quantization](../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-direct-files.md) — explains the 2 source files linked from this page as part of its full component ledger of 19 tracked files.

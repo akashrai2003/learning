@@ -117,3 +117,23 @@ Read the subsection matching the daily study prompt. The assignment is original 
 - A list of open issues and the next action for each.
 
 [Back to navigation](../02-week-index.md) · [Milestone rubric](../guides/milestones.md)
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Week 18: ExecuTorch export, graph lowering and delegation
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [executorch/exir/program/_program.py:L442-L468](../../../../OSS/executorch/exir/program/_program.py#L442-L468) · [pinned upstream `48afcd7b824e`](https://github.com/pytorch/executorch/blob/48afcd7b824eb6e1a8e82c5916699c9a0812fa28/exir/program/_program.py#L442-L468).
+  **What to learn here:** `to_executorch` lowers an exported graph into the program consumed by the mobile runtime. Trace graph transformations, serialization, and the runtime method entry point.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [ExecuTorch](../../../oss-repo-guides/executorch/README.md)
+- [Exir / Program](../../../oss-repo-guides/executorch/components/exir-program.md) — explains the 1 source file linked from this page as part of its full component ledger of 8 tracked files.

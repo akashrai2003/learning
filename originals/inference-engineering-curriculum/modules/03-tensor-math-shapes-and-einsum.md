@@ -22,15 +22,15 @@ You can:
 
 Use names consistently:
 
-- \(B\): batch or active sequences
-- \(S\): query/prompt sequence length
-- \(T\): flattened tokens, often \(B S\)
-- \(D\): model width
-- \(H\): query heads
-- \(H_{kv}\): key/value heads
-- \(D_h\): head width
-- \(F\): feed-forward width
-- \(V\): vocabulary
+- $B$: batch or active sequences
+- $S$: query/prompt sequence length
+- $T$: flattened tokens, often $B S$
+- $D$: model width
+- $H$: query heads
+- $H_{kv}$: key/value heads
+- $D_h$: head width
+- $F$: feed-forward width
+- $V$: vocabulary
 
 Shape is a logical index set. Stride says how moving one unit on an axis changes the storage address. A transpose usually changes metadata, not bytes; a later kernel may require contiguous storage and force a copy. Broadcasting is a logical expansion with a zero stride, but an operation can still write a fully materialized result.
 
@@ -38,33 +38,33 @@ Shape is a logical index set. Stride says how moving one unit on an axis changes
 
 For matrix multiplication,
 
-\[
+$$
 C_{mn}=\sum_k A_{mk}B_{kn},
 \qquad
 \texttt{einsum("mk,kn->mn", A, B)}.
-\]
+$$
 
 An index absent from the output is reduced. An output index must appear in an input. Repeated free indices align; an ellipsis represents broadcast batch axes.
 
 A token projection is:
 
-\[
+$$
 X:[B,S,D],\quad W:[D,F],\quad
 Y_{bsf}=\sum_d X_{bsd}W_{df},
-\]
+$$
 
-or `einsum("bsd,df->bsf", X, W)`. A GEMM implementation commonly views \(X\) as `[T,D]`, computes `[T,D] @ [D,F] → [T,F]`, then restores `[B,S,F]`.
+or `einsum("bsd,df->bsf", X, W)`. A GEMM implementation commonly views $X$ as `[T,D]`, computes `[T,D] @ [D,F] → [T,F]`, then restores `[B,S,F]`.
 
 Attention scores use:
 
-\[
+$$
 Q:[B,H,S_q,D_h],\ K:[B,H,S_k,D_h],
 \quad A_{bhqk}=\sum_d Q_{bhqd}K_{bhkd}.
-\]
+$$
 
 The result `[B,H,S_q,S_k]` is a dangerous quadratic intermediate. Later, an IO-aware kernel preserves the same mathematical contraction without storing all of it.
 
-Count dense GEMM work as approximately \(2MKN\) floating-point operations. Count data movement separately; a view has nearly zero payload bytes, while `.contiguous()` copies every element.
+Count dense GEMM work as approximately $2MKN$ floating-point operations. Count data movement separately; a view has nearly zero payload bytes, while `.contiguous()` copies every element.
 
 ## Implementation ladder
 
@@ -72,7 +72,7 @@ Count dense GEMM work as approximately \(2MKN\) floating-point operations. Count
 2. Implement each operation first with scalar loops on tiny NumPy arrays.
 3. Add an einsum version with named equations.
 4. Add a PyTorch `matmul`/`bmm` version that reflects likely production lowering.
-5. Compare all versions using random and hand-constructed tensors. Include \(B=1\), \(S_q=1\), non-square lengths, and \(H_{kv}\ne H\) placeholders.
+5. Compare all versions using random and hand-constructed tensors. Include $B=1$, $S_q=1$, non-square lengths, and $H_{kv}\ne H$ placeholders.
 6. In `benchmarks/layout_cost.py`, time a transpose alone, transpose plus elementwise operation, and transpose plus `.contiguous()`. Report strides and allocated bytes.
 7. Add `tests/test_tensor_contracts.py` with metamorphic checks: identity weights, permutation followed by inverse permutation, and loop/einsum agreement.
 
@@ -100,12 +100,12 @@ Do not accept a function whose docstring says only “input tensor.” Every bou
 
 Submit the checked tensor-contract library, tests, and a layout report. For at least six contractions, include equation, input/output shapes, FLOP estimate, logical broadcast axes, and whether the implementation allocates an intermediate.
 
-Create one intentionally wrong attention transpose that still runs when \(S=H\). Show why varied test dimensions catch it while symmetric “toy” shapes do not.
+Create one intentionally wrong attention transpose that still runs when $S=H$. Show why varied test dimensions catch it while symmetric “toy” shapes do not.
 
 ## Failure modes
 
 - Using `view` after transpose without establishing compatible strides.
-- Relying on \(B=1\) or equal dimensions, which hides axis swaps.
+- Relying on $B=1$ or equal dimensions, which hides axis swaps.
 - Confusing elementwise `*` with matrix `@`.
 - Expanding K/V heads by copying when a grouped mapping suffices.
 - Assuming broadcasting is always free or always materialized.
@@ -137,3 +137,23 @@ Trace one Llama decoder layer in Transformers and write a shape comment beside e
 ## Next
 
 Module 04 adds dtype and error contracts to these shape contracts, preparing you to reason about mixed precision and quantization.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 03 — Tensor Math, Shapes, and Einstein Notation
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/ggml/src/ggml.c:L3393-L3419](../../../../OSS/llama.cpp/ggml/src/ggml.c#L3393-L3419) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml.c#L3393-L3419).
+  **What to learn here:** GGML operations carry explicit tensor shapes, strides, and backend semantics. Use matrix multiplication to check the module’s shape equations against the graph API.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [GGML Core Graph And Tensor](../../../oss-repo-guides/llama.cpp/components/ggml-core-graph-and-tensor.md) — explains the 1 source file linked from this page as part of its full component ledger of 8 tracked files.

@@ -116,3 +116,23 @@ In LLaVA, locate the vision tower, projector, and image-token preparation before
 ## Next
 
 Module 16 replaces some or all growing attention history with recurrent state and extends the engine to SSM and hybrid cache lifecycles.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 15 — Multimodal Inference
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [sglang/python/sglang/srt/managers/io_struct.py:L216-L242](../../../../OSS/sglang/python/sglang/srt/managers/io_struct.py#L216-L242) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/managers/io_struct.py#L216-L242).
+  **What to learn here:** The request schema makes image, video, and audio payloads explicit before scheduling. Trace how modality fields and normalized batch shapes reach the model worker.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [SGLang](../../../oss-repo-guides/sglang/README.md)
+- [SRT managers](../../../oss-repo-guides/sglang/components/srt-managers.md) — explains the 1 source file linked from this page as part of its full component ledger of 70 tracked files.

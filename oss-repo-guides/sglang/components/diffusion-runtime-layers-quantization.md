@@ -1,0 +1,64 @@
+# Diffusion runtime: layers/quantization
+
+**Scope:** python/sglang/multimodal_gen/runtime/layers/quantization · **Tracked files:** 33 · **Revision:** 0d311f2508d8
+
+Launcher, loader, pipeline, stages and model components collaborate through runtime contracts. Follow a request from config/model selection through stages to output, including residency/offload and output materialization.
+
+## How the files collaborate
+
+The diffusion request selects a model/config, constructs components and stage executors, runs preprocessing/denoising/decoding stages, and materializes output. Follow component residency and device/stream transitions as well as stage contracts; check how cancellation, offload and model-specific pipelines alter the generic path.
+
+## File-by-file coverage
+
+Every tracked path assigned to this scope is listed exactly once. The cue is derived from Python docstrings/declarations, Rust or native declarations, documentation headings, configuration keys, file type, and path. It is a navigation aid—not a claim that this whole file has been read line by line.
+
+<details>
+<summary>Show all 33 tracked files and content cues</summary>
+
+| File | Kind | Content cue |
+|---|---|---|
+| [python/sglang/multimodal_gen/runtime/layers/quantization/__init__.py :L26-L50](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/__init__.py#L26-L50) | .py | defines: get_quantization_config |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/auto_round.py :L16-L40](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/auto_round.py#L16-L40) | .py | defines: AutoRoundConfig |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/bitsandbytes.py :L30-L54](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/bitsandbytes.py#L30-L54) | .py | defines: BitsAndBytesConfig, BitsAndBytesLinearMethod, apply_bnb_4bit, is_bitsandbytes_4bit_state_name, split_bitsandbytes_4bit_state, build_bitsandbytes_4bit_quant_states, attach_bitsandby… |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/comfy_fp8.py :L31-L55](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/comfy_fp8.py#L31-L55) | .py | doc: Comfy per-layer FP8 checkpoint support. defines: ComfyFullPrecisionFp8LinearMethod, ComfyFp8Config |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/comfy_int8.py :L29-L53](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/comfy_int8.py#L29-L53) | .py | doc: INT8 embedding lookup shared by serialized Comfy quantization formats. defines: is_comfy_int8_embedding, ComfyInt8EmbeddingMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/comfy_nvfp4.py :L41-L65](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/comfy_nvfp4.py#L41-L65) | .py | doc: Native execution of serialized Comfy NVFP4 checkpoints. defines: _register_parameter, ComfyFullPrecisionNvfp4LinearMethod, ComfyNvfp4LinearMethod, ComfyNvfp4Config |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/configs/base_config.py :L18-L42](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/configs/base_config.py#L18-L42) | .py | defines: QuantizeMethodBase, method_has_implemented_embedding, QuantizationConfig |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/configs/convrot_int8_config.py :L55-L79](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/configs/convrot_int8_config.py#L55-L79) | .py | doc: Config for convrot_int8: online or serialized ConvRot INT8 on the JIT ops or comfy_kitchen. defines: _jit_available, _log_jit_fallback, _comfy_kitchen_available, ConvRotInt8Config |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/configs/kitchen_w4a4_config.py :L31-L55](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/configs/kitchen_w4a4_config.py#L31-L55) | .py | doc: Config for serialized Comfy Kitchen ConvRot W4A4 weights. defines: KitchenW4A4Config |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/configs/kitchen_w4a8_config.py :L31-L55](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/configs/kitchen_w4a8_config.py#L31-L55) | .py | doc: Config for serialized Comfy Kitchen W4A8 ConvRot weights. defines: KitchenW4A8Config |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/configs/nunchaku_config.py :L19-L43](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/configs/nunchaku_config.py#L19-L43) | .py | defines: is_nunchaku_available, NunchakuConfig, _patch_native_svdq_linear, _patch_sglang_svdq_linear, _patch_sglang_svdq_wcscales, _patch_nunchaku_scales |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/configs/quanto_int8_config.py :L35-L59](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/configs/quanto_int8_config.py#L35-L59) | .py | doc: Weight-only INT8 configuration and Optimum Quanto checkpoint admission. defines: QuantoInt8Config, inspect_quanto_int8_checkpoint |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/convrot_int8_comfy_kitchen.py :L48-L72](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/convrot_int8_comfy_kitchen.py#L48-L72) | .py | doc: convrot_int8's comfy_kitchen backend: INT8 linear on comfy_kitchen's fused ConvRot kernel. defines: _row_split, comfy_kitchen_available, _load_comfy_kitchen, ConvRotInt8ComfyKitchenLin… |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/convrot_int8_jit.py :L81-L105](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/convrot_int8_jit.py#L81-L105) | .py | doc: convrot_int8's JIT backend: INT8 W8A8 linear on the fused ConvRot ops. defines: _unsupported_capability_reason, jit_convrot_unavailable_reason, jit_convrot_available, _load_jit_kernel,… |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/flux3_prims_ts.py :L53-L77](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/flux3_prims_ts.py#L53-L77) | .py | doc: FLUX.3 PrimsTS specializations of rowwise-FP8 and ModelOpt NVFP4. defines: Flux3PrimsTsRole, flux3_prims_ts_available, flux3_prims_ts_supports_lora, _use_separate_qkv_output, _pack_qkv… |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/fp8.py :L92-L116](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/fp8.py#L92-L116) | .py | defines: _apply_gfx1250_triton_fp8, validate_fp8_block_device, _quantize_block_fp8_activation, Fp8Config, Fp8LinearMethod, BlockActivationFp8LinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/gguf.py :L35-L59](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/gguf.py#L35-L59) | .py | doc: Diffusion Linear adapter for SRT's GGUF kernels. defines: GGUFConfig, GGUFLinearMethod, GGUFEmbeddingMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/kitchen_w4a4.py :L20-L44](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/kitchen_w4a4.py#L20-L44) | .py | doc: Serialized ConvRot W4A4 linear backed by Comfy Kitchen. defines: KitchenW4A4LinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/kitchen_w4a8.py :L18-L42](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/kitchen_w4a8.py#L18-L42) | .py | doc: Serialized grouped W4A8 linear backed by Comfy Kitchen. defines: _register_weight, KitchenW4A8LinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/modelopt_fp8.py :L46-L70](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/modelopt_fp8.py#L46-L70) | .py | doc: ModelOpt FP8 quantization support for diffusion models. defines: ModelOptFp8Config, ModelOptFp8LinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/modelopt_fp8_step_precision.py :L86-L110](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/modelopt_fp8_step_precision.py#L86-L110) | .py | doc: Step-based mixed activation precision for ModelOpt FP8 DiT linears. defines: StepPolicy, StepMixedPrecisionController, read_checkpoint_step_policy, _parse_step_policy, _parse_step_rang… |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/modelopt_quant.py :L59-L83](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/modelopt_quant.py#L59-L83) | .py | defines: _get_fp4_quantize_op, _get_fp4_gemm_op, _prepare_nvfp4_weight_bytes, _swizzled_nvfp4_scales_to_linear, _prepare_nvfp4_swiglu_fusion_weights, _linear_nvfp4_scales_to_tma, _rebase_pa… |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/modelslim.py :L33-L57](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/modelslim.py#L33-L57) | .py | defines: ModelSlimConfig, ModelSlimLinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/modelslim_mxfp4_scheme.py :L38-L62](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/modelslim_mxfp4_scheme.py#L38-L62) | .py | doc: ModelSlim MXFP4 scheme for pre-quantized weight inference on NPU. defines: ModelSlimMXFP4Scheme |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/modelslim_mxfp8_scheme.py :L27-L51](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/modelslim_mxfp8_scheme.py#L27-L51) | .py | doc: ModelSlim MXFP8 scheme for pre-quantized weight inference on NPU. defines: ModelSlimMXFP8Scheme |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/mxfp4.py :L74-L98](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/mxfp4.py#L74-L98) | .py | defines: Mxfp4Config, Mxfp4LinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/mxfp4_npu.py :L44-L68](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/mxfp4_npu.py#L44-L68) | .py | doc: Online MXFP4 quantization for Diffusion models on NPU. defines: NPUMXFP4Config, NPUMXFP4DiffusionLinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/mxfp8.py :L27-L51](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/mxfp8.py#L27-L51) | .py | doc: MXFP8 diffusion adapter backed by SRT's dense linear kernels. defines: MXFP8Config, ComfyMXFP8LinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/mxfp8_online.py :L28-L52](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/mxfp8_online.py#L28-L52) | .py | doc: Online MXFP8 for diffusion linears: ``--quantization mxfp8`` on a bf16 checkpoint. defines: mxfp8_scaled_mm, MXFP8OnlineLinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/nunchaku_linear.py :L24-L48](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/nunchaku_linear.py#L24-L48) | .py | defines: NunchakuSVDQLinearMethod, NunchakuAWQLinearMethod |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/quanto_int8.py :L19-L43](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/quanto_int8.py#L19-L43) | .py | doc: Weight-only INT8 operations for per-channel and groupwise checkpoints. defines: QuantoInt8LinearMethod, normalize_quanto_int8_weights |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/rowwise_fp8.py :L29-L53](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/rowwise_fp8.py#L29-L53) | .py | doc: Rowwise W8A8 FP8 quantization for diffusion linear layers. defines: RowwiseFp8Error, RowwiseFp8Config, build_rowwise_fp8_config_from_metadata, _validate_fp8_tensors |
+| [python/sglang/multimodal_gen/runtime/layers/quantization/weight_only_fp8.py :L27-L51](../../../../OSS/sglang/python/sglang/multimodal_gen/runtime/layers/quantization/weight_only_fp8.py#L27-L51) | .py | defines: _can_apply_fused_w8a8_fp8_linear, dequantize_rowwise_fp8_weight, _apply_srt_w8a8_fp8_linear, _is_cutlass_fp8_supported, _apply_weight_only_fp8_linear, WeightOnlyFP8Linear, WeightOn… |
+
+</details>
+
+## Study steps
+
+1. Read the component entrypoint, public data contract, and nearest unit/integration test completely.
+2. Follow imports and call sites to identify who owns state, who mutates it, and which layer owns errors and cleanup.
+3. Read build/config/generated files to find the actual source of truth and supported backend matrix.
+4. Trace at least one regression/accuracy/parity test into the implementation; for hardware paths, record device, dtype, shape, and synchronization assumptions.
+5. Change one invariant at a time and preserve behavior on adjacent modes/backends.
+
+[Return to the SGLang repository map](../README.md).

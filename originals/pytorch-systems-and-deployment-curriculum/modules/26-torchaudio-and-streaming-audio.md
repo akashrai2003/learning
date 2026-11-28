@@ -35,15 +35,15 @@ above tells you what to learn and build first.
 
 ## Mental model and theory
 
-A waveform is commonly `(C,T)` or batched `(B,C,T)`, at sampling rate \(f_s\). A frame of \(N\) samples with hop \(H\) creates a time-frequency representation with frame rate \(f_s/H\). The STFT is
+A waveform is commonly `(C,T)` or batched `(B,C,T)`, at sampling rate $f_s$. A frame of $N$ samples with hop $H$ creates a time-frequency representation with frame rate $f_s/H$. The STFT is
 
-\[
+$$
 X[m,k]=\sum_{n=0}^{N-1}x[n+mH]w[n]e^{-j2\pi kn/N}.
-\]
+$$
 
-Mel features apply a nonnegative filterbank to \(|X|^2\), then often log compression. Window, center padding, hop, FFT size, mel scale, dB/log floor, channel mixing, and input sample rate all form the model contract. “16 kHz mono” is insufficient when a deployment uses a distinct resampler or frame boundary convention.
+Mel features apply a nonnegative filterbank to $|X|^2$, then often log compression. Window, center padding, hop, FFT size, mel scale, dB/log floor, channel mixing, and input sample rate all form the model contract. “16 kHz mono” is insufficient when a deployment uses a distinct resampler or frame boundary convention.
 
-Streaming introduces a left context/state plus new chunk. If a model needs \(L\) samples of lookahead, chunk duration is \(C/f_s\), and compute duration is \(t_c\), a rough first-output latency is capture/buffer delay plus \(L/f_s+t_c\). Real-time factor is processing seconds divided by audio seconds; it must stay below one in sustained operation. Chunking an offline convolution/attention model without preserving receptive-field state creates boundary artifacts. RNN-T/Emformer-like systems have explicit cache/state contracts; test chunk concatenation against an offline oracle where the architecture permits it.
+Streaming introduces a left context/state plus new chunk. If a model needs $L$ samples of lookahead, chunk duration is $C/f_s$, and compute duration is $t_c$, a rough first-output latency is capture/buffer delay plus $L/f_s+t_c$. Real-time factor is processing seconds divided by audio seconds; it must stay below one in sustained operation. Chunking an offline convolution/attention model without preserving receptive-field state creates boundary artifacts. RNN-T/Emformer-like systems have explicit cache/state contracts; test chunk concatenation against an offline oracle where the architecture permits it.
 
 Use TorchCodec as the forward-looking decode/encode boundary and keep tensors entering the feature extractor canonical. If you study historical `torchaudio.io.StreamReader`, label it deprecated in your notes rather than building production dependence on it. TorchAudio’s functional transforms, datasets, and certain model/decoder components remain useful, but check version-specific availability before selecting a lab.
 
@@ -88,3 +88,23 @@ Read `src/torchaudio/functional/`, `src/torchaudio/models/`, `src/torchaudio/mod
 ## Next
 
 Module 27 composes vision, audio, and text into an explicit multimodal token and preprocessing contract.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 26 — TorchAudio, TorchCodec, and Streaming Audio
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/nn/modules/rnn.py:L44-L70](../../../../OSS/pytorch/torch/nn/modules/rnn.py#L44-L70) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/rnn.py#L44-L70).
+  **What to learn here:** The recurrent module stores hidden-state and sequence-layout behavior. Use it to reason about state carried across chunks in streaming audio models.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 085: torch / masked, monitor, mps, mtia, more](../../../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.

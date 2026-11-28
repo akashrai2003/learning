@@ -1,0 +1,39 @@
+# Tests / Models / Hy V4
+
+**Repository:** vLLM · **Pinned revision:** [`d9c167204953cfa654e512b96453524f756e64e6`](https://github.com/vllm-project/vllm/tree/d9c167204953cfa654e512b96453524f756e64e6) · **Tracked files:** 9
+
+## Component responsibility
+
+This guide groups the tracked files owned by `tests/models/hy_v4` (or this directory’s direct files) into one study unit. Read the files as a connected subsystem: locate the public or local entry point, identify the state it creates and mutates, follow calls into adjacent components, and finish at the tests/build/configuration that enforce its contract. The repository-wide process and request path is in the [vLLM traversal README](../README.md).
+
+## File-by-file map
+
+Each row links to a real source line when the file has a discoverable declaration; the name/docstring note helps you choose what to read first. For every implementation file, continue beyond the first symbol to its callers, helpers, error path, and nearest test.
+
+| Tracked file | Entry symbols / file role |
+|---|---|
+| [`tests/models/hy_v4/test_dfly_config.py#L25`](../../../../OSS/vllm/tests/models/hy_v4/test_dfly_config.py#L25) | Regression/integration test surface: _spec, _set_platform, test_hyv4_dfly_speculator_matches_platform, test_hyv4_dfly_rocm_accepts_vl_and_text_only_targets, test_hyv4_dfly_requires_single_pipeline_stage. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `_spec` (L25), `_set_platform` (L52), `test_hyv4_dfly_speculator_matches_platform` (L58), `test_hyv4_dfly_rocm_accepts_vl_and_text_only_targets` (L73), `test_hyv4_dfly_requires_single_pipeline_stage` (L81), `test_hyv4_dfly_rocm_requires_gfx950` (L90), `test_hyv4_dfly_gfx950_gate_is_rocm_only` (L97), `test_hyv4_dfly_rocm_kv_cache_dtypes` (L103). |
+| [`tests/models/hy_v4/test_flash_decode_bench_config.py#L15`](../../../../OSS/vllm/tests/models/hy_v4/test_flash_decode_bench_config.py#L15) | Regression/integration test surface: test_dfly_speculator_config_allows_standard_and_synthetic, test_dfly_speculator_config_rejects_unknown_rejection_method, test_dfly_speculator_kv_connector_guard, _stop_init. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `test_dfly_speculator_config_allows_standard_and_synthetic` (L15), `test_dfly_speculator_config_rejects_unknown_rejection_method` (L23), `test_dfly_speculator_kv_connector_guard` (L43), `_stop_init` (L53). |
+| [`tests/models/hy_v4/test_flash_dp_config.py#L12`](../../../../OSS/vllm/tests/models/hy_v4/test_flash_dp_config.py#L12) | Regression/integration test surface: _make_parallel, test_flash_dp_allows_supported_all2all_backends, test_flash_dp_rejects_unsupported_all2all_backends. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `_make_parallel` (L12), `test_flash_dp_allows_supported_all2all_backends` (L32), `test_flash_dp_rejects_unsupported_all2all_backends` (L38). |
+| [`tests/models/hy_v4/test_flash_swa_kv_cache_dtype.py#L21`](../../../../OSS/vllm/tests/models/hy_v4/test_flash_swa_kv_cache_dtype.py#L21) | Regression/integration test surface: _flash_swa_layer, test_flash_swa_layer_serves_fp8_ds_mla, test_flash_swa_layer_rejects_nvfp4_ds_mla. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `_flash_swa_layer` (L21), `test_flash_swa_layer_serves_fp8_ds_mla` (L47), `test_flash_swa_layer_rejects_nvfp4_ds_mla` (L79). |
+| [`tests/models/hy_v4/test_hy_v4_mrope.py#L29`](../../../../OSS/vllm/tests/models/hy_v4/test_hy_v4_mrope.py#L29) | Regression/integration test surface: _rotary_emb, _positions, _native_mrope, _rope_reference, test_apply_mrope_matches_native_mrope. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `_rotary_emb` (L29), `_positions` (L45), `_native_mrope` (L50), `_rope_reference` (L57), `test_apply_mrope_matches_native_mrope` (L69), `test_token_rope_passes_text_positions_through` (L92), `test_token_rope_rejects_stale_rows` (L109), `test_rope_into_matches_reference` (L125). |
+| [`tests/models/hy_v4/test_rocm_aiter_mla_sparse.py#L45`](../../../../OSS/vllm/tests/models/hy_v4/test_rocm_aiter_mla_sparse.py#L45) | Regression/integration test surface: hyv4_vllm_config, _impl, _decode_metadata, _assert_front_packed, _stable_pack_reference. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `hyv4_vllm_config` (L45), `_impl` (L71), `_decode_metadata` (L97), `_assert_front_packed` (L125), `_stable_pack_reference` (L131), `test_pack_live_indices_is_stable_compaction` (L140), `test_packed_impl_rebuilds_indptr_from_live_counts` (L159), `test_registered_text_model_uses_amd_attention` (L190). |
+| [`tests/models/hy_v4/test_sequence_parallel.py#L15`](../../../../OSS/vllm/tests/models/hy_v4/test_sequence_parallel.py#L15) | Regression/integration test surface: _keep_ihc_rows_replicated, _check_ihc_rows, begin_step, check_rows, test_ihc_shards_rows_and_preserves_generation. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `_keep_ihc_rows_replicated` (L15), `_check_ihc_rows` (L19), `begin_step` (L31), `check_rows` (L36), `test_ihc_shards_rows_and_preserves_generation` (L70). |
+| [`tests/models/hy_v4/test_shardq_sinks.py#L40`](../../../../OSS/vllm/tests/models/hy_v4/test_shardq_sinks.py#L40) | Regression/integration test surface: _rocm_sink_check, reference, check, _check_sinks, test_local_and_shardq_sinks_follow_checkpoint_reload. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `_rocm_sink_check` (L40), `reference` (L97), `check` (L108), `_check_sinks` (L135), `test_local_and_shardq_sinks_follow_checkpoint_reload` (L235). |
+| [`tests/models/hy_v4/test_triton_ihc.py#L29`](../../../../OSS/vllm/tests/models/hy_v4/test_triton_ihc.py#L29) | Regression/integration test surface: _reset_random_seed, _pre_reference, _rms_norm_reference, _post_pre_rms_norm_reference, _make_fused_inputs. Read each assertion with the fixture and the production behavior it protects. **Symbols:** `_reset_random_seed` (L29), `_pre_reference` (L33), `_rms_norm_reference` (L46), `_post_pre_rms_norm_reference` (L53), `_make_fused_inputs` (L73), `test_rocm_triton_ihc_pre_matches_eager` (L104), `test_rocm_triton_ihc_post_matches_eager` (L123), `test_rocm_triton_ihc_post_pre_rms_norm_matches_eager` (L139). |
+
+## Read the component as a system
+
+1. Start from the file that accepts the component’s input: route/CLI, engine request, model/config loader, operator wrapper, or build target. Write down the exact input type and which validation belongs here.
+2. Follow the main implementation symbol into the next owner. Record state before and after, allocations/ownership, synchronization, errors, and observable output.
+3. Pair each behavior with the closest test. For CUDA/native code, also trace Python/custom-op registration, CMake source selection, architecture guards, and fallback behavior.
+4. Return to the [repository traversal](../README.md) to connect this local module to the full request lifecycle. Read repository `AGENTS.md` before changing a domain; this guide performs no build or tests.
+
+## Questions to answer while reading
+
+- Which invariant does this component own, and which neighboring layer assumes it?
+- What happens for unsupported dtype/shape/device, missing dependency, cancellation, and partial failure?
+- Which values are borrowed, copied, persisted, sent over IPC, or freed here?
+- Which test fails if its public or cross-process contract changes?
+
+**Coverage ledger:** 9 tracked paths at `d9c167204953cfa654e512b96453524f756e64e6` are assigned to this page. A file is understood only after you have read its full implementation or identified its generated/binary/vendor provenance and followed its producer/consumer.

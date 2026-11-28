@@ -26,31 +26,31 @@ Text crosses a tokenizer pipeline:
 
 Decoding maps IDs back through token pieces and a decoder; it is not always a simple dictionary join. Byte fallback, leading-space markers, normalization, and invalid byte sequences matter.
 
-The embedding table \(E:[V,D]\) maps discrete IDs into the residual space. The LM head maps the final residual back to \(V\) logits. In a weight-tied model, the same parameters serve both directions, but gather and matrix multiplication are different operations.
+The embedding table $E:[V,D]$ maps discrete IDs into the residual space. The LM head maps the final residual back to $V$ logits. In a weight-tied model, the same parameters serve both directions, but gather and matrix multiplication are different operations.
 
 ## Theory, algorithms, and shapes
 
 Byte-pair encoding starts from smaller symbols and greedily applies learned merges. Unigram tokenization instead selects a segmentation under a learned token probability model. SentencePiece can train directly on raw text and uses an explicit whitespace representation, avoiding a language-specific word splitter.
 
-For IDs \(I:[B,S]\) and table \(E:[V,D]\):
+For IDs $I:[B,S]$ and table $E:[V,D]$:
 
-\[
+$$
 X_{bsd}=E_{I_{bs},d}.
-\]
+$$
 
-After the decoder, last-position hidden states \(h:[B,D]\) produce:
+After the decoder, last-position hidden states $h:[B,D]$ produce:
 
-\[
+$$
 z=hW^\top+b,\quad W:[V,D],\quad z:[B,V].
-\]
+$$
 
 Logits are not probabilities. Stable softmax subtracts each row maximum:
 
-\[
+$$
 p_i=\frac{\exp(z_i-m)}{\sum_j\exp(z_j-m)},\qquad m=\max_j z_j.
-\]
+$$
 
-Temperature uses \(z/T\), with \(T>0\). Top-k filtering sets all but the largest \(k\) eligible logits to \(-\infty\) before normalization. Greedy decoding uses `argmax` and does not require materializing softmax.
+Temperature uses $z/T$, with $T>0$. Top-k filtering sets all but the largest $k$ eligible logits to $-\infty$ before normalization. Greedy decoding uses `argmax` and does not require materializing softmax.
 
 Tokenizer throughput is often measured in input bytes/s, while model work is tokens/s. The ratio tokens/byte changes with language, code, Unicode, and normalization, so text distributions must accompany throughput claims.
 
@@ -126,3 +126,23 @@ Export one production tokenizer artifact and hash every constituent file. Compar
 ## Next
 
 Module 08 makes the decoder’s residual path numerically exact by implementing normalization placement, epsilon policy, and fused residual semantics.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 07 — Tokenization, Embeddings, and Logits
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/src/llama-vocab.cpp:L4647-L4673](../../../../OSS/llama.cpp/src/llama-vocab.cpp#L4647-L4673) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/src/llama-vocab.cpp#L4647-L4673).
+  **What to learn here:** Tokenization is an explicit model artifact contract. Trace normalization, token lookup, special-token handling, and the reverse detokenization path.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [Src Model Loading GGUF And Vocabulary](../../../oss-repo-guides/llama.cpp/components/src-model-loading-gguf-and-vocabulary.md) — explains the 1 source file linked from this page as part of its full component ledger of 6 tracked files.

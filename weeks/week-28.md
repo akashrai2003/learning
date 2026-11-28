@@ -127,3 +127,30 @@ No required reading, coding, career tasks or catch-up. If you move the long sess
 **Week gate:** Declare input constraints and verify outputs in a second runtime.
 
 [Weekly index](../WEEK_INDEX.md) · [Progress](../PROGRESS.md) · [Pacing rules](../STUDY_SYSTEM.md)
+
+<!-- OSS_WEEK_SOURCE_WALK:v1 -->
+## Direct code entry points
+
+Use these line-linked source slices with the original readings above. Each theory link opens the matching local source-walk section; the code link opens the repository file directly.
+- **[Module 51 — `torch.export` and Program Capture](<../originals/pytorch-systems-and-deployment-curriculum/modules/51-torch-export-and-program-capture.md#local-source-walk>)** → [pytorch/torch/export/__init__.py:L55-L81](../../OSS/pytorch/torch/export/__init__.py#L55-L81) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/export/__init__.py#L55-L81).
+  `torch.export.export` captures a graph under explicit shape and control-flow constraints. Compare guards and graph signatures with the program-capture contract in the module.
+- **[Module 35 — `torch.library` and Python Custom Operators](<../originals/pytorch-systems-and-deployment-curriculum/modules/35-torch-library-and-python-custom-ops.md#local-source-walk>)** → [pytorch/torch/_library/custom_ops.py:L37-L63](../../OSS/pytorch/torch/_library/custom_ops.py#L37-L63) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_library/custom_ops.py#L37-L63).
+  The Python custom-op decorator registers a callable with dispatcher-visible schema and fake/meta behavior. Follow registration, implementation, and fake-tensor handling as one contract.
+- **[Module 52 — ONNX Export and ONNX IR](<../originals/pytorch-systems-and-deployment-curriculum/modules/52-onnx-export-and-onnx-ir.md#local-source-walk>)** → [pytorch/torch/onnx/_internal/exporter/_core.py:L1339-L1365](../../OSS/pytorch/torch/onnx/_internal/exporter/_core.py#L1339-L1365) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/onnx/_internal/exporter/_core.py#L1339-L1365).
+  The ONNX exporter translates a captured/exported graph into ONNX IR. Trace decomposition and translation so an unsupported operator can be localized to the right stage.
+- **[Module 53 — ONNX Runtime and Execution Providers](<../originals/pytorch-systems-and-deployment-curriculum/modules/53-onnx-runtime-and-execution-providers.md#local-source-walk>)** → [pytorch/torch/onnx/_internal/exporter/_onnx_program.py:L200-L226](../../OSS/pytorch/torch/onnx/_internal/exporter/_onnx_program.py#L200-L226) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/onnx/_internal/exporter/_onnx_program.py#L200-L226).
+  `ONNXProgram` packages the exported graph and model metadata for validation and execution. Use this PyTorch-side boundary to separate exporter errors from runtime execution-provider errors.
+- **[Module 56 — AOTInductor Packaging and Native Deployment](<../originals/pytorch-systems-and-deployment-curriculum/modules/56-aotinductor-packaging-and-native-deployment.md#local-source-walk>)** → [pytorch/torch/_inductor/package/package.py:L17-L43](../../OSS/pytorch/torch/_inductor/package/package.py#L17-L43) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/_inductor/package/package.py#L17-L43).
+  AOTInductor packaging serializes a compiled model and its runtime-facing metadata. Follow package creation and loading to understand what must ship with a native deployment.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+This weekly plan routes both its direct code entries and the source walks of its assigned original readings. Open the component page for the complete related-file explanation, then return to the line-linked reading or code entry above.
+[Return to the weekly code entries](#direct-code-entry-points).
+
+### [PyTorch](../oss-repo-guides/pytorch/README.md)
+- [Component 080: torch / _export, _functorch, _higher_order_ops, _lazy, more](../oss-repo-guides/pytorch/components/080-torch-export-functorch-higher-order-ops-lazy-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 290 tracked files.
+- [Component 084: torch / distributions, export, fft, foreach, more](../oss-repo-guides/pytorch/components/084-torch-distributions-export-fft-foreach-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 296 tracked files.
+- [Component 086: torch / onnx, optim, package, profiler, more](../oss-repo-guides/pytorch/components/086-torch-onnx-optim-package-profiler-more.md) — explains the 2 source files linked from this page as part of its full component ledger of 200 tracked files.
+- [Component 090: torch/_inductor / heuristics, kernel, lookup_table, package, more](../oss-repo-guides/pytorch/components/090-torch-inductor-heuristics-kernel-lookup-table-package-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 157 tracked files.

@@ -16,8 +16,19 @@ for entry in manifest['files']:
     path = ROOT / entry['archived_path']
     if not path.is_file():
         errors.append(f'Missing original: {path}')
+    elif 'working_prefix' in entry:
+        annotation = entry['working_prefix']
+        text = path.read_text(errors='replace')
+        marker = annotation['marker']
+        if text.count(marker) != 1:
+            errors.append(f'Expected one appended section marker in {path}')
+        else:
+            prefix = (text.split(marker, 1)[0].rstrip() + '\n').encode()
+            if (len(prefix) != annotation['bytes'] or
+                    hashlib.sha256(prefix).hexdigest() != annotation['sha256']):
+                errors.append(f'Pre-annotation text changed: {path}')
     elif path.stat().st_size != entry['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest() != entry['sha256']:
-        errors.append(f'Original content changed: {path}')
+        errors.append(f'Archived content changed: {path}')
 original_dirs = {entry['archived_path'].split('/')[1] for entry in manifest['files']}
 actual = {p.relative_to(ROOT).as_posix() for name in original_dirs for p in (ROOT / 'originals' / name).rglob('*') if p.is_file()}
 if actual != expected:
@@ -71,7 +82,60 @@ for prefix, count in [('P',62),('I',48),('E',24),('C',16)]:
         if len(re.findall(r'^\| '+code+r' \|', coverage, re.M)) != 1:
             errors.append(f'Coverage must contain exactly one row for {code}')
 
-# Validate new Markdown references. Original documents are immutable inputs.
+# Validate the appended local OSS source walks and their jumps back to theory.
+oss_root = (ROOT.parent / 'OSS').resolve()
+source_link_count = 0
+theory_link_count = 0
+line_link = re.compile(r'\[[^\]]+:L(\d+)-L(\d+)\]\(([^)#]+)#L(\d+)-L(\d+)\)')
+source_line_cache = {}
+walk_specs = [
+    ('PyTorch modules', [ROOT / 'originals/pytorch-systems-and-deployment-curriculum/modules'], 62, '<!-- OSS_SOURCE_WALK:v1 -->'),
+    ('Inference modules', [ROOT / 'originals/inference-engineering-curriculum/modules'], 48, '<!-- OSS_SOURCE_WALK:v1 -->'),
+    ('Edge weeks', [ROOT / 'originals/edge-inference-roadmap/weeks'], 24, '<!-- OSS_SOURCE_WALK:v1 -->'),
+    ('Project briefs', [ROOT / 'originals/pytorch-systems-and-deployment-curriculum/projects', ROOT / 'originals/inference-engineering-curriculum/projects'], 12, '<!-- OSS_SOURCE_WALK:v1 -->'),
+    ('Combined weeks', [ROOT / 'weeks'], 39, '<!-- OSS_WEEK_SOURCE_WALK:v1 -->'),
+]
+for label, folders, expected_count, marker in walk_specs:
+    docs = [p for folder in folders for p in folder.glob('*.md') if marker in p.read_text(errors='replace')]
+    if len(docs) != expected_count:
+        errors.append(f'{label}: expected {expected_count} source-walk documents, found {len(docs)}')
+    for p in docs:
+        section = p.read_text(errors='replace').split(marker, 1)[1]
+        if not line_link.search(section):
+            errors.append(f'{label}: no direct OSS file/line link in {p.relative_to(ROOT)}')
+
+for p in ROOT.rglob('*.md'):
+    text = p.read_text(errors='replace')
+    markers = ('<!-- OSS_SOURCE_WALK:v1 -->', '<!-- OSS_WEEK_SOURCE_WALK:v1 -->')
+    for marker in markers:
+        if marker not in text:
+            continue
+        section = text.split(marker, 1)[1]
+        for match in line_link.finditer(section):
+            start, end = int(match.group(1)), int(match.group(2))
+            target = match.group(3)
+            dest = (p.parent / target).resolve()
+            source_link_count += 1
+            if not dest.is_file() or not dest.is_relative_to(oss_root):
+                errors.append(f'Broken local OSS source link in {p.relative_to(ROOT)}: {target}')
+                continue
+            if dest not in source_line_cache:
+                source_line_cache[dest] = len(dest.read_text(errors='replace').splitlines())
+            if (start != int(match.group(4)) or end != int(match.group(5)) or
+                    start < 1 or end < start or end > source_line_cache[dest]):
+                errors.append(f'Invalid OSS source line range in {p.relative_to(ROOT)}: {target}')
+    if '<!-- OSS_WEEK_SOURCE_WALK:v1 -->' in text:
+        section = text.split('<!-- OSS_WEEK_SOURCE_WALK:v1 -->', 1)[1]
+        targets = re.findall(r'\]\(<(\.\./originals/[^)#]+\.md)#local-source-walk>\)', section)
+        if p.parent == ROOT / 'weeks' and not targets:
+            errors.append(f'Weekly plan has no theory/source-walk links: {p.relative_to(ROOT)}')
+        for target in targets:
+            theory_link_count += 1
+            dest = (p.parent / target).resolve()
+            if not dest.is_file() or '<!-- OSS_SOURCE_WALK:v1 -->' not in dest.read_text(errors='replace'):
+                errors.append(f'Broken weekly theory/source-walk link in {p.relative_to(ROOT)}: {target}')
+
+# Validate new Markdown references. Archived-source links are covered above.
 link_count = 0
 new_markdown = [p for p in ROOT.rglob('*.md') if 'originals' not in p.relative_to(ROOT).parts]
 new_markdown.append(ROOT / 'originals/README.md')
@@ -94,9 +158,10 @@ for p in new_markdown:
 if errors:
     print('\n'.join(errors))
     raise SystemExit(1)
-print(f'PASS: {len(expected)} original files retain their exact size and SHA-256.')
+print(f'PASS: {len(expected)} archived files and paths are present; untouched snapshots and annotated text prefixes match the manifest.')
 print(f'PASS: 39 weeks; 234 study sessions + 39 rest days; 663 hours.')
 print(f'PASS: time split = {minutes["technical_minutes"]/60:g} technical + {minutes["career_minutes"]/60:g} career + {minutes["review_minutes"]/60:g} review hours.')
 print('PASS: all 150 original teaching units accounted for; active tracker contains all scheduled days.')
 print(f'PASS: {link_count} local Markdown link occurrences and all CSV resource/anchor paths resolve.')
+print(f'PASS: {source_link_count} local OSS file/line links and {theory_link_count} weekly theory/source-walk links resolve.')
 print('Not checked: external URL availability, original-document links, software execution, hardware compatibility or learning outcomes.')

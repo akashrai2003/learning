@@ -14,7 +14,7 @@ These choices are visible in the learner’s successful SM120 FlashInfer NVFP4 b
 
 You can:
 
-- derive global-memory reuse from CTA, warp, instruction, and \(K\)-tile shapes;
+- derive global-memory reuse from CTA, warp, instruction, and $K$-tile shapes;
 - implement a correct tiled GEMM with tails and bank-conflict-aware shared layout;
 - build and reason about a multistage producer–consumer pipeline;
 - quantify when epilogue or operator fusion saves traffic;
@@ -22,37 +22,37 @@ You can:
 
 ## Mental model: retain, overlap, eliminate
 
-Let a CTA compute a \(B_M\times B_N\) output tile and advance through \(K\) in chunks of \(B_K\). One mainloop stage loads \(B_MB_K\) elements of \(A\) and \(B_KB_N\) of \(B\), then performs \(2B_MB_NB_K\) FLOPs. Ignoring output traffic, its ideal stage intensity is
+Let a CTA compute a $B_M\times B_N$ output tile and advance through $K$ in chunks of $B_K$. One mainloop stage loads $B_MB_K$ elements of $A$ and $B_KB_N$ of $B$, then performs $2B_MB_NB_K$ FLOPs. Ignoring output traffic, its ideal stage intensity is
 
-\[
+$$
 I_{\mathrm{tile}}=
 \frac{2B_MB_NB_K}
 {s_A B_MB_K+s_B B_KB_N}
 =\frac{2B_MB_N}{s_A B_M+s_B B_N}.
-\]
+$$
 
-Larger \(B_M,B_N\) increase reuse, but enlarge accumulator fragments and reduce grid parallelism. Larger \(B_K\) amortizes loop overhead but consumes shared memory and complicates tails. The CTA tile is partitioned into warp and MMA tiles; physical shared layouts may be swizzled or padded so concurrent accesses avoid bank conflicts and feed matrix instructions.
+Larger $B_M,B_N$ increase reuse, but enlarge accumulator fragments and reduce grid parallelism. Larger $B_K$ amortizes loop overhead but consumes shared memory and complicates tails. The CTA tile is partitioned into warp and MMA tiles; physical shared layouts may be swizzled or padded so concurrent accesses avoid bank conflicts and feed matrix instructions.
 
 Without overlap, each stage costs roughly load latency plus compute time. A multistage circular buffer issues future global-to-shared copies while consumers compute on ready tiles. After prologue fill, ideal steady-state stage time approaches
 
-\[
+$$
 T_{\mathrm{stage}}\approx\max(T_{\mathrm{copy}},T_{\mathrm{compute}})
 +T_{\mathrm{sync}},
-\]
+$$
 
-not their sum. This requires correct acquire/commit/wait/release ordering. More stages improve latency coverage only until shared-memory, register, barrier, or instruction overhead reduces residency or useful work. Prologue and drain costs matter for short \(K\).
+not their sum. This requires correct acquire/commit/wait/release ordering. More stages improve latency coverage only until shared-memory, register, barrier, or instruction overhead reduces residency or useful work. Prologue and drain costs matter for short $K$.
 
 Fusion removes materialization boundaries. For
 
-\[
+$$
 Y=\phi(\alpha AB+\beta C+b),
-\]
+$$
 
 a GEMM epilogue can apply scale, bias, activation, clamp, or quantization while accumulators are on chip, avoiding an output write/read pair. Fusion is most valuable when that traffic dominates. It can hurt when the fused operation increases live state, duplicates work, constrains a better library GEMM, creates too many variants, or forces unrelated consumers to wait. “One kernel” is not itself an objective.
 
 ## Scheduling and the local GPU
 
-Tile order affects L2 reuse: nearby CTAs may share \(A\) or \(B\) panels. Split-\(K\) creates parallelism for skinny \(M,N\) but adds reduction traffic. Persistent schedules reduce launch/tile-assignment overhead but can load-balance poorly. Select policy by \(M,N,K\), not by model name.
+Tile order affects L2 reuse: nearby CTAs may share $A$ or $B$ panels. Split-$K$ creates parallelism for skinny $M,N$ but adds reduction traffic. Persistent schedules reduce launch/tile-assignment overhead but can load-balance poorly. Select policy by $M,N,K$, not by model name.
 
 On SM120, measure register allocation, shared memory, resident CTAs, bank conflicts, Tensor Core activity, and each memory level. The RTX 5060 Ti is CC12.0 consumer Blackwell; B200 is CC10.0 datacenter Blackwell. Different SM counts, memory, instruction contracts, and schedules make B200 stage counts and throughput non-transferable. The working FlashInfer build proves a local compilation/dispatch path; inspect its generated target and actual kernel before modeling it.
 
@@ -64,7 +64,7 @@ Create `inference-lab/reference/tiling_model.py`. Simulate CTA coverage, masked 
 
 ### 2. Optimized
 
-Create `inference-lab/kernels/cuda/tiled_fused_gemm.cu`. Progress from one-stage shared tiling to double buffering, then a configurable asynchronous pipeline. Add a fused bias-and-SiLU epilogue. Test padded and swizzled shared layouts, several \(B_M,B_N,B_K\), and unfused/fused variants against the oracle.
+Create `inference-lab/kernels/cuda/tiled_fused_gemm.cu`. Progress from one-stage shared tiling to double buffering, then a configurable asynchronous pipeline. Add a fused bias-and-SiLU epilogue. Test padded and swizzled shared layouts, several $B_M,B_N,B_K$, and unfused/fused variants against the oracle.
 
 ### 3. Integrated
 
@@ -73,7 +73,7 @@ Create `inference-lab/engine/tiled_linear_backend.py` with capability and shape 
 ## Three 3-hour sessions
 
 1. **Tile reuse:** derive traffic, implement one-stage shared GEMM, verify every tail, and profile coalescing, bank conflicts, and roofline movement.
-2. **Pipeline:** add two then several stages, draw the producer–consumer state machine, and sweep \(K\), stage count, registers, shared memory, and occupancy.
+2. **Pipeline:** add two then several stages, draw the producer–consumer state machine, and sweep $K$, stage count, registers, shared memory, and occupancy.
 3. **Fusion and dispatch:** fuse the epilogue, measure bytes and latency, integrate guards/cache keys, and compare decode, small batch, and prefill regimes.
 
 ## Experiments and deliverables
@@ -93,7 +93,7 @@ Record logical/padded shapes, tile hierarchy, shared layout, stages, synchroniza
 
 - Loading a tile cooperatively, then reading it before all producers complete.
 - Reusing a circular-buffer stage before consumers release it.
-- Applying a full-tile store mask to \(M,N\) but forgetting the \(K\) tail.
+- Applying a full-tile store mask to $M,N$ but forgetting the $K$ tail.
 - Increasing tiles or stages until spills erase reuse.
 - Calling a padded shared layout “wasted” without measuring bank conflicts.
 - Counting eliminated logical bytes but ignoring added conversion or scale traffic.
@@ -104,7 +104,7 @@ Record logical/padded shapes, tile hierarchy, shared layout, stages, synchroniza
 
 ## Mastery gate
 
-For a supplied \(M,N,K\) and dtype, predict tile traffic, shared footprint, accumulator pressure, pipeline stages, and edge masks. Implement one-stage, multistage, and fused variants; prove correctness under sanitizer and odd shapes. Use profiler evidence to explain the winning configuration and one case where deeper pipelining or fusion loses.
+For a supplied $M,N,K$ and dtype, predict tile traffic, shared footprint, accumulator pressure, pipeline stages, and edge masks. Implement one-stage, multistage, and fused variants; prove correctness under sanitizer and odd shapes. Use profiler evidence to explain the winning configuration and one case where deeper pipelining or fusion loses.
 
 ## Canonical code areas and OSS bridge
 
@@ -124,3 +124,23 @@ Good contributions include a tail or synchronization test, a missing SM120 shape
 ## Next
 
 Module 39 expresses the same blocked computations in Triton, then audits what its compiler generated and which tuning decisions remain architecture-specific.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 38 — Tiling, Pipelining, and Fusion
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/model_executor/layers/quantization/compressed_tensors/triton_scaled_mm.py:L9-L35](../../../../OSS/vllm/vllm/model_executor/layers/quantization/compressed_tensors/triton_scaled_mm.py#L9-L35) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/model_executor/layers/quantization/compressed_tensors/triton_scaled_mm.py#L9-L35).
+  **What to learn here:** The Triton kernel is the concrete fused/tiled implementation. Follow program IDs, tile masks, loads, accumulation, and stores, then compare them to the roofline estimate.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / Model Executor / Layers / Quantization / Compressed Tensors](../../../oss-repo-guides/vllm/components/vllm-model-executor-layers-quantization-compressed-tensors.md) — explains the 1 source file linked from this page as part of its full component ledger of 39 tracked files.

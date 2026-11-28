@@ -37,13 +37,13 @@ above tells you what to learn and build first.
 
 An RGB batch typically has shape `(B,3,H,W)`. A canonical normalized image is
 
-\[
+$$
 x'_{bchw}=\frac{x_{bchw}/255-\mu_c}{\sigma_c},
-\]
+$$
 
 but that expression hides important choices: whether decoded values begin as `uint8` `[0,255]` or float `[0,1]`, RGB versus BGR, gamma/color profile behavior, aspect-ratio policy, and antialiasing. A model’s trained preprocessing is part of its statistical input distribution. A 224×224 crop is not interchangeable with an arbitrary resize merely because the tensor shape matches.
 
-Convolution maps `(B,C_in,H,W)` to `(B,C_out,H',W')`; a ViT patch projection maps `(B,3,H,W)` to `(B,N,D)` where \(N=HW/P^2\) for patch size \(P\) under compatible dimensions. The latter makes resolution changes token-count changes, which affects attention \(O(N^2)\), memory, positional embeddings, and later LLM visual-token budgets. Detection outputs additionally combine boxes `(N,4)`, class logits `(N,K)`, and scores; coordinate convention, image scale, and NMS threshold are therefore semantic outputs, not cosmetic postprocessing.
+Convolution maps `(B,C_in,H,W)` to `(B,C_out,H',W')`; a ViT patch projection maps `(B,3,H,W)` to `(B,N,D)` where $N=HW/P^2$ for patch size $P$ under compatible dimensions. The latter makes resolution changes token-count changes, which affects attention $O(N^2)$, memory, positional embeddings, and later LLM visual-token budgets. Detection outputs additionally combine boxes `(N,4)`, class logits `(N,K)`, and scores; coordinate convention, image scale, and NMS threshold are therefore semantic outputs, not cosmetic postprocessing.
 
 `torchvision.models` weight enums and their associated transforms are a strong baseline. Read their implementation in the installed version and serialize the chosen weights/transform recipe. Transforms v2 and TVTensors aim to preserve structured objects (image, boxes, masks) through compatible geometric transforms; do not apply an image-only crop independently to labels. For GPU performance, compare contiguous NCHW with channels-last experimentally; compatibility is operator/model/dtype specific, and output parity precedes speed.
 
@@ -88,3 +88,23 @@ Read `torchvision/models/`, `torchvision/transforms/v2/`, `torchvision/tv_tensor
 ## Next
 
 Module 26 applies the same semantic-contract discipline to streaming audio and its evolving PyTorch ecosystem.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 25 — Torchvision and Vision Model Engineering
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/torch/nn/modules/conv.py:L384-L410](../../../../OSS/pytorch/torch/nn/modules/conv.py#L384-L410) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/torch/nn/modules/conv.py#L384-L410).
+  **What to learn here:** `Conv2d` specifies the tensor, weight, bias, stride, padding, dilation, and groups contract used by vision models; follow its forward call into the functional and native operator path.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 085: torch / masked, monitor, mps, mtia, more](../../../oss-repo-guides/pytorch/components/085-torch-masked-monitor-mps-mtia-more.md) — explains the 1 source file linked from this page as part of its full component ledger of 281 tracked files.

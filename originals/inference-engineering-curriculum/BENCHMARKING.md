@@ -12,13 +12,13 @@ tokens, at what concurrency and lengths, under which latency constraints.
 
 ## Metric definitions
 
-For request \(r\), let arrival be \(a_r\), first output token be \(f_r\), final
-completion be \(c_r\), and emitted output-token count be \(O_r\).
+For request $r$, let arrival be $a_r$, first output token be $f_r$, final
+completion be $c_r$, and emitted output-token count be $O_r$.
 
-- **TTFT:** \(f_r-a_r\), time to first token. It includes queueing and prefill.
-- **E2E latency:** \(c_r-a_r\).
+- **TTFT:** $f_r-a_r$, time to first token. It includes queueing and prefill.
+- **E2E latency:** $c_r-a_r$.
 - **ITL:** intervals between successive streamed tokens.
-- **TPOT:** commonly \((c_r-f_r)/(O_r-1)\) when \(O_r>1\). State the exact
+- **TPOT:** commonly $(c_r-f_r)/(O_r-1)$ when $O_r>1$. State the exact
   implementation used.
 - **Request throughput:** completed requests per second.
 - **Input throughput:** successfully processed prompt tokens per second.

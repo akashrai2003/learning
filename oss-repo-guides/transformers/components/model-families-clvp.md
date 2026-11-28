@@ -1,0 +1,45 @@
+# Clvp model family
+
+**Repository:** Transformers · **Pinned revision:** [`e5bbd1d6fe33295fa200d34dabfbc20579d249cf`](https://github.com/huggingface/transformers/tree/e5bbd1d6fe33295fa200d34dabfbc20579d249cf) · **Tracked files in this component:** 14
+
+## Component responsibility
+
+This family folder is the self-contained architecture adapter: configuration and optional processor/tokenizer files describe checkpoint inputs; modeling files translate checkpoint tensors into Transformers modules and define forward/output behavior; family tests and model documentation state the expected contract. The Auto registry connects model_type/architecture metadata to the exported class.
+
+This page is both a component walkthrough and a file ledger. It lists every tracked file assigned to this unit exactly once. A symbol/doc heading cue is a navigation aid; read the full implementation and its callers before treating it as understood.
+
+## File-by-file map
+
+| Tracked file | What the file owns / where to start |
+|---|---|
+| [`docs/source/en/model_doc/clvp.md`#L18](../../../../OSS/transformers/docs/source/en/model_doc/clvp.md#L18) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `CLVP` (L18), `Overview` (L21), `Usage tips` (L32), `Brief Explanation` (L39), `Define the Text and Load the Audio (We are taking an audio example from HuggingFace Hub using `datasets` library).` (L56), `Define processor and model.` (L63). |
+| [`src/transformers/models/clvp/__init__.py`#L1](../../../../OSS/transformers/src/transformers/models/clvp/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/models/clvp/configuration_clvp.py`#L29](../../../../OSS/transformers/src/transformers/models/clvp/configuration_clvp.py#L29) | CLVP model configuration; key declarations: ClvpEncoderConfig, ClvpDecoderConfig, ClvpConfig **Declarations:** `ClvpEncoderConfig` (L29), `ClvpDecoderConfig` (L103), `ClvpConfig` (L185). |
+| [`src/transformers/models/clvp/convert_clvp_to_hf.py`#L74](../../../../OSS/transformers/src/transformers/models/clvp/convert_clvp_to_hf.py#L74) | Weights conversion script for CLVP; key declarations: update_index, convert_encoder_weights, convert_decoder_weights, _download, convert_clvp_weights **Declarations:** `update_index` (L74), `convert_encoder_weights` (L81), `convert_decoder_weights` (L110), `_download` (L182), `convert_clvp_weights` (L193). |
+| [`src/transformers/models/clvp/feature_extraction_clvp.py`#L30](../../../../OSS/transformers/src/transformers/models/clvp/feature_extraction_clvp.py#L30) | Feature extractor class for CLVP; key declarations: ClvpFeatureExtractor **Declarations:** `ClvpFeatureExtractor` (L30). |
+| [`src/transformers/models/clvp/modeling_clvp.py`#L60](../../../../OSS/transformers/src/transformers/models/clvp/modeling_clvp.py#L60) | Generated/copy-linked implementation from `transformers.models.clip.modeling_clip.contrastive_loss`; the repository checker resynchronizes copied blocks, so make the change in the source or deliberately change the copy relationship. Copied-from marker points to `transformers.models.clip.modeling_clip.contrastive_loss`. **Declarations:** `contrastive_loss` (L60), `speech_text_contrastive_loss` (L65), `rotate_half` (L72), `apply_rotary_pos_emb` (L79), `_pad_extra_bos_eos_tokens` (L108), `ClvpEncoderOutput` (L164), `ClvpOutput` (L183), `ClvpRMSNorm` (L227), `ClvpRotaryPositionalEmbedding` (L247), `ClvpSelfAttention` (L277), `ClvpGatedLinearUnit` (L392), `ClvpEncoderMLP` (L408) … 11 more top-level declarations. |
+| [`src/transformers/models/clvp/number_normalizer.py`#L20](../../../../OSS/transformers/src/transformers/models/clvp/number_normalizer.py#L20) | English Normalizer class for CLVP.; key declarations: EnglishNormalizer **Declarations:** `EnglishNormalizer` (L20). |
+| [`src/transformers/models/clvp/processing_clvp.py`#L27](../../../../OSS/transformers/src/transformers/models/clvp/processing_clvp.py#L27) | Processor class for CLVP; key declarations: ClvpProcessor **Declarations:** `ClvpProcessor` (L27). |
+| [`src/transformers/models/clvp/tokenization_clvp.py`#L35](../../../../OSS/transformers/src/transformers/models/clvp/tokenization_clvp.py#L35) | Tokenization class for CLVP.; key declarations: bytes_to_unicode, get_pairs, ClvpTokenizer **Declarations:** `bytes_to_unicode` (L35), `get_pairs` (L59), `ClvpTokenizer` (L73). |
+| [`tests/models/clvp/__init__.py`](../../../../OSS/transformers/tests/models/clvp/__init__.py) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. |
+| [`tests/models/clvp/test_feature_extraction_clvp.py`#L42](../../../../OSS/transformers/tests/models/clvp/test_feature_extraction_clvp.py#L42) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. Copied-from marker points to `transformers.tests.models.whisper.test_feature_extraction_whisper.WhisperFeatureExtractionTester.prepare_inputs_for_common`. **Declarations:** `ClvpFeatureExtractionTester` (L42), `ClvpFeatureExtractionTest` (L97). |
+| [`tests/models/clvp/test_modeling_clvp.py`#L51](../../../../OSS/transformers/tests/models/clvp/test_modeling_clvp.py#L51) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. **Declarations:** `ClvpEncoderTester` (L51), `ClvpEncoderTest` (L164), `ClvpDecoderTester` (L192), `ClvpDecoderTest` (L279), `ClvpModelForConditionalGenerationTester` (L321), `ClvpModelForConditionalGenerationTest` (L390), `ClvpIntegrationTest` (L510). |
+| [`tests/models/clvp/test_processing_clvp.py`#L28](../../../../OSS/transformers/tests/models/clvp/test_processing_clvp.py#L28) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. Copied-from marker points to `transformers.tests.models.whisper.test_processing_whisper.WhisperProcessorTest.get_tokenizer with Whisper->Clvp`. **Declarations:** `ClvpProcessorTest` (L28). |
+| [`tests/models/clvp/test_tokenization_clvp.py`#L26](../../../../OSS/transformers/tests/models/clvp/test_tokenization_clvp.py#L26) | Test/support module; read fixtures, assertions, test mixins and the behavior they protect. Copied-from marker points to `transformers.tests.models.gpt2.test_tokenization_gpt2.GPT2TokenizationTest.get_tokenizer with GPT2->Clvp`. **Declarations:** `ClvpTokenizationTest` (L26). |
+
+## Trace the architecture and its checkpoint contract
+
+1. Begin with the family configuration class. Record `model_type`, defaults, derived fields, accepted config keys, and backward-compatibility behavior; compare with a real checkpoint `config.json` or processor/tokenizer metadata.
+2. Follow the public Auto mapping from model type/architecture to class. Then follow the model class constructor, nested layer structure, `forward`, output dataclass, and cache/attention path. The common Auto selection path is in [`configuration_auto.py`](../../../../OSS/transformers/src/transformers/models/auto/configuration_auto.py#L288-L334) and [`auto_factory.py`](../../../../OSS/transformers/src/transformers/models/auto/auto_factory.py#L250-L330).
+3. Trace checkpoint loading into parameter names and tensor transforms. Write down tied weights, shape/layout conversions, missing/unexpected keys, dtype/device placement, and whether the family uses a tokenizer, processor, image/audio/video processor, or multiple modalities.
+4. Compare one test from this family with the model test harness. Identify its tiny config, fake inputs, expected output shapes, and which shared mixins add coverage. Model docs in this component describe the supported tasks, checkpoint examples and limitations.
+5. If `modular_*.py` is assigned here, treat it as a generator source. The repository `AGENTS.md` says generated standalone model files may be rewritten by `make fix-repo`; inspect every generated file changed by the converter. `# Copied from` blocks similarly point to a source of truth.
+
+### Contribution drills
+
+- Draw the input/output tensor shapes for embedding, one transformer block, normalization and task head. State which dimensions are config-derived and which are checkpoint-derived.
+- Map one checkpoint key to the destination module parameter, including any transpose/concatenation/sharding conversion. Find the test that protects this mapping.
+- Change one config default on paper and list affected Auto mappings, docs, serialization, tests, generation/cache semantics and model variants before editing.
+- For a modular model, modify a tiny behavior in the modular source on a scratch branch and predict every generated file that should change; never edit the clone for this learning guide.
+
+**Coverage note:** these 14 paths are assigned to this component at `e5bbd1d6fe33295fa200d34dabfbc20579d249cf`. The ledger confirms repository-path coverage, not that every line of every file has been manually read; generated copies, model fixtures, media, vendored files and translations require the provenance/consumer method described above.

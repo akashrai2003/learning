@@ -1,0 +1,113 @@
+# Src / Transformers / Generation
+
+**Repository:** Transformers · **Pinned revision:** [`e5bbd1d6fe33295fa200d34dabfbc20579d249cf`](https://github.com/huggingface/transformers/tree/e5bbd1d6fe33295fa200d34dabfbc20579d249cf) · **Tracked files in this component:** 25
+
+## Component responsibility
+
+This package/module participates in the Transformers runtime. Read the file map from entry point to helper, record input/output types, optional dependencies and state ownership, then find its closest tests and public callers.
+
+This page is both a component walkthrough and a file ledger. It lists every tracked file assigned to this unit exactly once. A symbol/doc heading cue is a navigation aid; read the full implementation and its callers before treating it as understood.
+
+## File-by-file map
+
+| Tracked file | What the file owns / where to start |
+|---|---|
+| [`src/transformers/generation/__init__.py`#L1](../../../../OSS/transformers/src/transformers/generation/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/generation/candidate_generator.py`#L35](../../../../OSS/transformers/src/transformers/generation/candidate_generator.py#L35) | Abstract base class for all candidate generators that can be applied during assisted generation.; key declarations: CandidateGenerator, AssistedCandidateGenerator, AssistedCandidateGeneratorDifferentTokenizers, _PruneReindexingLMHead, _MapInputEmbedding, AssistantToTargetTranslator, AssistantVocabTranslatorCache, UniversalSpeculativeDecodingGenerator **Declarations:** `CandidateGenerator` (L35), `AssistedCandidateGenerator` (L73), `AssistedCandidateGeneratorDifferentTokenizers` (L350), `_PruneReindexingLMHead` (L639), `_MapInputEmbedding` (L662), `AssistantToTargetTranslator` (L696), `AssistantVocabTranslatorCache` (L857), `UniversalSpeculativeDecodingGenerator` (L911), `PromptLookupCandidateGenerator` (L1033), `EarlyExitCandidateGenerator` (L1178), `SinglePositionMultiTokenCandidateGenerator` (L1237), `MTPCandidateGenerator` (L1391) … 4 more top-level declarations. |
+| [`src/transformers/generation/configuration_utils.py`#L61](../../../../OSS/transformers/src/transformers/generation/configuration_utils.py#L61) | Generation configuration class and utilities.; key declarations: _should_warn, GenerationMode, GenerationConfig, BaseWatermarkingConfig, WatermarkingConfig, SynthIDTextWatermarkingConfig, CompileConfig, ContinuousBatchingConfig **Declarations:** `_should_warn` (L61), `GenerationMode` (L78), `GenerationConfig` (L96), `BaseWatermarkingConfig` (L1385), `WatermarkingConfig` (L1467), `SynthIDTextWatermarkingConfig` (L1547), `CompileConfig` (L1639), `ContinuousBatchingConfig` (L1692). |
+| [`src/transformers/generation/continuous_batching/__init__.py`#L1](../../../../OSS/transformers/src/transformers/generation/continuous_batching/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/generation/continuous_batching/cache.py`#L44](../../../../OSS/transformers/src/transformers/generation/continuous_batching/cache.py#L44) | Groups layers depending on their attention type.
+
+For a model with the following layer types: ["sliding", "full", "full", "sliding", "full", "full", "full", "full"]
+We would get two groups: {"sliding_attention": [0, 3], ; key declarations: group_layers_by_attn_type, PagedAttentionCache, PagedAttentionMemoryHandler **Declarations:** `group_layers_by_attn_type` (L44), `PagedAttentionCache` (L70), `PagedAttentionMemoryHandler` (L535). |
+| [`src/transformers/generation/continuous_batching/cache_allocators/__init__.py`#L1](../../../../OSS/transformers/src/transformers/generation/continuous_batching/cache_allocators/__init__.py#L1) | Python implementation/support module |
+| [`src/transformers/generation/continuous_batching/cache_allocators/cache_allocator.py`#L25](../../../../OSS/transformers/src/transformers/generation/continuous_batching/cache_allocators/cache_allocator.py#L25) | Computes the hash of a block, from its parent's and the tokens it stores.; key declarations: compute_block_hash, BlockLedger, CacheAllocator **Declarations:** `compute_block_hash` (L25), `BlockLedger` (L34), `CacheAllocator` (L111). |
+| [`src/transformers/generation/continuous_batching/cache_allocators/cache_pool.py`#L16](../../../../OSS/transformers/src/transformers/generation/continuous_batching/cache_allocators/cache_pool.py#L16) | An object to represent a set of trees with depths two and at most "elems_per_tree" leaves.
+Each tree is defined by an int root R, and starts with leaves [(R+1) * elem_per_tree - 1, ..., R * elem_per_tree].
+This is used t; key declarations: RegularTrees, CachePool **Declarations:** `RegularTrees` (L16), `CachePool` (L82). |
+| [`src/transformers/generation/continuous_batching/cache_allocators/full_attention.py`#L23](../../../../OSS/transformers/src/transformers/generation/continuous_batching/cache_allocators/full_attention.py#L23) | Cache allocator for a group of full attention layers.; key declarations: FullAttentionCacheAllocator **Declarations:** `FullAttentionCacheAllocator` (L23). |
+| [`src/transformers/generation/continuous_batching/cache_allocators/sliding_attention.py`#L21](../../../../OSS/transformers/src/transformers/generation/continuous_batching/cache_allocators/sliding_attention.py#L21) | Cache allocator for a group of sliding attention layers.
+The physical cache of a request is a ring buffer over at most `ceil(sliding_window / tokens_per_page)` pages per
+layer: the token at absolute position `position` l; key declarations: SlidingAttentionCacheAllocator **Declarations:** `SlidingAttentionCacheAllocator` (L21). |
+| [`src/transformers/generation/continuous_batching/cb_logits_processors.py`#L29](../../../../OSS/transformers/src/transformers/generation/continuous_batching/cb_logits_processors.py#L29) | A class to hold logits processors for continuous batching (CB).
+
+Each processor has a base class, which is the one used in regular `generate` and some have a per-request version
+adapted for CB. The list of logits process; key declarations: ContinuousBatchingLogitsProcessor, ContinuousBatchingLogitsProcessorList, ContinuousBatchingTemperatureLogitsWarper, ContinuousBatchingTopKLogitsWarper, ContinuousBatchingTopPLogitsWarper **Declarations:** `ContinuousBatchingLogitsProcessor` (L29), `ContinuousBatchingLogitsProcessorList` (L60), `ContinuousBatchingTemperatureLogitsWarper` (L218), `ContinuousBatchingTopKLogitsWarper` (L245), `ContinuousBatchingTopPLogitsWarper` (L278). |
+| [`src/transformers/generation/continuous_batching/continuous_api.py`#L73](../../../../OSS/transformers/src/transformers/generation/continuous_batching/continuous_api.py#L73) | Dedicated object for routing generation outputs to the right destination.
+
+When an async handler is registered for a request, the output is forwarded
+to that handler via ``call_soon_threadsafe``. Otherwise the output is ; key declarations: ProtoPretrainedModel, OutputRouter, BackgroundThreadStatus, ContinuousBatchProcessor, ContinuousBatchingManager, ContinuousMixin **Declarations:** `ProtoPretrainedModel` (L73), `OutputRouter` (L87), `BackgroundThreadStatus` (L141), `ContinuousBatchProcessor` (L298), `ContinuousBatchingManager` (L658), `ContinuousMixin` (L1255). |
+| [`src/transformers/generation/continuous_batching/distributed.py`#L39](../../../../OSS/transformers/src/transformers/generation/continuous_batching/distributed.py#L39) | A helper class to handle distributed-related operations. Notably, it does not crash when distributed is off.; key declarations: DistributedHelper **Declarations:** `DistributedHelper` (L39). |
+| [`src/transformers/generation/continuous_batching/initialization.py`#L43](../../../../OSS/transformers/src/transformers/generation/continuous_batching/initialization.py#L43) | Resolves a `ContinuousBatchingConfig` into a fully-specified config ready for cache and runner creation. Each
+helper mutates the config in place; `resolve_continuous_batching_config` orchestrates them in the required ord; key declarations: resolve_continuous_batching_config, resolve_using_hints, resolve_without_hints, ensure_decode_fast_path_is_available, resolve_compile_configs, decide_use_cuda_graphs, decide_use_async_batching, resolve_max_memory_percent **Declarations:** `resolve_continuous_batching_config` (L43), `resolve_using_hints` (L98), `resolve_without_hints` (L116), `ensure_decode_fast_path_is_available` (L128), `resolve_compile_configs` (L175), `decide_use_cuda_graphs` (L229), `decide_use_async_batching` (L280), `resolve_max_memory_percent` (L298), `update_cb_config_after_cache_creation` (L324), `check_cb_values_bounds` (L338). |
+| [`src/transformers/generation/continuous_batching/input_outputs.py`#L40](../../../../OSS/transformers/src/transformers/generation/continuous_batching/input_outputs.py#L40) | The keyword arguments for a forward pass using paged attention, passed directly as model forward kwargs.
+
+Attributes:
+    input_ids: Input token IDs tensor of shape `(1, total_query_tokens)`.
+    attention_mask: Attentio; key declarations: PagedAttentionArgs, ContinuousBatchingIOs, HostDeviceIOPair, ContinuousBatchingAsyncIOs **Declarations:** `PagedAttentionArgs` (L40), `ContinuousBatchingIOs` (L81), `HostDeviceIOPair` (L580), `ContinuousBatchingAsyncIOs` (L625). |
+| [`src/transformers/generation/continuous_batching/model_runner.py`#L37](../../../../OSS/transformers/src/transformers/generation/continuous_batching/model_runner.py#L37) | Returns the largest total length a single request can have on an empty cache, i.e. the largest length for
+which all allocators can be served enough sectors at the same time.; key declarations: infer_max_single_request_tokens, ModelRunner **Declarations:** `infer_max_single_request_tokens` (L37), `ModelRunner` (L52). |
+| [`src/transformers/generation/continuous_batching/offloading_manager.py`#L40](../../../../OSS/transformers/src/transformers/generation/continuous_batching/offloading_manager.py#L40) | Centralized offloading logic for continuous batching.
+
+Handles two offloading strategies when the GPU KV cache is full:
+  1. CPU offloading: copy the KV cache to a pre-allocated pinned CPU buffer, preserving exact reques; key declarations: contiguous_runs, OffloadingManager **Declarations:** `contiguous_runs` (L40), `OffloadingManager` (L57). |
+| [`src/transformers/generation/continuous_batching/requests.py`#L36](../../../../OSS/transformers/src/transformers/generation/continuous_batching/requests.py#L36) | Status of a generation request through its lifecycle.; key declarations: get_device_and_memory_breakdown, RequestStatus, GenerationOutput, RequestState, FutureRequestState, FutureBatch, create_warmup_future_states **Declarations:** `get_device_and_memory_breakdown` (L36), `RequestStatus` (L49), `GenerationOutput` (L60), `RequestState` (L90), `FutureRequestState` (L321), `FutureBatch` (L336), `create_warmup_future_states` (L348). |
+| [`src/transformers/generation/continuous_batching/scheduler.py`#L23](../../../../OSS/transformers/src/transformers/generation/continuous_batching/scheduler.py#L23) | Abstract base class for scheduling requests in the continuous batch processor. Schedulers manage the lifecycle of
+requests from when they are added to the waiting queue to when they are scheduled for processing. Differen; key declarations: Scheduler, FIFOScheduler, PrefillFirstScheduler **Declarations:** `Scheduler` (L23), `FIFOScheduler` (L308), `PrefillFirstScheduler` (L357). |
+| [`src/transformers/generation/continuous_batching/utils.py`#L55](../../../../OSS/transformers/src/transformers/generation/continuous_batching/utils.py#L55) | A dict for CUDA graphs with a special __del__ method to make sure the graphs are properly reset.; key declarations: CudaGraphBuffer, WorkloadHints, ThreadLocalCounter, attn_mask_is_needed, pad_to_interval, pad_to_pow2, aligned_divide, build_attention_mask **Declarations:** `CudaGraphBuffer` (L55), `WorkloadHints` (L74), `ThreadLocalCounter` (L82), `attn_mask_is_needed` (L87), `pad_to_interval` (L92), `pad_to_pow2` (L100), `aligned_divide` (L108), `build_attention_mask` (L115), `drain_queue` (L194), `find_num_key_value_heads` (L207), `find_head_dim` (L220), `exact_div` (L234) … 12 more top-level declarations. |
+| [`src/transformers/generation/logits_process.py`#L49](../../../../OSS/transformers/src/transformers/generation/logits_process.py#L49) | Abstract base class for all logit processors that can be applied during generation.; key declarations: LogitsProcessor, LogitsProcessorList, MinLengthLogitsProcessor, MinNewTokensLengthLogitsProcessor, TemperatureLogitsWarper, RepetitionPenaltyLogitsProcessor, EncoderRepetitionPenaltyLogitsProcessor, TopPLogitsWarper **Declarations:** `LogitsProcessor` (L49), `LogitsProcessorList` (L63), `MinLengthLogitsProcessor` (L101), `MinNewTokensLengthLogitsProcessor` (L164), `TemperatureLogitsWarper` (L238), `RepetitionPenaltyLogitsProcessor` (L306), `EncoderRepetitionPenaltyLogitsProcessor` (L440), `TopPLogitsWarper` (L502), `TopKLogitsWarper` (L571), `TopHLogitsWarper` (L627), `MinPLogitsWarper` (L733), `TypicalLogitsWarper` (L809) … 12 more top-level declarations. |
+| [`src/transformers/generation/stopping_criteria.py`#L48](../../../../OSS/transformers/src/transformers/generation/stopping_criteria.py#L48) | Abstract base class for all stopping criteria that can be applied during generation.
+
+If your stopping criteria depends on the `scores` input, make sure you pass `return_dict_in_generate=True,
+output_scores=True` to `gen; key declarations: StoppingCriteria, MaxLengthCriteria, MaxTimeCriteria, StopStringCriteria, EosTokenCriteria, ConfidenceCriteria, StoppingCriteriaList, validate_stopping_criteria **Declarations:** `StoppingCriteria` (L48), `MaxLengthCriteria` (L60), `MaxTimeCriteria` (L89), `StopStringCriteria` (L112), `EosTokenCriteria` (L544), `ConfidenceCriteria` (L596), `StoppingCriteriaList` (L617), `validate_stopping_criteria` (L633). |
+| [`src/transformers/generation/streamers.py`#L28](../../../../OSS/transformers/src/transformers/generation/streamers.py#L28) | Base class from which `.generate()` streamers should inherit.; key declarations: BaseStreamer, TextStreamer, TextIteratorStreamer, AsyncTextIteratorStreamer, TextDiffusionStreamer **Declarations:** `BaseStreamer` (L28), `TextStreamer` (L42), `TextIteratorStreamer` (L164), `AsyncTextIteratorStreamer` (L233), `TextDiffusionStreamer` (L311). |
+| [`src/transformers/generation/utils.py`#L184](../../../../OSS/transformers/src/transformers/generation/utils.py#L184) | Outputs of decoder-only generation models, when using non-beam methods.
+
+Args:
+    sequences (`torch.LongTensor` of shape `(batch_size, sequence_length)`):
+        The generated sequences. The second dimension (sequence_; key declarations: GenerateDecoderOnlyOutput, GenerateEncoderDecoderOutput, GenerateBeamDecoderOnlyOutput, GenerateBeamEncoderDecoderOutput, _undo_generation_steps, StopCheck, DeferredStopCheck, GenerationMixin **Declarations:** `GenerateDecoderOnlyOutput` (L184), `GenerateEncoderDecoderOutput` (L220), `GenerateBeamDecoderOnlyOutput` (L268), `GenerateBeamEncoderDecoderOutput` (L312), `_undo_generation_steps` (L374), `StopCheck` (L385), `DeferredStopCheck` (L403), `GenerationMixin` (L503), `_slice_mm_encoder_output` (L4431), `_speculative_sampling` (L4453), `_get_seq_len_dim` (L4521), `_split_model_outputs` (L4536). |
+| [`src/transformers/generation/watermarking.py`#L39](../../../../OSS/transformers/src/transformers/generation/watermarking.py#L39) | Outputs of a watermark detector.
+
+Args:
+    num_tokens_scored (np.ndarray of shape (batch_size)):
+        Array containing the number of tokens scored for each element in the batch.
+    num_green_tokens (np.ndarray of sh; key declarations: WatermarkDetectorOutput, WatermarkDetector, BayesianDetectorConfig, BayesianWatermarkDetectorModelOutput, BayesianDetectorWatermarkedLikelihood, BayesianDetectorModel, SynthIDTextWatermarkDetector **Declarations:** `WatermarkDetectorOutput` (L39), `WatermarkDetector` (L71), `BayesianDetectorConfig` (L252), `BayesianWatermarkDetectorModelOutput` (L282), `BayesianDetectorWatermarkedLikelihood` (L297), `BayesianDetectorModel` (L359), `SynthIDTextWatermarkDetector` (L492). |
+
+## Control flow: prompt to generated sequence
+
+`GenerationMixin.generate` is an orchestration layer around a concrete model's forward contract. It does not define attention math for every architecture. Trace a single request through these boundaries:
+
+1. **Resolve policy.** [`GenerationConfig`](../../../../OSS/transformers/src/transformers/generation/configuration_utils.py#L96) provides default decoding values; kwargs supplied to [`generate`](../../../../OSS/transformers/src/transformers/generation/utils.py#L2583) override them. [`_prepare_generation_config`](../../../../OSS/transformers/src/transformers/generation/utils.py#L2075) validates/normalizes values, and `get_generation_mode` selects the decoding algorithm. Treat this as a public behavior contract because model cards, chat templates, and user code depend on defaults and overrides.
+2. **Normalize inputs.** The shared path resolves the model's input key, prepares special tokens, checks padding, and prepares masks/positions. Decoder-only models generally need left-padded batches so their final visible prompt position is aligned. Encoder-decoder and multimodal models have different input and encoder-output paths; compare their family-specific model pages.
+3. **Prefill the prompt.** The model consumes the prompt and returns logits plus optional state such as a cache. `prepare_inputs_for_generation` (L670) trims inputs to the unconsumed suffix when cache state is reused, forwards position/token-type metadata, and constructs compatible masks. Follow the selected family's override and cache API rather than assuming every model takes only `input_ids`.
+4. **Choose a token.** At each decode iteration, the model's last-position logits pass through [`LogitsProcessorList`](../../../../OSS/transformers/src/transformers/generation/logits_process.py#L63) and then the selected algorithm. Processors can constrain or transform scores; greedy/sample decoding and beam search have distinct selection/state rules. The main loop is in [`_sample`](../../../../OSS/transformers/src/transformers/generation/utils.py#L3122), and the beam-state implementation is in [`_beam_search`](../../../../OSS/transformers/src/transformers/generation/utils.py#L3577).
+5. **Advance or stop.** `_update_model_kwargs_for_generation` carries forward model outputs/cache and updates generation inputs. [`StoppingCriteriaList`](../../../../OSS/transformers/src/transformers/generation/stopping_criteria.py#L617) evaluates stop conditions; streamer callbacks expose generated IDs while decoding continues. These state transitions are where cache position, finished rows, EOS/pad handling, and synchronized distributed loops must agree.
+6. **Return.** Default output is token IDs. Optional structured outputs can include scores, raw logits, attentions, hidden states, and cache-related values. Inspect the output dataclasses at the top of `generation/utils.py` and the flags that control collection; enabling diagnostic outputs changes memory use.
+
+### Keep generation and serving scopes distinct
+
+`generation/utils.py` focuses on decoding for a model invocation. The [`generation/continuous_batching/`](../../../../OSS/transformers/src/transformers/generation/continuous_batching/scheduler.py#L23) subsystem manages multiple requests together, including queue state, scheduling, KV allocation, and device work. It is a separate layer from vLLM/SGLang schedulers; compare its contracts with those repositories instead of treating `generate()` as a continuous-batching server. The distinction matters for cancellation, memory ownership, throughput, and fairness.
+
+### Generation study drills
+
+- Trace one greedy decoder-only token and one sampled token. Record where scores change, which tensor has shape `[batch, vocab]`, and when the input sequence grows.
+- Compare prompt prefill with cached single-token decode. Follow cache position/state from the family `forward` through `_update_model_kwargs_for_generation` and the next `prepare_inputs_for_generation` call.
+- Follow beam search with a tiny batch on paper: track beam expansion, candidate scores, parent indices, finished hypotheses, and output reconstruction. Do the same for sampling and note which state is absent.
+- In [`test_utils.py`](../../../../OSS/transformers/tests/generation/test_utils.py#L1), [`test_logits_process.py`](../../../../OSS/transformers/tests/generation/test_logits_process.py#L1), and [`test_stopping_criteria.py`](../../../../OSS/transformers/tests/generation/test_stopping_criteria.py#L1), map each assertion to a stage above. The [`generation test component guide`](./tests-generation.md) maps the complete generation test group.
+- Change one generation option on paper and predict its effect on validation, algorithm selection, output structure, cache usage, tests, and docs before considering a code edit.
+
+## Read this component as a system
+
+1. Start from the file that defines the public entry point or main responsibility. Follow imports and callers into the neighboring package instead of reading the list alphabetically.
+2. Record the input contract, key state, return/output contract, failure path and external dependencies. For tests, state what regression the assertions would catch.
+3. Identify the closest production caller, documentation promise, or CI/test selector. Search adjacent package paths when a file is only a registration, generated artifact, fixture or script.
+4. For documentation/assets/configuration, identify the page builder/runtime/test that consumes each file. For generated/vendor/lockfile/binary content, follow its source/provenance rather than treating it as handwritten implementation.
+
+## Questions for the study notebook
+
+- Which layer owns this component’s rule, and which layer consumes its output?
+- Which user-visible behavior or test changes if a declaration, config value, or generated file changes?
+- What are the important type, shape, serialization, optional-dependency, error and compatibility boundaries?
+- Which other component must be read before a safe contribution can be proposed?
+
+**Coverage note:** these 25 paths are assigned to this component at `e5bbd1d6fe33295fa200d34dabfbc20579d249cf`. The ledger confirms repository-path coverage, not that every line of every file has been manually read; generated copies, model fixtures, media, vendored files and translations require the provenance/consumer method described above.

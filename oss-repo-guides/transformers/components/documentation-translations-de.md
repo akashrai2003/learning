@@ -1,0 +1,48 @@
+# German documentation translation
+
+**Repository:** Transformers · **Pinned revision:** [`e5bbd1d6fe33295fa200d34dabfbc20579d249cf`](https://github.com/huggingface/transformers/tree/e5bbd1d6fe33295fa200d34dabfbc20579d249cf) · **Tracked files in this component:** 18
+
+## Component responsibility
+
+This locale mirrors English documentation structure. Follow a translated page to its English counterpart in docs/source/en and then to the implementation/test it describes; translation metadata and navigation files define the published locale surface.
+
+This page is both a component walkthrough and a file ledger. It lists every tracked file assigned to this unit exactly once. A symbol/doc heading cue is a navigation aid; read the full implementation and its callers before treating it as understood.
+
+## File-by-file map
+
+| Tracked file | What the file owns / where to start |
+|---|---|
+| [`docs/source/de/_config.py`#L1](../../../../OSS/transformers/docs/source/de/_config.py#L1) | Documentation page; connect the user/contributor promise to its implementation and tests. |
+| [`docs/source/de/_toctree.yml`#L1](../../../../OSS/transformers/docs/source/de/_toctree.yml#L1) | Documentation page; connect the user/contributor promise to its implementation and tests. |
+| [`docs/source/de/accelerate.md`#L17](../../../../OSS/transformers/docs/source/de/accelerate.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Verteiltes Training mit 🤗 Accelerate` (L17), `Einrichtung` (L21), `Vorbereiten auf die Beschleunigung` (L37), `Rückwärts` (L47), `Trainieren` (L108), `Trainieren mit einem Skript` (L112). |
+| [`docs/source/de/add_new_model.md`#L16](../../../../OSS/transformers/docs/source/de/add_new_model.md#L16) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Wie kann ich ein Modell zu 🤗 Transformers hinzufügen?` (L16), `Allgemeiner Überblick über 🤗 Transformers` (L33), `Überblick über die Modelle` (L53), `Code-Stil` (L90), `Übersicht der Tokenizer` (L108), `Schritt-für-Schritt-Rezept zum Hinzufügen eines Modells zu 🤗 Transformers` (L112). |
+| [`docs/source/de/add_new_pipeline.md`#L16](../../../../OSS/transformers/docs/source/de/add_new_pipeline.md#L16) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Wie erstellt man eine benutzerdefinierte Pipeline?` (L16), `Hinzufügen zur Liste der unterstützten Aufgaben` (L119), `Teilen Sie Ihre Pipeline auf dem Hub` (L145), `Hinzufügen der Pipeline zu 🤗 Transformers` (L228). |
+| [`docs/source/de/autoclass_tutorial.md`#L17](../../../../OSS/transformers/docs/source/de/autoclass_tutorial.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Vortrainierte Instanzen mit einer AutoClass laden` (L17), `AutoTokenizer` (L34), `AutoFeatureExtractor` (L56), `AutoProcessor` (L70), `AutoModel` (L82). |
+| [`docs/source/de/contributing.md`#L17](../../../../OSS/transformers/docs/source/de/contributing.md#L17) | Copyright 2024 The HuggingFace Team. All rights reserved. **Headings:** `Zu 🤗 Transformers beitragen` (L17), `Beitragsmöglichkeiten` (L27), `Bestehende Probleme beheben` (L42), `Ein fehlerspezifisches Issue oder eine Feature-Anfrage erstellen` (L46), `Haben Sie einen Fehler gefunden?` (L50), `Möchten Sie eine neue Funktion?` (L75). |
+| [`docs/source/de/index.md`#L17](../../../../OSS/transformers/docs/source/de/index.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `🤗 Transformers` (L17), `Wenn Sie auf der Suche nach individueller Unterstützung durch das Hugging Face-Team sind` (L32), `Inhalt` (L38), `Unterstütze Modelle` (L54), `Unterstützte Frameworks` (L202). |
+| [`docs/source/de/installation.md`#L21](../../../../OSS/transformers/docs/source/de/installation.md#L21) | Copyright 2022 The HuggingFace Team. All rights reserved. **Headings:** `Installation` (L21), `Installation mit pip` (L29), `Installation aus dem Code` (L75), `Editierbare Installation` (L92), `Installation mit conda` (L126), `Cache Einrichtung` (L134). |
+| [`docs/source/de/llm_tutorial.md`#L18](../../../../OSS/transformers/docs/source/de/llm_tutorial.md#L18) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Generation with LLMs` (L18), `Text generieren` (L39), `Häufige Fallstricke` (L117), `Generierte Ausgabe ist zu kurz/lang` (L131), `Falscher Generierungsmodus` (L150), `Falsche Auffüllseite` (L172). |
+| [`docs/source/de/model_sharing.md`#L17](../../../../OSS/transformers/docs/source/de/model_sharing.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Ein Modell teilen` (L17), `Repository-Funktionen` (L36), `Einrichtung` (L54), `Ein Modell für alle Frameworks konvertieren` (L76), `Ein Modell während des Trainings hochladen` (L89), `Verwenden Sie die Funktion `push_to_hub`.` (L117). |
+| [`docs/source/de/peft.md`#L12](../../../../OSS/transformers/docs/source/de/peft.md#L12) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Adapter mit 🤗 PEFT laden` (L12), `Setup` (L27), `Unterstützte PEFT-Modelle` (L41), `Laden Sie einen PEFT-Adapter` (L52), `Laden in 8bit oder 4bit` (L84), `Einen neuen Adapter hinzufügen` (L95). |
+| [`docs/source/de/pipeline_tutorial.md`#L17](../../../../OSS/transformers/docs/source/de/pipeline_tutorial.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Pipelines für Inferenzen` (L17), `Verwendung von Pipelines` (L31), `Wählen Sie ein Modell und einen Tokenizer` (L72), `Audio-Pipeline` (L100), `Bildverarbeitungs-Pipeline` (L134), `Multimodale Pipeline` (L154). |
+| [`docs/source/de/pr_checks.md`#L21](../../../../OSS/transformers/docs/source/de/pr_checks.md#L21) | Copyright 2020 The HuggingFace Team. All rights reserved. **Headings:** `Überprüfungen bei einer Pull-Anfrage` (L21), `Tests` (L56), `Dokumentation erstellen` (L81), `Code und Dokumentationsstil` (L87), `Repository-Konsistenz` (L109), `Kopien prüfen` (L146). |
+| [`docs/source/de/preprocessing.md`#L17](../../../../OSS/transformers/docs/source/de/preprocessing.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Vorverarbeiten` (L17), `NLP` (L27), `Tokenize` (L41), `Pad` (L98), `Kürzung` (L125), `Tensoren erstellen` (L150). |
+| [`docs/source/de/quicktour.md`#L17](../../../../OSS/transformers/docs/source/de/quicktour.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Schnellstart` (L17), `Pipeline` (L30), `Verwendung der Pipeline` (L63), `Ein anderes Modell und einen anderen Tokenizer in der Pipeline verwenden` (L139), `AutoClass` (L166), `AutoTokenizer` (L174). |
+| [`docs/source/de/testing.md`#L17](../../../../OSS/transformers/docs/source/de/testing.md#L17) | Test/support module; exercises Testen, Tests ausführen **Headings:** `Testen` (L17), `Wie Transformatoren getestet werden` (L27), `Tests ausführen` (L55), `Auswahl der auszuführenden Tests` (L61), `Abrufen der Liste aller Tests` (L95), `Führen Sie ein bestimmtes Testmodul aus` (L109). |
+| [`docs/source/de/training.md`#L17](../../../../OSS/transformers/docs/source/de/training.md#L17) | Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with **Headings:** `Optimierung eines vortrainierten Modells` (L17), `Vorbereitung eines Datensatzes` (L29), `Training` (L70), `Trainieren mit PyTorch Trainer` (L78), `Hyperparameter für das Training` (L97), `Auswerten` (L109). |
+
+## Read this component as a system
+
+1. Start from the file that defines the public entry point or main responsibility. Follow imports and callers into the neighboring package instead of reading the list alphabetically.
+2. Record the input contract, key state, return/output contract, failure path and external dependencies. For tests, state what regression the assertions would catch.
+3. Identify the closest production caller, documentation promise, or CI/test selector. Search adjacent package paths when a file is only a registration, generated artifact, fixture or script.
+4. For documentation/assets/configuration, identify the page builder/runtime/test that consumes each file. For generated/vendor/lockfile/binary content, follow its source/provenance rather than treating it as handwritten implementation.
+
+## Questions for the study notebook
+
+- Which layer owns this component’s rule, and which layer consumes its output?
+- Which user-visible behavior or test changes if a declaration, config value, or generated file changes?
+- What are the important type, shape, serialization, optional-dependency, error and compatibility boundaries?
+- Which other component must be read before a safe contribution can be proposed?
+
+**Coverage note:** these 18 paths are assigned to this component at `e5bbd1d6fe33295fa200d34dabfbc20579d249cf`. The ledger confirms repository-path coverage, not that every line of every file has been manually read; generated copies, model fixtures, media, vendored files and translations require the provenance/consumer method described above.

@@ -22,8 +22,8 @@ You can:
 
 ### FlashAttention-1: IO-aware exact attention
 
-FA1 tiles \(Q,K,V\), uses online softmax, and avoids storing the full
-\([B,H,S_q,S_k]\) matrix in HBM. Backward recomputes attention probabilities from saved row statistics rather than storing them. Arithmetic remains quadratic, but HBM traffic and activation memory fall.
+FA1 tiles $Q,K,V$, uses online softmax, and avoids storing the full
+$[B,H,S_q,S_k]$ matrix in HBM. Backward recomputes attention probabilities from saved row statistics rather than storing them. Arithmetic remains quadratic, but HBM traffic and activation memory fall.
 
 ### FlashAttention-2: work partitioning
 
@@ -41,16 +41,16 @@ FA4 addresses asymmetric Blackwell scaling: tensor-core throughput grew faster t
 
 Every generation still computes
 
-\[
+$$
 O=\operatorname{softmax}(QK^\top/\sqrt D + M)V
-\]
+$$
 
 and maintains online row max/sum/output state. What changes is where tiles reside, which warps produce/consume them, how pipeline stages overlap, how backward is partitioned, and what precision is used.
 
 Feature support is part of correctness:
 
 - head dimension and unequal Q/KV heads;
-- causal alignment when \(S_q\ne S_k\);
+- causal alignment when $S_q\ne S_k$;
 - variable-length/ragged batches;
 - sliding-window masks and biases;
 - dropout and backward/determinism;
@@ -129,3 +129,23 @@ Use the official [FlashAttention repository](https://github.com/Dao-AILab/flash-
 ## Next
 
 Module 31 shifts from the attention tile to the serving allocator: mapping each request’s logical KV sequence onto reusable physical blocks.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 30 — FlashAttention Evolution
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/ggml/src/ggml-cuda/fattn.cu:L550-L576](../../../../OSS/llama.cpp/ggml/src/ggml-cuda/fattn.cu#L550-L576) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-cuda/fattn.cu#L550-L576).
+  **What to learn here:** This CUDA implementation exposes the fused attention kernel route. Trace tile selection, mask handling, and the relationship between the graph op and kernel launch.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [GGML CUDA Attention And Position](../../../oss-repo-guides/llama.cpp/components/ggml-cuda-attention-and-position.md) — explains the 1 source file linked from this page as part of its full component ledger of 9 tracked files.

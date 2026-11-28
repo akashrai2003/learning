@@ -37,9 +37,9 @@ above tells you what to learn and build first.
 
 Each tensor carries a `DispatchKeySet` encoding relevant behavior/backend information. The dispatcher combines tensor keys with thread-local included keys and removes thread-local excluded keys; conceptually:
 
-\[
+$$
 K_{active}=(K_{tensor}\cup K_{TLS,included})\setminus K_{TLS,excluded}.
-\]
+$$
 
 It chooses the highest-priority applicable registration for an operator. A CUDA tensor may involve Autograd, Autocast, Functionalize, Python/fake modes, and CUDA behavior—not just `CUDA`. Autocast is typically a thread-local policy key; autograd wraps backend work to build gradient history. A handler that needs to call the next lower implementation must redispatch while excluding its own key, or it can recurse into itself.
 
@@ -90,3 +90,23 @@ Read `c10/core/DispatchKey*`, `c10/core/Dispatcher.*`, `aten/src/ATen/core/dispa
 ## Next
 
 Module 38 traces a core ATen operator from declarative schema through generated glue and backend implementation.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 37 — Dispatcher, ATen, and Autograd in C++
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [pytorch/aten/src/ATen/core/dispatch/Dispatcher.h:L573-L599](../../../../OSS/pytorch/aten/src/ATen/core/dispatch/Dispatcher.h#L573-L599) · [pinned upstream `ec57b6910b07`](https://github.com/pytorch/pytorch/blob/ec57b6910b07c180a33fc6ad614effe5e9772ffd/aten/src/ATen/core/dispatch/Dispatcher.h#L573-L599).
+  **What to learn here:** Dispatcher lookup is where schema, dispatch key set, and registered kernels meet. Follow a call from the operator handle to the selected kernel and fallback.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [PyTorch](../../../oss-repo-guides/pytorch/README.md)
+- [Component 005: aten/src/ATen / core, cpu](../../../oss-repo-guides/pytorch/components/005-aten-src-aten-core-cpu.md) — explains the 1 source file linked from this page as part of its full component ledger of 221 tracked files.

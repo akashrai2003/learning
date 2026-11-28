@@ -20,18 +20,18 @@ You can:
 
 ## Mental model: schedule tokens, not requests
 
-At scheduling iteration \(j\), choose work \(x_{r,j}\) for request \(r\) under
+At scheduling iteration $j$, choose work $x_{r,j}$ for request $r$ under
 
-\[
+$$
 \sum_r x_{r,j}\le T_{\max},\qquad
 |\{r:x_{r,j}>0\}|\le S_{\max},
-\]
+$$
 
 plus available KV blocks. A decode sequence usually consumes one scheduled token; a prefill can consume a chunk. The batch is therefore ragged and changes every step.
 
-Decode-priority chunked prefill first schedules ready decode tokens, then fills the remaining token budget with prefills. Smaller \(T_{\max}\) limits how long decodes wait behind prompt work and can improve inter-token latency. Larger budgets form more efficient prefill GEMMs and can improve TTFT or aggregate throughput. The optimum depends on arrival rate and SLOs, not a universal flag.
+Decode-priority chunked prefill first schedules ready decode tokens, then fills the remaining token budget with prefills. Smaller $T_{\max}$ limits how long decodes wait behind prompt work and can improve inter-token latency. Larger budgets form more efficient prefill GEMMs and can improve TTFT or aggregate throughput. The optimum depends on arrival rate and SLOs, not a universal flag.
 
-A prefix cache maps a block hash to a physical KV block. A safe key commits to the ordered token block and all state that changes its KV values: model/checkpoint identity, adapter, relevant multimodal inputs, position scheme, and cache dtype/configuration. Block \(i\)'s hash should chain from block \(i-1\), so identical suffix tokens under different prefixes cannot collide semantically. Only full blocks are broadly reusable; partial blocks require careful length and overwrite rules.
+A prefix cache maps a block hash to a physical KV block. A safe key commits to the ordered token block and all state that changes its KV values: model/checkpoint identity, adapter, relevant multimodal inputs, position scheme, and cache dtype/configuration. Block $i$'s hash should chain from block $i-1$, so identical suffix tokens under different prefixes cannot collide semantically. Only full blocks are broadly reusable; partial blocks require careful length and overwrite rules.
 
 Caching saves prefill computation, not decode attention over the reused context. It also consumes blocks that could serve active requests. Eviction should account for recency/refcount and never recycle a block still referenced by a running sequence. In multi-tenant service, hash salt and isolation policy matter because hit timing can reveal shared prefixes.
 
@@ -111,3 +111,33 @@ Good entry contributions include an invariant test, clearer preemption/cache dia
 ## Next
 
 Module 35 crosses the runtime–hardware boundary and maps these token batches onto the resources, instructions, and compatibility rules of the learner's Blackwell GPU.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 34 — Continuous Batching, Chunked Prefill, and Prefix Cache
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [sglang/python/sglang/srt/managers/scheduler.py:L2240-L2266](../../../../OSS/sglang/python/sglang/srt/managers/scheduler.py#L2240-L2266) · [pinned upstream `0d311f2508d8`](https://github.com/sgl-project/sglang/blob/0d311f2508d8cbdb1d5f9b804a1f39310264f5d1/python/sglang/srt/managers/scheduler.py#L2240-L2266).
+  **What to learn here:** The scheduler event loop ingests requests, chooses a batch, and coordinates model-worker progress. Compare prefill/decode choices with the queue and radix-cache state before attributing throughput gains.
+- **Compare split prefill/decode:** [Strata `SplitEngine.generate`](../../../../OSS/Strata/terminal/serve/split.py#L435-L474) · [pinned upstream `4560d0379348`](https://github.com/Niko1221/Strata/blob/4560d03793482ef367294cfbd86a4df8d5679e72/terminal/serve/split.py#L435-L474).
+  **What to learn here:** Strata can hand a long prompt from a prefill process to a separate decode process. Trace the eligibility decision, handoff, cancellation/fallback path, and accounting for prompt, save, restore, and decode time; compare this disaggregation boundary with in-process chunked prefill.
+- **Compare batched model sessions:** [Basalt `BatchSession.decode_batch`](../../../../OSS/basalt/include/basalt/model/batch_driver.hpp#L51-L100) · [pinned upstream `e284ecf934c6`](https://github.com/jesdga95/basalt/blob/e284ecf934c622ba1c358f820cf3c6dba272a3b5/include/basalt/model/batch_driver.hpp#L51-L100).
+  **What to learn here:** The common model-session layer validates that a batch contains distinct ready sessions from one model, builds a shared window, reserves each session, stages work, then launches or captures the batched graph. Compare its correctness/lifetime preconditions with the scheduler's admission and cache ownership.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [Strata](../../../oss-repo-guides/Strata/README.md)
+- [Terminal server request and runtime support](../../../oss-repo-guides/Strata/components/terminal-server-request-and-runtime-support.md) — explains the 1 source file linked from this page as part of its full component ledger of 9 tracked files.
+
+### [Basalt](../../../oss-repo-guides/basalt/README.md)
+- [Include / Basalt / Model](../../../oss-repo-guides/basalt/components/include-basalt-model.md) — explains the 1 source file linked from this page as part of its full component ledger of 11 tracked files.
+
+### [SGLang](../../../oss-repo-guides/sglang/README.md)
+- [SRT managers](../../../oss-repo-guides/sglang/components/srt-managers.md) — explains the 1 source file linked from this page as part of its full component ledger of 70 tracked files.

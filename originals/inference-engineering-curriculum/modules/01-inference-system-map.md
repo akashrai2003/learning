@@ -32,7 +32,7 @@ Prefill evaluates many prompt positions in parallel and creates KV state. Decode
 
 ## Theory, metrics, and tensor contracts
 
-Let batch size be \(B\), prompt length \(S\), hidden width \(D\), vocabulary size \(V\), layers \(L\), attention heads \(H\), and head width \(D_h=D/H\).
+Let batch size be $B$, prompt length $S$, hidden width $D$, vocabulary size $V$, layers $L$, attention heads $H$, and head width $D_h=D/H$.
 
 | Boundary | Logical shape |
 |---|---|
@@ -45,10 +45,10 @@ Let batch size be \(B\), prompt length \(S\), hidden width \(D\), vocabulary siz
 
 For one request,
 
-\[
+$$
 \mathrm{TTFT}=t_{\text{queue}}+t_{\text{tokenize}}+t_{\text{prefill}}+
 t_{\text{sample-first}}+t_{\text{stream}}.
-\]
+$$
 
 ITL is measured between visible token emissions, not by dividing total generation time by token count. Throughput is tokens completed per wall-clock second across all requests. **Goodput** counts only requests meeting an explicit service-level objective. A fast saturated server can have high throughput and zero goodput.
 
@@ -122,3 +122,23 @@ Your simulator has the same conceptual split as vLLM’s front end, EngineCore, 
 ## Next
 
 Module 02 makes the hardware/software stack reproducible so identical source code means something across machines and across time.
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Module 01 — The Inference System Map
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [vllm/vllm/v1/engine/async_llm.py:L100-L126](../../../../OSS/vllm/vllm/v1/engine/async_llm.py#L100-L126) · [pinned upstream `d9c167204953`](https://github.com/vllm-project/vllm/blob/d9c167204953cfa654e512b96453524f756e64e6/vllm/v1/engine/async_llm.py#L100-L126).
+  **What to learn here:** The async engine is a useful system map: follow request admission, engine-core handoff, scheduling, model execution, and streamed results as separate ownership boundaries.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [vLLM](../../../oss-repo-guides/vllm/README.md)
+- [Vllm / V1 / Engine](../../../oss-repo-guides/vllm/components/vllm-v1-engine.md) — explains the 1 source file linked from this page as part of its full component ledger of 15 tracked files.

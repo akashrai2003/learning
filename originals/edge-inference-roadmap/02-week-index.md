@@ -26,3 +26,7 @@
 | [22](weeks/week-22.md) | 148–154 | Capstone: memory management, quality and optional multimodality |
 | [23](weeks/week-23.md) | 155–161 | Evaluation, regression testing and sustained application behavior |
 | [24](weeks/week-24.md) | 162–168 | Release engineering, portfolio and the next specialization |
+
+## Code-to-theory source links
+
+Use the [local OSS source map](../../OSS_SOURCE_MAP.md) for commit-pinned repository links and reading instructions. Each PyTorch/inference module and edge week now includes clickable local file-and-line links plus a matching pinned upstream link; the combined weekly plans also point directly to the code for their assigned original readings.

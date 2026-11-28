@@ -118,3 +118,23 @@ Read the subsection matching the daily study prompt. The assignment is original 
 - A list of open issues and the next action for each.
 
 [Back to navigation](../02-week-index.md) · [Milestone rubric](../guides/milestones.md)
+
+<!-- OSS_SOURCE_WALK:v1 -->
+<a id="local-source-walk"></a>
+## Local OSS source walk — Week 14: ARM NEON, threading and measured optimization
+
+These line links are resolved against the clean local checkout and the upstream commit shown in the companion link. The local link opens the file in `Desktop/OSS`; the pinned link preserves the exact snapshot used for this reading.
+
+- **Open:** [llama.cpp/ggml/src/ggml-cpu/arch/arm/quants.c:L138-L164](../../../../OSS/llama.cpp/ggml/src/ggml-cpu/arch/arm/quants.c#L138-L164) · [pinned upstream `786da85942d2`](https://github.com/ggml-org/llama.cpp/blob/786da85942d22520a5384a7a8f447422a6b4994e/ggml/src/ggml-cpu/arch/arm/quants.c#L138-L164).
+  **What to learn here:** This ARM implementation uses architecture-specific vector operations for quantized dot products. Compare its layout assumptions and tail handling with the portable reference path.
+
+**Read the slice actively:** write down its input contract, important state before and after the call, output or side effect, and the next caller/helper to follow. Then connect that trace to this module’s exercise and mastery gate; record a smallest reproducible behavior and the test you would add before proposing a code change.
+
+<!-- OSS_COMPONENT_LOOP:v1 -->
+## Component guide loop
+
+Start from the line-linked source walk above. Each component page explains the referenced file together with its neighboring files, callers, tests, build rules, and ownership boundaries; return here to connect that implementation trace to the module or project exercises.
+[Return to this reading’s source walk](#local-source-walk).
+
+### [llama.cpp](../../../oss-repo-guides/llama.cpp/README.md)
+- [GGML CPU Backend And Architecture Kernels](../../../oss-repo-guides/llama.cpp/components/ggml-cpu-backend-and-architecture-kernels.md) — explains the 1 source file linked from this page as part of its full component ledger of 73 tracked files.
